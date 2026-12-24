@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Roll Call</title>
-<link rel="stylesheet" href="/web/style.css">
+<link rel="icon" href="/web/icon.svg"><link rel="stylesheet" href="/web/style.css">
 </head>
 <body>
 <header class="mast">
   <a class="mark" href="#register">Roll Call</a>
-  <nav><a href="#register">Register</a><a href="#bench">Test bench</a><a href="#strangers">Strangers</a><a href="#trends">Trends</a><a href="#field">Field plan</a></nav>
+  <nav><a href="#register">Register</a><a href="#bench">Test bench</a><a href="#strangers">Strangers</a><a href="#trends">Trends</a><a href="#silence">Silence</a><a href="#field">Field plan</a></nav>
 </header>
 <main>
 <section id="register">
@@ -51,6 +51,20 @@
   <details><summary>Show the numbers</summary><div id="trendTable" class="tbl"></div></details>
 </section>
 
+<section id="links">
+  <h2 id="linksHead"></h2>
+  <p class="intro" id="linksNote"></p>
+  <ul class="key"><li><i class="dot"></i>Confirmed</li><li><i class="dot ghost"></i>In the raw records only</li><li><i class="dot gone"></i>No clear link</li></ul>
+  <svg id="linkMap" role="img" aria-label="Links between ten species and four habitat measures"></svg>
+</section>
+
+<section id="silence">
+  <h2>How long must it be quiet before it is gone?</h2>
+  <p class="intro">Silent visits in a row needed to be 95% sure a species is absent, given how often this system recognises its call. Set how often the animal calls during a visit.</p>
+  <div class="controls"><label class="pick" for="calls">It calls on <b id="callsV"></b> of visits</label><input type="range" id="calls" min="5" max="95" step="5" value="30"><label class="pick"><input type="checkbox" id="wet"> Rain, wind or engines</label></div>
+  <svg id="sil" role="img" aria-label="Silent visits needed for each species"></svg>
+</section>
+
 <section id="field">
   <h2 id="fieldHead"></h2>
   <p class="intro" id="fieldNote"></p>
@@ -66,4 +80,5 @@
 <div id="tip" role="status"></div>
 <script src="/web/app.js"></script>
 <script src="/web/bench.js"></script>
+<script src="/web/extras.js"></script>
 </body></html>

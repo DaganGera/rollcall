@@ -4,8 +4,8 @@ from pathlib import Path
 import numpy as np, pytest, soundfile as sf
 from rollcall import stress, sound as snd
 from rollcall.predict import predict, plain, KNOWN
-S = Path(__file__).parents[1] / "data/samples/sound"; OK = {"known", "unfamiliar", "ambiguous", "noise", "unreadable"}; r = np.random.default_rng(0)
-def first(code): return sorted((S / code).glob("*.ogg"))[0]
+S = Path(__file__).parents[1] / "web/samples"; FILES = dict(asian_koel="koel.ogg", indian_peafowl="clash.ogg"); OK = {"known", "unfamiliar", "ambiguous", "noise", "unreadable"}; r = np.random.default_rng(0)
+def first(code): return S / FILES[code]
 def check(o):
     o = plain(o); assert o["status"] in OK and isinstance(o["answer"], str) and 0 <= o["probability"] <= 1 and 0 <= o["priority"] <= 100
     if o["status"] == "known": assert o["species"] in KNOWN and o["scientific"]

@@ -83,6 +83,14 @@ def strangers():
     return JSONResponse(json.loads(p.read_text()))
 
 
+@app.get("/api/extras")
+def extras(): return JSONResponse({k: json.loads((OUT / f"{k}.json").read_text()) if (OUT / f"{k}.json").exists() else None for k in ("links", "silence")})
+
+
+@app.get("/favicon.ico")
+def icon(): return FileResponse(ROOT / "web/icon.svg", media_type="image/svg+xml")
+
+
 def main():
     import uvicorn; uvicorn.run(app, host="127.0.0.1", port=8791, log_level="warning")
 

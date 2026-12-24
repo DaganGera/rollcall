@@ -46,3 +46,7 @@ select,input[type=number]{font:inherit;color:inherit;background:var(--paper);bor
 :focus-visible{outline:3px solid var(--kurinji);outline-offset:3px;border-radius:6px}
 @media(max-width:900px){.trendGrid,.fieldGrid,.benchGrid,.clusterGrid,.two{grid-template-columns:1fr}.bar{grid-template-columns:9rem 1fr 3rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+#linkMap,#sil{width:100%;display:block;margin-top:1.2rem}input[type=range]{accent-color:var(--kurinji);width:min(280px,60vw)}input[type=checkbox]{accent-color:var(--kurinji);width:1.05rem;height:1.05rem;vertical-align:-.15rem}
+.credit{color:var(--slate);font-size:.85rem;margin-top:1.4rem}.credit a{color:inherit}
+@media(max-width:700px){#links,#silence{overflow-x:auto}#linkMap,#sil{min-width:680px}}

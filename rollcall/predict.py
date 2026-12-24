@@ -174,7 +174,8 @@ def predict(sound=None, image=None, elevation=None, hour=None, habitat=None, med
         if S and S["found"] and S.get("guess") and S["guess"] not in {i["sci"] for i in INFO.values() if i["role"] == "known"} and "_" not in S["guess"] and " " in S["guess"]: because.append(f"Outside the known list, the closest name is {S['guess']} (a lead, not an identification)")
         if I and I.get("lead"):
             nm = I["lead"]
-            if nm not in {i["sci"] for i in INFO.values() if i["role"] == "known"}: because.append(f"Outside the known list, the photo looks closest to {nm} (a lead, not an identification)")
+            if nm not in {i["sci"] for i in INFO.values() if i["role"] == "known"} and not any(nm in b for b in because): because.append(f"Outside the known list, the photo looks closest to {nm} (a lead, not an identification)")
+    elif len(votes) == 2 and clash > cuts()["clash"] and all(q > .5 for _, q, _ in votes.values()): ans = f"Perhaps two animals: {INFO[votes['sound'][0]]['common']} by sound, {INFO[votes['photo'][0]]['common']} by photo"; flip.append("A second recording or photo; one more look usually settles it")
     else: a, b = [INFO[KNOWN[i]]["common"] for i in top[:2]]; ans = f"Possibly {a} or {b}, but not clearly either"; flip.append("A second recording or photo; one more look usually settles it")
     odd = min(1., -min(eco[k], 0) / 1.6); hid = float(bool(S and S["found"] and S["hidden"])); pr = 100 * min(1, .6 * p[K] + .2 * clash + .2 * odd + .2 * hid)
     base.update(status=status, answer=ans, species=code if status == "known" else None, scientific=info["sci"] if status == "known" else None, best_guess=info["sci"], probability=round(float(s[k] if status == "known" else p[K] if status == "unfamiliar" else s[k]), 4), unfamiliar_probability=round(float(p[K]), 4), group=g if grp.max() > cuts()["group"] else None, family=f if fam.max() > cuts()["family"] else None,

@@ -60,7 +60,7 @@ SPECIES = [{**s, "family": _X[s["code"]][0], "low": int(_X[s["code"]][1]), "high
 INFO = {s["code"]: s for s in SPECIES}
 KNOWN = [s["code"] for s in SPECIES if s["role"] == "known"]
 STRANGERS = [s["code"] for s in SPECIES if s["role"] == "stranger"]
-FAMILY = {"Leiothrichidae": "laughingthrushes", "Muscicapidae": "flycatchers and chats", "Rhacophoridae": "bush and tree frogs", "Cercopithecidae": "monkeys", "Bucerotidae": "hornbills", "Bovidae": "wild cattle, goats and antelope", "Cervidae": "deer", "Felidae": "cats", "Phasianidae": "pheasants and fowl", "Ranidae": "true frogs"}
+FAMILY = {"Leiothrichidae": "laughingthrushes", "Muscicapidae": "flycatchers and chats", "Rhacophoridae": "bush and tree frogs", "Cercopithecidae": "monkeys", "Bucerotidae": "hornbills", "Bovidae": "wild cattle, goats and antelope", "Cervidae": "deer", "Felidae": "cats", "Phasianidae": "pheasants and fowl", "Ranidae": "true frogs", "Accipitridae": "eagles and hawks", "Bufonidae": "toads", "Campephagidae": "minivets and cuckooshrikes", "Canidae": "dogs", "Cuculidae": "cuckoos", "Dicroglossidae": "fork-tongued frogs", "Dicruridae": "drongos", "Elephantidae": "elephants", "Hystricidae": "porcupines", "Megalaimidae": "barbets", "Microhylidae": "narrow-mouthed frogs", "Pellorneidae": "ground babblers", "Phylloscopidae": "leaf warblers", "Pittidae": "pittas", "Pycnonotidae": "bulbuls", "Sciuridae": "squirrels", "Strigidae": "owls", "Suidae": "pigs", "Timaliidae": "babblers", "Trogonidae": "trogons", "Ursidae": "bears"}
 
 
 def ecology(code, elevation=None, hour=None, habitat=None):

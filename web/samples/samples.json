@@ -1,0 +1,226 @@
+[
+ {
+  "id": "koel",
+  "label": "Asian koel, sound and photo",
+  "elevation": 600,
+  "hour": 6,
+  "habitat": "garden",
+  "sound": "koel.ogg",
+  "image": "koel.jpg",
+  "credits": [
+   [
+    "Sound",
+    "Rishin Basu Roy",
+    "CC BY-NC 4.0",
+    "https://www.gbif.org/occurrence/4103188280"
+   ],
+   [
+    "Photo",
+    "dpool555",
+    "CC BY-NC 4.0",
+    "https://www.gbif.org/occurrence/6130580867"
+   ]
+  ]
+ },
+ {
+  "id": "junglefowl",
+  "label": "Grey junglefowl, sound and photo",
+  "elevation": 1500,
+  "hour": 6,
+  "habitat": "forest",
+  "sound": "junglefowl.ogg",
+  "image": "junglefowl.jpg",
+  "credits": [
+   [
+    "Sound",
+    "JISHNU KIZHAKKILLAM",
+    "CC BY-NC-SA 4.0",
+    "https://www.gbif.org/occurrence/3994970627"
+   ],
+   [
+    "Photo",
+    "Shiva Shenoy",
+    "CC BY 4.0",
+    "https://www.gbif.org/occurrence/4528082715"
+   ]
+  ]
+ },
+ {
+  "id": "gaur",
+  "label": "Gaur, photo",
+  "elevation": 1800,
+  "hour": 17,
+  "habitat": "grassland",
+  "image": "gaur.jpg",
+  "credits": [
+   [
+    "Photo",
+    "Nicole",
+    "CC BY-NC 4.0",
+    "https://www.gbif.org/occurrence/5154664295"
+   ]
+  ]
+ },
+ {
+  "id": "hornbill",
+  "label": "Stranger: great hornbill",
+  "elevation": 900,
+  "hour": 9,
+  "habitat": "forest",
+  "sound": "hornbill.ogg",
+  "image": "hornbill.jpg",
+  "credits": [
+   [
+    "Sound",
+    "Michael Hurben",
+    "CC BY-NC-SA 4.0",
+    "https://www.gbif.org/occurrence/2243792584"
+   ],
+   [
+    "Photo",
+    "Murugesh Nateshan",
+    "CC BY-NC 4.0",
+    "https://www.gbif.org/occurrence/3355036190"
+   ]
+  ]
+ },
+ {
+  "id": "pitta",
+  "label": "Stranger: Indian pitta",
+  "elevation": 700,
+  "hour": 7,
+  "habitat": "forest",
+  "sound": "pitta.ogg",
+  "image": "pitta.jpg",
+  "credits": [
+   [
+    "Sound",
+    "KALYAN SINGH SAJWAN",
+    "CC BY-NC-SA 4.0",
+    "https://www.gbif.org/occurrence/2243723280"
+   ],
+   [
+    "Photo",
+    "Uday Agashe",
+    "CC BY-NC 4.0",
+    "https://www.gbif.org/occurrence/4127036725"
+   ]
+  ]
+ },
+ {
+  "id": "dhole",
+  "label": "Stranger: dhole, photo",
+  "elevation": 1100,
+  "hour": 8,
+  "habitat": "forest",
+  "image": "dhole.jpg",
+  "credits": [
+   [
+    "Photo",
+    "Yves Bas",
+    "CC BY 4.0",
+    "https://www.gbif.org/occurrence/2550115672"
+   ]
+  ]
+ },
+ {
+  "id": "tahr",
+  "label": "Stranger: Nilgiri tahr, photo",
+  "elevation": 2200,
+  "hour": 10,
+  "habitat": "grassland",
+  "image": "tahr.jpg",
+  "credits": [
+   [
+    "Photo",
+    "Tom Heijnen",
+    "CC BY 4.0",
+    "https://www.gbif.org/occurrence/2540834562"
+   ]
+  ]
+ },
+ {
+  "id": "hidden",
+  "label": "Stranger hiding under a barbet",
+  "sound": "hidden.wav",
+  "credits": [
+   [
+    "Sound",
+    "Harsha K Kumar",
+    "CC BY-NC-SA 4.0",
+    "https://www.gbif.org/occurrence/2848589957"
+   ],
+   [
+    "Sound",
+    "KALYAN SINGH SAJWAN",
+    "CC BY-NC-SA 4.0",
+    "https://www.gbif.org/occurrence/2243723280"
+   ]
+  ]
+ },
+ {
+  "id": "clash",
+  "label": "Sound and photo that disagree",
+  "elevation": 900,
+  "hour": 18,
+  "habitat": "forest",
+  "sound": "clash.ogg",
+  "image": "clash.jpg",
+  "credits": [
+   [
+    "Sound",
+    "Andrew Mascarenhas",
+    "CC BY-NC-SA 4.0",
+    "https://www.gbif.org/occurrence/2432403455"
+   ],
+   [
+    "Photo",
+    "Vaibhav Dwivedi",
+    "CC BY-NC 4.0",
+    "https://www.gbif.org/occurrence/5069913306"
+   ]
+  ]
+ },
+ {
+  "id": "lost",
+  "label": "Chital at 2,300 metres",
+  "elevation": 2300,
+  "hour": 2,
+  "habitat": "shola",
+  "image": "lost.jpg",
+  "credits": [
+   [
+    "Photo",
+    "Ina",
+    "CC BY-NC 4.0",
+    "https://www.gbif.org/occurrence/5008172411"
+   ]
+  ]
+ },
+ {
+  "id": "rain",
+  "label": "Rain only",
+  "sound": "rain.wav",
+  "credits": [
+   [
+    "Sound",
+    "ESC-50 dataset, K. J. Piczak",
+    "CC BY-NC 3.0",
+    "https://github.com/karolpiczak/ESC-50"
+   ]
+  ]
+ },
+ {
+  "id": "empty",
+  "label": "Empty trail camera",
+  "image": "empty.jpg",
+  "credits": [
+   [
+    "Photo",
+    "Caltech Camera Traps, LILA BC",
+    "CDLA-Permissive",
+    "https://lila.science/datasets/caltech-camera-traps"
+   ]
+  ]
+ }
+]

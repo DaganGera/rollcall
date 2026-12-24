@@ -8,11 +8,11 @@ MODELS = Path(__file__).parents[1] / "models"
 _lock, _sess = threading.Lock(), {}
 
 
-def session(name, threads=8):
+def session(name, threads=4):
     import onnxruntime as ort
     with _lock:
         if name not in _sess:
-            o = ort.SessionOptions(); o.intra_op_num_threads = threads; o.log_severity_level = 3
+            o = ort.SessionOptions(); o.intra_op_num_threads = threads; o.add_session_config_entry("session.intra_op.allow_spinning", "0"); o.log_severity_level = 3
             _sess[name] = ort.InferenceSession(str(MODELS / name), o, providers=["CPUExecutionProvider"])
         return _sess[name]
 

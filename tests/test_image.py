@@ -6,8 +6,8 @@ from PIL import Image
 from rollcall import stress
 from rollcall.predict import predict, plain
 from test_sound import check, first
-S = Path(__file__).parents[1] / "data/samples/image"; r = np.random.default_rng(0)
-def photo(code): return sorted((S / code).glob("*"))[0].read_bytes()
+S = Path(__file__).parents[1] / "web/samples"; PHOTOS = dict(asian_koel="koel.jpg", tiger="clash.jpg", gaur="gaur.jpg"); r = np.random.default_rng(0)
+def photo(code): return (S / PHOTOS[code]).read_bytes()
 def enc(a, fmt="JPEG", mode=None): b = io.BytesIO(); im = a if isinstance(a, Image.Image) else Image.fromarray(a); (im.convert(mode) if mode else im).save(b, fmt); return b.getvalue()
 
 
@@ -51,7 +51,7 @@ def test_silent_recording_does_not_weaken_a_photo():
     a, b = predict(image=photo("tiger")), predict(sound=stress.wav(np.zeros(320000)), image=photo("tiger")); assert abs(a["probability"] - b["probability"]) < 1e-6
 
 
-def test_disagreement_is_reported(): o = check(predict(sound=first("indian_peafowl"), image=photo("leopard"))); assert o["conflict"] > .5 and any("disagree" in x for x in o["because"]) or o["status"] != "known"
+def test_disagreement_is_reported(): o = check(predict(sound=first("indian_peafowl"), image=photo("tiger"))); assert o["conflict"] > .5 and any("disagree" in x for x in o["because"]) or o["status"] != "known"
 
 
 def test_place_can_flag_but_not_overrule():

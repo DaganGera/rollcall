@@ -1,0 +1,135 @@
+# Roll Call
+
+A teacher calling names knows two kinds of silence: the pupil is absent, or the pupil is there and did not answer. Forest sensors do not know the difference. Roll Call does.
+
+It listens to recordings and looks at camera-trap photos from the Nilgiris, names the species it knows, says so when it meets one it does not, and works out which "disappearances" are real and which are only a failing microphone.
+
+![Ten species at 120 sites, with the observer correction on](docs/register.png)
+
+## What we found in the organisers' data
+
+- **SP05 and SP07 are disappearing and the sensors hid it.** SP07's raw detections rose by about 3 points while its real range fell by about 15.
+- **SP02 and SP08 only look as if they are declining, and SP09 only looks as if it is growing.** Shorter recordings and new firmware explain most of it.
+- **Raw records suggest five links between species and habitat. Confirmed sites support one.**
+- The field plan spends all 30 units on 18 blind sites, with at least two in every region.
+
+## How often it is right
+
+Every row is measured on sites, recordists and photographers kept out of training. The full tables are in [docs/RESULTS.md](docs/RESULTS.md).
+
+<!-- results -->
+
+| Question | This system | Simple alternative |
+| --- | --- | --- |
+| When it says a species was lost, it was | 86% | 39% (raw records) |
+| Average error in a species trend, in points | 4.4 | 11.7 (raw records) |
+| 90% trend intervals that contain the truth | 90% | none given |
+| Species present or absent, correct | 92% | none measured |
+| Error score with silently muted sensors (log loss, lower is better) | 0.235 | 0.284 (same model, no roll call) |
+| Species right from sound and photo together | 98% | 96% (photo alone), 76% (sound alone) |
+| The same in heavy noise and night vision | 89% | 67% (photo alone), 71% (sound alone) |
+| Species right from a recording | 88% | 84% (Perch 2 as published) |
+| Species right from a night photo, animal already found | 68% | 59% (BioCLIP 2 as published) |
+| When it names a species from a recording, it is right | 99.6% | names every clip |
+| Photos of species it was never taught, given a wrong name | 9% | 100% (a plain classifier) |
+| Unfamiliar photos sorted into pure groups | 93% | none given |
+| Background noise given a species name | 0% | 100% (a plain classifier) |
+
+<!-- end -->
+
+## Run it
+
+Python 3.12 and ffmpeg. The models download once; after that nothing touches the network.
+
+```bash
+python -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
+python tools/get_models.py
+python -m rollcall.server                 # dashboard at http://127.0.0.1:8791, API docs at /docs
+```
+
+Score a folder of test files. Files that share a name (`dawn_12.wav`, `dawn_12.jpg`) are treated as one observation:
+
+```bash
+python -m rollcall.predict --folder test_data --meta context.csv --out predictions.csv
+python -m rollcall.predict call.wav photo.jpg --elevation 1900 --hour 6
+```
+
+`context.csv` is optional: `name, elevation, hour, habitat`. The output always holds a `best_guess`, even when the status is `unfamiliar` or `ambiguous`, so it can be scored as a plain classifier too. The API takes the same inputs at `POST /api/predict` and `POST /api/batch`.
+
+Rebuild the Ghost Population outputs from the raw tables:
+
+```bash
+python -m rollcall.ghost_report data/ghost outputs/ghost
+```
+
+## The four ideas
+
+**1. Roll call.** If one species goes quiet at a site, perhaps it left. If every species goes quiet on the same microphone in the same survey, the microphone is ill. The model gives each sensor a hidden health state, judged for each species only from the *other* species there, so a species can never vouch for itself. All 16 possible histories of presence are weighed, not just the likeliest. *With microphones muted at random, removing this one idea raises the error score from about 0.24 to 0.29.*
+Code: `rollcall/ghost_model.py`. Check: `python tools/bench_ghost.py`.
+
+**2. Replaying history.** To learn why a count changed, we replay every survey as if the recording time, weather and firmware had never changed, and share the difference fairly between the causes (Shapley values).
+Code: `rollcall/ghost_report.py`. Check: `python tools/validate_ghost.py`.
+
+**3. Leftover listening.** Perch 2 describes a clip as the exact average of 64 small patches of time and pitch. That makes it possible to subtract: remove the patches the recognised species explains, remove the background, and see whether an animal is left. *A hidden stranger under a known call is told from a known call in noise with AUC 0.81, against 0.56 for the usual distance score.* At a 5% false-alarm rate it still catches only about one in five, so it raises priority and does not decide alone.
+Code: `rollcall/leftover.py`. Check: `python tools/train_leftover.py`.
+
+**4. What silence is worth.** This is where the two missions meet. The recogniser's own hit rate for each species sets how many silent visits are needed before absence is believable: about 10 for a grey hornbill, about 26 for a wild boar, if each calls on 30% of visits.
+Code: `rollcall/silence.py`. Use: `python -m rollcall.silence predictions.csv visits.csv`.
+
+## How it knows what it does not know
+
+Ten species, among them the great hornbill, Nilgiri tahr and dhole, were never taught to it. Six signals can give a stranger away: low confidence, a narrow margin, entropy, distance to the nearest example, distance to the eight nearest, and either the leftover (sound) or a better-fitting name from 1,278 other species (photo). The scorer that combines them learned from *pseudo-strangers*, groups of known species hidden from it in turn. The real ten were only used for testing.
+
+Unfamiliar observations are then grouped by likeness. Each group is checked for the dull explanations first: background noise, empty frames, or one recorder that made nearly all of it.
+
+## When things go wrong
+
+| Input | What happens |
+| --- | --- |
+| Silent, clipped, very short, 8 to 96 kHz, one dead channel | Read, repaired where possible, and the problem is stated |
+| Rain, wind, engines, white noise, mains hum | "No animal here", never a species |
+| Night, blurred, blocked, sideways or cut-off photo | Read, with lower confidence |
+| Covered lens, corrupt or empty file | "Nothing usable"; the other sense still answers |
+| Two species calling at once | Both listed |
+| Sound and photo disagree | Reported as perhaps two animals, with confidence cut |
+| Impossible elevation, hour or habitat | Ignored, and said so |
+| A species far outside its range | Flagged for a visit, but the evidence is not overruled |
+
+Tests: `pytest -n 3`.
+
+## What to know before trusting it
+
+- Perch 2 and BioCLIP 2 were trained by others on public archives such as Xeno-canto and iNaturalist. Our test files, and the "strangers", may have been among them. Our own training never saw them, but the encoders might have.
+- The list of 1,278 names includes the ten hidden species, as any real species list would. Without them the photo stranger score falls from AUC 0.98 to 0.93. The lion-tailed macaque is still called a Nilgiri langur in about two photos of three.
+- For sound, a stranger is called unfamiliar about 60% of the time. Most of the rest are "unsure"; 3% get a wrong name.
+- Gaur and the fungoid frog have no usable recordings, and several mammals and frogs have only a few. They depend on photos.
+- Night, blur, blockage and noise in the tests are simulated. Elevation ranges and activity hours were compiled by hand and only nudge the answer.
+- Ghost Population settings were tuned on the same confirmed sites used to test them (five folds), and we designed the injected faults, so expect slightly worse on new data. The brief does not say whether 30 units is a total or per region; we read it as a total.
+- The rule that splits oversized photo groups was added after seeing the first grouping.
+- Ideas that failed and were removed or left at low weight: impostor species (none of 90 pairs held up), a habitat-change term, a rival-name signal for sound, and the self-supervised denoiser, which we kept at a low setting because calibration chose it but which gave no clear gain on test data.
+
+## Rebuild from nothing
+
+`kaggle/sound` and `kaggle/image` collect the media and compute the embeddings on a free Kaggle GPU. Put their outputs in `data/raw`, then:
+
+```bash
+python tools/train_brain.py sound && python tools/train_leftover.py && python tools/build_brain.py sound
+python tools/train_brain.py image && python tools/build_brain.py image
+python tools/evaluate.py && python tools/build_strangers.py && python tools/build_links.py
+python tools/build_proof.py && python tools/build_results.py
+```
+
+## Data and licences
+
+| Source | Used for | Licence |
+| --- | --- | --- |
+| Ooty Hacks Ghost Population tables | Second mission | Organisers' |
+| GBIF media, mostly Xeno-canto and iNaturalist: 1,836 recordings, 6,769 photos | Training and testing | Creative Commons, per file; mostly non-commercial |
+| ESC-50 | Rain, wind, engines | CC BY-NC 3.0 |
+| Caltech Camera Traps (LILA): 1,120 frames | Empty frames and foreign animals | CDLA-Permissive |
+| Perch 2, ONNX conversion | Sound encoder, frozen | Apache-2.0 |
+| BioCLIP 2, 8-bit | Photo encoder, frozen | MIT |
+| MegaDetector v6 (YOLOv9-c) | Finding animals in photos | See its Zenodo record 15398270; YOLOv9 code is GPL/AGPL family |
+| Commissioner | Typeface | SIL Open Font Licence |
+
+The collected media is not redistributed here. The few demo files are credited in [web/samples/CREDITS.md](web/samples/CREDITS.md). Because most of the training media is non-commercial, treat the trained heads as non-commercial too.
