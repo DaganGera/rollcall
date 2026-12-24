@@ -8,8 +8,8 @@ from .species import INFO
 ASK = "Write a field note for a forest ranger from this evidence. Two to five short sentences: what it probably is and how sure we are, why, and what to do next. Use only what the evidence says."
 STATE = {"known": "known species", "unfamiliar": "unfamiliar animal, not on the known list", "ambiguous": "not sure enough to name", "noise": "no animal found", "unreadable": "nothing usable"}
 REASONS = {r"agree independently|\bagree\b": "agree independently", "disagree|conflict": "disagree", "left over|leftover": "left over", r"overlap|voices": "overlapping", "unusual|usually active": "unusual", r"\bdark\b": "dark", r"\bblur(red|ry)": "blur", "overload|clipped": "overload|clipped", "padded|short clip": "padded", "outline": "outline", "silent": "silent", r"\bfit\b": r"\bfit\b", "two (different )?animals": "two (different )?animals", "animals in the photo": "animals in the photo"}
-DOUBT = re.compile(r"\b(not|no|un\w+|possibly|perhaps|may|might|could|either|probably|doubt|cannot|without)\b", re.I)
-SURE = re.compile(r"(?<!not )(?<!be )(?<!un)\b(confirmed|definitely|certainly|undoubtedly|without doubt|proven|identified as)\b", re.I)
+DOUBT = re.compile(r"\b(not|no|un\w+|possibly|perhaps|may|might|could|either|probably|doubt|cannot|without|none of the known)\b", re.I)
+SURE = re.compile(r"(?<!not )(?<!be )(?<!un)\b(confirmed(?! match)|definitely|certainly|undoubtedly|without doubt|proven|identified as)\b", re.I)
 
 
 def evidence(o):
@@ -48,7 +48,7 @@ def check(note, ev):
     bad += [f"wrong scale: out of {x}" for x in re.findall(r"\bout of (\d+)", n) if x != "100"]
     bad += [f"reason not in the evidence: {k}" for k, v in REASONS.items() if re.search(k, low) and not re.search(v, e)]
     if "sound and photo disagree" in e and not re.search(r"disagree|differ|conflict|two animals|while|but|however|although", low): bad.append("hides that sound and photo disagree")
-    if (p := re.search(r"priority for a visit: (\d+)", e)) and int(p[1]) < 50 and re.search(r"visit (it |the site |this site )?(soon|now|immediately|urgently)|go (check|visit)|\burgent(ly)?\b", re.sub(r"no (special |urgent )?visit|not urgent", "", low)): bad.append("urges a visit the evidence does not")
+    if (p := re.search(r"priority for a visit: (\d+)", e)) and int(p[1]) < 50 and re.search(r"visit (it |the site |this site )?(soon|now|immediately|urgently)|go (check|visit)|\burgent(ly)?\b", re.sub(r"\bno (special |urgent |immediate )?(visit|action|check|trip|need)|not urgent", "", low)): bad.append("urges a visit the evidence does not")
     if (m := SURE.search(n)): bad.append(f"claims too much: {m[0]}")
     return bad
 
@@ -109,3 +109,8 @@ def fill(book, ev):
 def note(o):
     """A note in the wording Adaption improved, filled in from this evidence and checked against it. If none fits, the plain one."""
     return fill(_book(), evidence(o)) or write(o)
+
+
+def improved(o):
+    """Whether the note shown uses wording Adaption improved."""
+    return bool(fill(_book(), evidence(o)))

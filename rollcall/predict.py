@@ -13,7 +13,7 @@ from scipy.special import expit, softmax
 from . import sound as snd, image as img, teach
 from .heads import unit, knn_novelty, conformal_p
 from .leftover import listen
-from .notes import note as field_note
+from .notes import note as field_note, improved
 from .species import KNOWN, INFO, FAMILY, ecology
 
 ROOT = Path(__file__).parents[1]; K = len(KNOWN); SOUND_EXT = {".wav", ".mp3", ".ogg", ".flac", ".m4a", ".aac", ".opus", ".wma", ".aiff", ".aif", ".mp4", ".3gp", ".amr", ".webm"}; IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tif", ".tiff", ".gif", ".jfif"}
@@ -144,7 +144,7 @@ def decide(p, clash):
 
 def predict(sound=None, image=None, elevation=None, hour=None, habitat=None, media=False, name=""):
     """The full answer for one observation, with a field note that has passed the evidence check."""
-    o = _predict(sound, image, elevation, hour, habitat, media, name); o["note"] = field_note(o); return o
+    o = _predict(sound, image, elevation, hour, habitat, media, name); o["note"] = field_note(o); o["note_by_adaption"] = improved(o); return o
 
 
 def _predict(sound=None, image=None, elevation=None, hour=None, habitat=None, media=False, name=""):

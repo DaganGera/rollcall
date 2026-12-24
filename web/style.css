@@ -3,12 +3,12 @@
 /* One palette. The dark sections and the light answer sheet only swap these values. */
 :root,.answer{--mist:#EDF0F5;--ridge:#DCE1EC;--haze:#B9C1D3;--ink:#1D2342;--slate:#535C7C;--kurinji:#5A54C4;--kurinji-pale:#CFCDF0;--lichen:#C8571B;--paper:#F8F9FC;--field:#fff}
 :root{--night:#141933;--ember:#F0A277;--gut:max(clamp(1.1rem,4vw,4.5rem),calc((100vw - 1500px)/2));--leaf:4px 40px 4px 4px}
-#bench,#proof,footer{--mist:#141933;--ridge:#29305C;--haze:#4A5388;--ink:#F1F3FA;--slate:#B4BBD8;--kurinji:#B9B5F2;--kurinji-pale:#2C3166;--lichen:#F0A277;--paper:#1D2342;--field:#1D2342;background:var(--mist);color:var(--ink)}
+#game,#bench,#proof,footer{--mist:#141933;--ridge:#29305C;--haze:#4A5388;--ink:#F1F3FA;--slate:#B4BBD8;--kurinji:#B9B5F2;--kurinji-pale:#2C3166;--lichen:#F0A277;--paper:#1D2342;--field:#1D2342;background:var(--mist);color:var(--ink)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:3.6rem;background:var(--mist)}
 body{margin:0;background:var(--mist);color:var(--ink);font:400 1.03rem/1.55 Commissioner,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 section{padding:clamp(4.5rem,10vw,8.5rem) var(--gut)}
-#silence,#links{padding-top:0}
+#silence{padding-top:0}#game{padding-top:clamp(3rem,6vw,5rem)}
 h1,h2,.verdict,.big,.mark,#sayHead{font-variation-settings:"FLAR" 100,"VOLM" 100;letter-spacing:-.022em;text-wrap:balance;margin:0}
 h1{font-weight:820;font-size:clamp(3.1rem,8.1vw,8.6rem);line-height:.94;letter-spacing:-.03em}
 h2{font-weight:790;font-size:clamp(2.1rem,4.5vw,4.4rem);line-height:1.01;max-width:18ch}
@@ -82,16 +82,36 @@ details{margin-top:1.6rem}summary{cursor:pointer;color:var(--slate);width:max-co
 #field{background:var(--paper)}#field td:first-child{font-weight:640}.fieldGrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:clamp(2rem,5vw,5rem)}.fieldGrid h3:first-child{margin-top:.2rem}
 #nilgiris{display:grid;grid-template-columns:minmax(19rem,.62fr) minmax(0,1.38fr);grid-template-rows:auto 1fr;align-items:start;gap:0 clamp(2rem,5vw,5rem)}#nilgiris .head{display:block;margin:0}#nilgiris .controls{align-content:start}#nilgiris h2{margin-bottom:1.6rem;font-size:clamp(2.1rem,3.6vw,3.6rem)}.nilWrap{overflow-x:auto;grid-area:1/2/3/3}#nil{width:100%;min-width:620px}#nil rect{transition:fill .5s}.ramp{width:120px;height:12px;border-radius:3px;background:linear-gradient(90deg in oklab,color-mix(in oklab,var(--kurinji) 8%,var(--paper)),var(--kurinji));display:inline-block}
 #before{padding-top:0}#beforeList article{display:grid;grid-template-columns:minmax(12rem,1.1fr) 1.6fr 1.6fr;gap:.6rem clamp(1.5rem,4vw,4rem);padding:1.9rem 0;border-top:1px solid var(--haze)}#beforeList h3{margin:0;font-size:1.35rem;line-height:1.2;font-weight:720;text-wrap:balance}#beforeList b{color:var(--slate);font-weight:600;font-size:.95rem}#beforeList p{margin:.25rem 0 0;max-width:52ch}.cites{display:flex;flex-wrap:wrap;gap:.1rem 1rem;font-size:.94rem}.cites a{color:var(--kurinji)}
-#proofTable td{vertical-align:middle;padding-block:.55rem;font-size:1.12rem}#proofTable td:nth-child(2){font-variation-settings:"FLAR" 100,"VOLM" 100;font-weight:790;font-size:clamp(1.6rem,2.7vw,2.5rem);letter-spacing:-.02em;line-height:1.1}#proofTable td:nth-child(3){color:var(--slate);font-size:1rem;width:34%}
+#proofTable table{max-width:1100px}#proofTable td{vertical-align:middle;padding-block:.55rem;font-size:1.12rem}#proofTable td:nth-child(2){font-variation-settings:"FLAR" 100,"VOLM" 100;font-weight:790;font-size:clamp(1.6rem,2.7vw,2.5rem);letter-spacing:-.02em;line-height:1.1}#proofTable td:nth-child(3){color:var(--slate);font-size:1rem;width:34%}
 #tip{position:fixed;z-index:9;pointer-events:none;background:#141933;color:#fff;border-radius:3px 14px 3px 3px;padding:.7rem .95rem;font-size:.94rem;line-height:1.45;max-width:300px;opacity:0;transition:opacity .12s}#tip b{font-weight:680}
 
 #proof{padding-bottom:2rem}footer{position:relative;overflow:hidden}footer canvas{display:block;width:100%;height:clamp(300px,40vw,600px);-webkit-mask:linear-gradient(transparent,#000 34%);mask:linear-gradient(transparent,#000 34%)}
 .foot{padding:1.4rem var(--gut) 3rem;display:grid;grid-template-columns:1.2fr 1fr;gap:1rem 5rem;align-items:start}.foot p{margin:0;max-width:62ch}.foot .big{font-weight:790;font-size:clamp(1.8rem,3.4vw,3.2rem);line-height:1.03;max-width:14ch;grid-row:span 2}.fine{font-size:.9rem;color:var(--slate)}
 
-@media(max-width:1000px){#nilgiris{display:block}.head,.trendGrid,.fieldGrid,.benchGrid,.clusterGrid,.foot{grid-template-columns:minmax(0,1fr)}.head{align-items:start}#map{position:static}.mast{gap:1.4rem}}
+/* Guessing game */
+.gameGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(2rem,6vw,7rem);align-items:center}#board{width:100%}.ask .intro{margin-top:1.2rem}
+#askHead{font-variation-settings:"FLAR" 100,"VOLM" 100;font-weight:760;font-size:clamp(1.35rem,2vw,1.9rem);line-height:1.18;letter-spacing:-.015em;margin:2.2rem 0 .6rem;text-wrap:balance}#askBody{margin:0 0 1.3rem;color:var(--slate);max-width:48ch}.ask [aria-live]{min-height:11.5rem}
+#askDo{display:flex;flex-wrap:wrap;gap:.7rem}.act{font:inherit;font-weight:660;font-size:1.1rem;color:#141933;background:#F1F3FA;border:0;border-radius:4px 22px 4px 4px;padding:.85rem 1.5rem .95rem;cursor:pointer;transition:background .2s,border-radius .25s}.act:hover{background:#C9C4FF;border-radius:22px 4px 4px 4px}
+#tally{display:grid;gap:.45rem;margin-top:2rem}#tally div{display:flex;align-items:center;gap:.6rem}#tally span{width:5.5rem;color:var(--slate)}#tally i{width:15px;height:15px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--haze)}#tally .yes{background:var(--kurinji);box-shadow:none}#tally .no{box-shadow:inset 0 0 0 3.5px var(--lichen)}
+.pop{animation:pop .6s cubic-bezier(.2,.8,.2,1)}@keyframes pop{from{r:0}}
+
+/* Adaption's notes */
+#adaption{background:var(--paper)}#noteCases{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.8rem}#noteCases .chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.noteGrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:clamp(1.8rem,5vw,5rem);align-items:start}#evidence{margin:0}#evidence div{display:grid;grid-template-columns:7rem 1fr;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--ridge)}dt{color:var(--slate)}dd{margin:0}
+.sheet{background:var(--mist);border-radius:var(--leaf);padding:clamp(1.2rem,2.6vw,2.4rem)}.sheet .seg{width:max-content;max-width:100%}#noteBox{display:block;width:100%;resize:none;overflow:hidden;border:0;background:none;color:var(--ink);font:500 clamp(1.15rem,1.65vw,1.5rem)/1.45 Commissioner,sans-serif;padding:0;margin:1.5rem 0 1rem}#noteBox:focus-visible{outline-offset:10px}
+#noteVerdict{margin:0 0 1.4rem;padding-left:1.7rem;position:relative;min-height:3.1em;color:var(--slate)}#noteVerdict b{color:var(--ink)}#noteVerdict::before{content:"";position:absolute;left:0;top:.28em;width:14px;height:14px;border-radius:50%;background:var(--kurinji)}#noteVerdict.bad::before{background:none;box-shadow:inset 0 0 0 3.5px var(--lichen)}
+#sneak{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}#sneak span{color:var(--slate);margin-right:.3rem}
+#adaNums{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem clamp(1.5rem,4vw,4rem);margin-top:clamp(2.5rem,5vw,4.5rem);color:var(--slate)}#adaNums b{display:block;font-variation-settings:"FLAR" 100,"VOLM" 100;font-weight:790;font-size:clamp(1.9rem,3.3vw,3.2rem);letter-spacing:-.02em;line-height:1.1;color:var(--ink);margin-bottom:.3rem}
+.by{margin:-.7rem 0 1.2rem;font-size:.94rem;color:var(--slate)}
+
+/* Visits on the hills, proof in dots */
+.peaksWrap{overflow-x:auto;padding-top:1.5rem}#peaks{width:100%;min-width:820px}.flag{cursor:pointer;outline-offset:4px}.flag circle,.flag line{transition:.2s}.flag.on circle:last-of-type{r:21px;fill:var(--ink)}#field .side{background:var(--mist);align-self:start}#field .fieldGrid{margin-top:2.4rem}#visit h3{font-size:1.5rem;font-weight:760}#visit p{margin:.3rem 0;color:var(--slate)}#visit ul{margin:.4rem 0 0;padding-left:1.1rem}#visit li{margin:.35rem 0}
+#who{width:max-content;margin-bottom:2.6rem}#grids{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(2.4rem,5vw,4.5rem) clamp(2rem,6vw,6rem)}#grids figure{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:1.4rem;align-items:end}#grids svg{width:100%}#grids circle{transition:r .4s,fill .4s}#grids b{display:block;font-variation-settings:"FLAR" 100,"VOLM" 100;font-weight:800;font-size:clamp(2.2rem,3.9vw,3.9rem);letter-spacing:-.03em;line-height:1}#grids span{display:block;margin-top:.5rem;color:var(--slate);line-height:1.35}
+
+@media(max-width:1000px){#nilgiris{display:block}#grids{grid-template-columns:1fr 1fr}.gameGrid,.noteGrid,.head,.trendGrid,.fieldGrid,.benchGrid,.clusterGrid,.foot{grid-template-columns:minmax(0,1fr)}.head{align-items:start}#map{position:static}.mast{gap:1.4rem}}
 @media(max-width:700px){
   .title{grid-template-columns:1fr;top:4.6rem}.title p{font-size:1.02rem;max-width:32ch}.voice{font-size:.92rem}.ground{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:.8rem;padding-bottom:1.2rem}.ground p{font-size:1rem}
-  .top,.two,#beforeList article{grid-template-columns:minmax(0,1fr)}.photo{justify-self:start}.bar{grid-template-columns:8.6rem 1fr 2.8rem}.tile{flex-basis:8.6rem}.seg{max-width:100%;overflow-x:auto}.seg button{padding:.42rem .8rem}
+  .top,.two,#beforeList article{grid-template-columns:minmax(0,1fr)}.photo{justify-self:start}.bar{grid-template-columns:8.6rem 1fr 2.8rem}.tile{flex-basis:8.6rem}#grids,#adaNums{grid-template-columns:1fr}.ask [aria-live]{min-height:0}.seg{max-width:100%;overflow-x:auto}.seg button{padding:.42rem .8rem}
   #links,#silence,.trendGrid{overflow-x:auto}#linkMap,#sil,#dumb{min-width:680px}#fieldTable table{min-width:600px}td:first-child{overflow-wrap:normal}#fieldTable td:first-child{white-space:nowrap}.ctx{grid-template-columns:1fr 1fr}.ctx label:last-child{grid-column:1/-1}#proofTable td{font-size:1rem}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

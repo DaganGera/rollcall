@@ -1,0 +1,39 @@
+[
+ {
+  "label": "A daytime bird, heard at night",
+  "evidence": "Status: known species\nAnswer: Greenish warbler\nLikeliest: Greenish warbler 80%; None of the known species 16%\nWhy: The sound alone says Greenish warbler (95%); Unusual for this place or time: usually active by day, recorded at 20:00\nWhat would change it: A clear view or call of Crested serpent eagle, the closest alternative (1%)\nPriority for a visit: 16 out of 100",
+  "draft": "This is most likely Greenish warbler (80%). The sound alone says Greenish warbler (95%). Unusual for this place or time: usually active by day, recorded at 20:00. No special visit is needed.",
+  "adaption": "It is probably a Greenish warbler, and the system is 80% sure. The sound alone says Greenish warbler (95%), though it is unusual here: usually active by day, recorded at 20:00. Priority for a visit is 16 out of 100. Look for a clear view or call of Crested serpent eagle, the closest alternative (1%).",
+  "problems": []
+ },
+ {
+  "label": "Sound and photo disagree",
+  "evidence": "Status: unfamiliar animal, not on the known list\nAnswer: An animal I do not know, probably a bird\nLikeliest: None of the known species 90%; White-cheeked barbet 5%; Orange minivet 4%\nWhy: The sound alone says White-cheeked barbet (51%); The photo alone says Orange minivet (95%); Sound and photo disagree, so confidence was cut; they may show two different animals; After removing the recognised species and the background, animal sound is still left over\nWhat would change it: Without the sound the answer becomes: Orange minivet; Without the photo the answer becomes: ambiguous; A confirmed match to White-cheeked barbet, the nearest known species; A specialist's identification, which would add it to the register\nPriority for a visit: 91 out of 100",
+  "draft": "An animal I do not know, probably a bird. It is 90% likely to be none of the known species. The sound alone says White-cheeked barbet (51%). The photo alone says Orange minivet (95%). Visit soon, and keep the file for a specialist.",
+  "adaption": "It is probably a bird, with None of the known species at 90%. The sound alone says White-cheeked barbet (51%) and the photo alone says Orange minivet (95%), so they disagree. Please visit with priority 91 out of 100 for a specialist's identification.",
+  "problems": []
+ },
+ {
+  "label": "A bird too low on the hill",
+  "evidence": "Status: known species\nAnswer: Nilgiri flycatcher\nLikeliest: Nilgiri flycatcher 86%; None of the known species 13%\nWhy: The photo alone says Nilgiri flycatcher (98%); Unusual for this place or time: 300 m is 400 m outside its usual 700-2600 m\nWhat would change it: A clear view or call of Malabar whistling thrush, the closest alternative (0%)\nPriority for a visit: 22 out of 100",
+  "draft": "This is most likely Nilgiri flycatcher (86%). The photo alone says Nilgiri flycatcher (98%). Unusual for this place or time: 300 m is 400 m outside its usual 700-2600 m. No special visit is needed.",
+  "adaption": "This is probably Nilgiri flycatcher at 86% certainty. The photo alone says Nilgiri flycatcher (98%), even though 300 m is 400 m outside its usual 700-2600 m range. With a visit priority of 22 out of 100, check for a clear view or call of Malabar whistling thrush.",
+  "problems": []
+ },
+ {
+  "label": "Nothing there",
+  "evidence": "Status: no animal found\nAnswer: No animal here, only background\nWhy: No part of the recording sounds like an animal\nWhat would change it: A louder or closer signal; faint animals can still be missed\nProblems with the input: Recording: one channel is silent, so the other was used\nPriority for a visit: 0 out of 100",
+  "draft": "No animal was found here, only background. No part of the recording sounds like an animal. Recording: one channel is silent, so the other was used. Do not count this as an absence, because faint animals can be missed.",
+  "adaption": "No animal was found here, only background. The system is sure because no part of the recording sounds like an animal, making the priority for a visit 0 out of 100. One channel is silent, so the other was used. Do not treat this as proof of absence, since faint animals can still be missed unless a louder or closer signal appears.",
+  "problems": []
+ },
+ {
+  "label": "One we threw out",
+  "evidence": "Status: unfamiliar animal, not on the known list\nAnswer: An animal I do not know, most like the deer\nLikeliest: None of the known species 83%; Sambar 8%; Greater racket-tailed drongo 3%\nWhy: The sound alone matches no known species (78% unfamiliar); The photo alone says Sambar (96%); Sound and photo disagree, so confidence was cut; they may show two different animals; After removing the recognised species and the background, animal sound is still left over\nWhat would change it: Without the sound the answer becomes: Sambar; A confirmed match to Sambar, the nearest known species; A specialist's identification, which would add it to the register\nPriority for a visit: 87 out of 100",
+  "draft": "An animal I do not know, most like the deer. It is 83% likely to be none of the known species. The sound alone matches no known species (78% unfamiliar). The photo alone says Sambar (96%). Visit soon, and keep the file for a specialist.",
+  "adaption": "It is probably an animal not on the known list, most like the deer, and the system is 83% sure. The sound alone matches no known species (78% unfamiliar), though the photo alone says Sambar (96%). Visit soon, as priority is 87 out of 100, and seek a specialist's identification.",
+  "problems": [
+   "hides that sound and photo disagree"
+  ]
+ }
+]

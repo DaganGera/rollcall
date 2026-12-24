@@ -5,11 +5,8 @@
  "quoted_credits": 16.0,
  "run": "dataset-525261a5-b6b0-4aff-99ad-0e9c64553ee9-1798089708996",
  "adapted": 1600,
- "passed_evidence_check": 1565,
+ "passed_evidence_check": 1598,
  "rejected_for": {
-  "claims too much": 20,
-  "states doubt as fact": 5,
-  "urges a visit the evidence does not": 8,
   "hides that sound and photo disagree": 2
  },
  "adaption_quality": {
@@ -30,7 +27,7 @@
  "clean_dataset": "de76b2d5-a2e4-40d1-bbc8-78396f887a8e",
  "training": "3d33c4bd-87d8-4b01-b1c2-0b213c44ee99",
  "phrase_book": {
-  "notes": 767,
+  "notes": 772,
   "kinds": 313,
   "held_out": 300,
   "held_out_with_adaption_wording": 0.643
@@ -41,5 +38,27 @@
   "best_win_rate": 0.7032,
   "used_in_product": false,
   "tested_by_us": false
+ },
+ "planted_mistakes": {
+  "A wrong number": [
+   483,
+   500
+  ],
+  "The wrong animal": [
+   494,
+   500
+  ],
+  "Doubt turned into certainty": [
+   440,
+   440
+  ],
+  "An invented reason": [
+   500,
+   500
+  ],
+  "A visit nobody needs": [
+   500,
+   500
+  ]
  }
 }

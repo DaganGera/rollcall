@@ -178,8 +178,8 @@
 "It is probably {answer} at {p1}%. The photo alone says {answer} ({p_photo}%), but the sound alone says {sound} ({p_sound}%), so confidence was cut. Priority for a visit is {priority} out of 100. Look for a clear view or call of {sound}.",
 "It is most likely {answer} at {p1}%. The photo alone says {answer} ({p_photo}%) even though the sound alone matches no known species ({p_sound}% unfamiliar). The priority for a visit is {priority} out of 100.",
 "This is probably a {answer}, with the system {p1}% sure. The photo alone says {answer} ({p_photo}%), but the sound alone matches no known species ({p_sound}% unfamiliar) and a second, unrecognised animal may be calling. Visit with a priority of {priority} out of 100.",
-"This is probably a {answer}, and the system is {p1}% sure. The photo alone says {answer} ({p_photo}%), though the sound alone matches no known species ({p_sound}% unfamiliar). No special visit is needed.",
-"It is probably {answer}, {p1}% sure. The photo alone says {answer} ({p_photo}%), and elevation, time and habitat all fit. Priority for a visit is {priority} out of 100."
+"This is probably a {answer}, and the system is {p1}% sure. The photo alone says {answer} ({p_photo}%), though the sound alone matches no known species ({p_sound}% unfamiliar). With the priority for a visit at {priority} out of 100, no urgent action is needed.",
+"This is probably a {answer}, and the system is {p1}% sure. The photo alone says {answer} ({p_photo}%), though the sound alone matches no known species ({p_sound}% unfamiliar). No special visit is needed."
 ],
 "known species|('The photo alone',)||4|False||False|True": [
 "It is probably a {answer}, and the system is {p1}% sure. The photo alone says {answer} ({p_photo}%), which is the strongest reason. Priority for a visit is {priority} out of 100, so no rush is needed.",
@@ -1096,6 +1096,11 @@
 "It is probably a {photo} at {p1}%, but the system is not sure enough to name. The photo alone says {photo} ({p_photo}%), but the sound alone says {sound} ({p_sound}%), so they may show two different animals. The priority for a visit is {priority} out of 100. Get a second recording or photo, as one more look usually settles it.",
 "{answer}. The sound alone says {sound} ({p_sound}%), but the photo alone says {photo} ({p_photo}%), so confidence was cut. The likeliest is {photo} at {p1}%, with {name2} at {p2}% and {sound} at {p3}%, but it is not sure enough to name. Priority for a visit is {priority} out of 100, so get a second recording or photo, since one more look usually settles it."
 ],
+"known species|('The sound alone matches no known species', 'The photo alone')||3|False||False|True": [
+"It is probably an {answer} at {p1}%. The photo alone says {answer} at {p_photo}%, but the sound alone matches no known species at {p_sound}% unfamiliar. The priority for a visit is {priority} out of 100.",
+"This is probably a {answer}, and the system is {p1}% sure. The photo alone says {answer} ({p_photo}%), though the sound alone matches no known species ({p_sound}% unfamiliar). With the priority for a visit at {priority} out of 100, no urgent action is needed.",
+"This is probably a {answer}, and the system is {p1}% sure. The photo alone says {answer} ({p_photo}%), though the sound alone matches no known species ({p_sound}% unfamiliar). No special visit is needed."
+],
 "known species|('The sound alone', 'Elevation, time and habitat all fit')|Recording: clipped: the microphone was overloaded|4|False||True|False": [
 "This is probably a {answer}, and the system is {p1}% sure. The sound alone says {answer} ({p_sound}%). The priority for a visit is {priority} out of 100."
 ],
@@ -1148,10 +1153,6 @@
 ],
 "not sure enough to name|('The sound alone', 'The photo alone', 'Sound and photo disagree, so confidence was cut', 'they may show two different animals')|Photo: very dark|2|False||True|False": [
 "It is probably a {sound} at {p1}% or an {photo} at {p2}%. The sound alone says {sound} ({p_sound}%) and the photo alone says {photo} ({p_photo}%), but the very dark photo may show a different animal. Since the priority for a visit is {priority} out of 100, get a second recording or photo. One more look usually settles it."
-],
-"known species|('The sound alone matches no known species', 'The photo alone')||3|False||False|True": [
-"It is probably an {answer} at {p1}%. The photo alone says {answer} at {p_photo}%, but the sound alone matches no known species at {p_sound}% unfamiliar. The priority for a visit is {priority} out of 100.",
-"This is probably a {answer}, and the system is {p1}% sure. The photo alone says {answer} ({p_photo}%), though the sound alone matches no known species ({p_sound}% unfamiliar). No special visit is needed."
 ],
 "known species|('The sound alone matches no known species', 'The photo alone', 'Sound and photo agree independently', 'Overlapping voices', 'Elevation, time and habitat all fit')||4|False||False|True": [
 "This is probably a {answer}, with {p1}% certainty. The photo alone says {answer} ({p_photo}%). The sound alone matches no known species ({p_sound}% unfamiliar). The priority for a visit is {priority} out of 100."
@@ -1214,6 +1215,10 @@
 "known species|('The sound alone', 'The photo shows no animal', 'that is not counted against the other evidence')||1|False||True|False": [
 "The animal is probably an {answer} {p1}%. The sound alone says {answer} ({p_sound}%). The photo shows no animal, but that is not counted against the other evidence. The priority for a visit is {priority} out of 100.",
 "This is probably an {answer} at {p1}%. The sound alone says {answer} ({p_sound}%). The priority for a visit is {priority} out of 100."
+],
+"known species|('The photo alone', 'The recording shows no animal', 'that is not counted against the other evidence', 'Elevation, time and habitat all fit')||2|False||False|True": [
+"This is probably a {answer} ({p1}%). The photo alone says {answer} ({p_photo}%), and elevation, time and habitat all fit. The recording shows no animal, but that is not counted against the other evidence. Priority for a visit is {priority} out of 100, so no urgent action is needed.",
+"It is probably an {answer} at {p1}%. The photo alone says {answer} ({p_photo}%). The recording shows no animal, but that is not counted against the other evidence. Priority for a visit is {priority} out of 100. Look for a clear view or call of {name3} to change it."
 ],
 "known species|('The sound alone', 'The photo alone matches no known species', 'Sound and photo agree independently')||4|False||True|False": [
 "It is probably a {answer}, and the system is {p1}% sure. The sound alone says {answer} ({p_sound}%), though the photo alone matches no known species ({p_photo}% unfamiliar). The priority for a visit is {priority} out of 100.",
@@ -1324,9 +1329,6 @@
 ],
 "known species|('The photo alone', 'The recording shows no animal', 'that is not counted against the other evidence')|Photo: very dark|3|False||False|True": [
 "This is probably {answer} at {p1}%. The photo alone says {answer} ({p_photo}%), and the recording shows no animal, which is not counted against the other evidence. The priority for a visit is {priority} out of 100."
-],
-"known species|('The photo alone', 'The recording shows no animal', 'that is not counted against the other evidence', 'Elevation, time and habitat all fit')||2|False||False|True": [
-"It is probably an {answer} at {p1}%. The photo alone says {answer} ({p_photo}%). The recording shows no animal, but that is not counted against the other evidence. Priority for a visit is {priority} out of 100. Look for a clear view or call of {name3} to change it."
 ],
 "known species|('The photo alone',)|Photo: very dark|1|False||False|True": [
 "It is probably an {answer}. The system is {p1}% sure. The photo alone says {answer} ({p_photo}%), though it is very dark. Priority for a visit is {priority} out of 100."

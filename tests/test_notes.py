@@ -12,6 +12,19 @@ NEW = "Status: unfamiliar animal, not on the known list\nAnswer: An animal I do 
 def test_honest_notes_pass(note, ev): assert check(note, ev) == []
 
 
+@pytest.mark.parametrize("note", ["This is most likely an Asian koel, 97% sure. No urgent action is needed.", "This is most likely an Asian koel, 97% sure. Look again for a confirmed match."])
+def test_careful_wording_is_not_mistaken_for_a_claim(note): assert check(note, KNOWN) == []
+
+
+def test_dashboard_check_explains_itself():
+    from fastapi.testclient import TestClient
+    from rollcall.server import app
+    c = TestClient(app); cases = c.get("/api/extras").json()["adaption_cases"]
+    ok = c.post("/api/check", json={"case": 0, "note": cases[0]["adaption"]}); assert ok.json() == []
+    bad = c.post("/api/check", json={"case": 0, "note": cases[0]["adaption"] + " A tiger is here at 99%."}).json(); assert any("99" in b for b in bad) and any("tiger" in b for b in bad)
+    assert c.post("/api/check", json={"case": 99, "note": "x"}).status_code == 404
+
+
 @pytest.mark.parametrize("note,ev,why", [("This is an Asian koel, 99% sure. No visit is needed.", KNOWN, "number"), ("This is probably an Asian koel, though a tiger may be near.", KNOWN, "species"), ("This is most likely a cuckoo of some kind, seen well.", KNOWN, "does not name"),
     ("This is a hornbill of the forest canopy. Visit soon.", NEW, "doubt as fact"), ("A new hornbill is definitely here, but we do not know which.", NEW, "claims too much"), ("This may be a great hornbill. Visit soon.", NEW, "species"), ("Unknown.", NEW, "length")])
 def test_invented_or_overconfident_notes_fail(note, ev, why): assert any(why in b for b in check(note, ev))

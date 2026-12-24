@@ -8,7 +8,11 @@ It listens to recordings and looks at camera-trap photos from the Nilgiris, name
 
 Each hill moves with a real recording. Tap one to silence it and the others vouch for the sensor. Silence all four and the sensor is the suspect.
 
-![Ten species at 120 sites, with the observer correction on](docs/register.png)
+![Ten species at 120 sites, showing where each one most likely still lives](docs/register.png)
+
+**Play it:** the dashboard opens with a guessing game built from real confirmed sites. An animal has gone silent. Has it left, or was it only missed? Roll Call is right on 64 of the 75 cases, and it never saw the answer for the site it is judging. Believing every silence is right on 47.
+
+![The guessing game: ten species, four surveys and one silence to judge](docs/game.png)
 
 ## What we found in the organisers' data
 
@@ -110,11 +114,16 @@ Code: `rollcall/teach.py`. Check: `python tools/train_teach.py`.
 
 ## Field notes, improved with Adaption
 
+**Try it on the dashboard, under Adaption:** pick a real case, compare our draft with Adaption's version, then edit the note and try to sneak a mistake past the check.
+
+![A real case on the dashboard: the evidence on the left, Adaption's wording on the right, and the check that stopped a planted mistake](docs/adaption.png)
+
 Every answer comes with a short note a ranger can act on. The wording was improved with [Adaption](https://adaptionlabs.ai), and it runs offline.
 
 1. **Our data.** The system wrote 1,600 pairs of evidence and a plain draft note from calibration recordings and photos, and 300 more from the test ones.
 2. **Adaptive Data** rewrote the 1,600 notes under a brief we wrote: plain words, copied numbers, doubt kept as doubt.
-3. **Our evidence check** (`rollcall/notes.py`) rejects a note if it holds a number, species or reason that is not in the evidence, states doubt as fact, hides a disagreement, or urges a visit nobody asked for. 1,565 passed and 35 were thrown out.
+3. **Our evidence check** (`rollcall/notes.py`) rejects a note if it holds a number, species or reason that is not in the evidence, states doubt as fact, hides a disagreement, or urges a visit nobody asked for. 1,598 passed. Two were thrown out because they hid that the sound and the photo disagreed.
+   To test the check itself, `tools/plant_mistakes.py` plants simple mistakes in good notes: a wrong number, a wrong animal, false certainty, an invented reason, a needless visit. It caught 2,417 of 2,440 (99%).
 4. **Phrase book.** Names and numbers are taken out of the approved notes, so their wording can be filled with new evidence, with no network and no language model. Each filled note is checked again. If none fits, the plain note is shown.
 
 | Judged by | Drafts | After Adaption |
@@ -124,7 +133,7 @@ Every answer comes with a short note a ranger can act on. The wording was improv
 
 On the 300 held-out cases, 64% get wording from Adaption and the rest get the plain note. Both scores come from an automatic judge, not from rangers. Our check reads words and numbers, not meaning, so it can miss a subtle mistake. Only species names, percentages and our own sentences were sent to Adaption: no media, no places and none of the organisers' data.
 
-We also tried Adaption's AutoScientist: one round of training for a small language model (Qwen3.5-2B) on an earlier 1,575 approved notes, 10 of which fail our later, stricter check. Adaption's own evaluation gives it a win rate of 70%. We have not tested it ourselves, so it is not part of the system.
+We also tried Adaption's AutoScientist: one round of training for a small language model (Qwen3.5-2B) on an earlier set of 1,575 approved notes. Adaption's own evaluation gives it a win rate of 70%. We have not tested it ourselves, so it is not part of the system.
 
 Dataset `4935159a-9b0e-4bc8-a1a5-8b06d12108f6`; all figures are in [outputs/adaption.json](outputs/adaption.json).
 Code: `tools/adaption_run.py`, `tools/build_phrases.py`. Check: `pytest tests/test_notes.py`.

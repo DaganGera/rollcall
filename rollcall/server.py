@@ -2,10 +2,11 @@
 import json
 from pathlib import Path, PurePath
 import numpy as np, pandas as pd
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import Body, FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from . import stress, teach, anylist
+from .notes import check as note_check
 from .predict import predict, plain, num, SOUND_EXT, IMAGE_EXT
 ROOT = Path(__file__).parents[1]; OUT = ROOT / "outputs"
 app = FastAPI(title="Roll Call", docs_url="/docs")
@@ -32,8 +33,9 @@ def proof():
 def ghost():
     o = OUT / "ghost"; q = pd.read_csv(o / "occupancy_probabilities.csv"); v = pd.read_csv(o / "site_species_verdicts.csv"); s = pd.read_csv(o / "sensor_roll_call.csv"); summ = json.loads((o / "summary.json").read_text())
     n = len(summ["species"]); sites = q.iloc[::4 * n][["site_id", "region"]].reset_index(drop=True); order = sites.sort_values(["region", "site_id"], key=lambda c: c.map({"NORTH": 0, "CENTRAL": 1, "SOUTH": 2}).fillna(c) if c.name == "region" else c).index.to_numpy()
+    high = pd.read_csv(ROOT / "data/ghost/sites.csv").set_index("site_id").elevation_m.pipe(pd.to_numeric, errors="coerce").pipe(lambda s: s.fillna(s.median())).to_dict()
     cells = np.concatenate([np.arange(n) + i * n for i in order]); Q, R = q.probability.to_numpy().reshape(-1, 4), q.detected_raw.to_numpy().reshape(-1, 4)
-    return JSONResponse(dict(species=[dict(id=a, guild=b) for a, b in zip(summ["species"], summ["guild"])], sites=[dict(id=sites.site_id[i], region=sites.region[i]) for i in order], q=Q[cells].round(3).tolist(), raw=R[cells].tolist(), verdict=v.verdict.to_numpy()[cells].tolist(), trends=pd.read_csv(o / "trend_verdicts.csv").to_dict("records"), field=pd.read_csv(o / "field_plan.csv").to_dict("records"), regions=pd.read_csv(o / "region_priority.csv").to_dict("records"), sensors=s.head(8).to_dict("records"), proof=proof()))
+    return JSONResponse(dict(species=[dict(id=a, guild=b) for a, b in zip(summ["species"], summ["guild"])], sites=[dict(id=sites.site_id[i], region=sites.region[i], elevation=float(high.get(sites.site_id[i], 0))) for i in order], q=Q[cells].round(3).tolist(), raw=R[cells].tolist(), verdict=v.verdict.to_numpy()[cells].tolist(), trends=pd.read_csv(o / "trend_verdicts.csv").to_dict("records"), field=pd.read_csv(o / "field_plan.csv").to_dict("records"), regions=pd.read_csv(o / "region_priority.csv").to_dict("records"), sensors=s.head(8).to_dict("records"), proof=proof()))
 
 
 SOUND_BREAKS, IMAGE_BREAKS, LIMIT = {"rain", "mute", "short", "clip"}, {"night", "blur", "block"}, 60_000_000
@@ -111,7 +113,18 @@ def strangers():
 
 
 @app.get("/api/extras")
-def extras(): return JSONResponse({k: json.loads((OUT / f"{k}.json").read_text()) if (OUT / f"{k}.json").exists() else None for k in ("links", "silence", "nilgiris", "literature")})
+def extras(): return JSONResponse({k: json.loads((OUT / f"{k}.json").read_text()) if (OUT / f"{k}.json").exists() else None for k in ("links", "silence", "nilgiris", "literature", "game", "adaption", "adaption_cases")})
+
+
+PLAIN = {"number not in the evidence": "The number {} is not in the evidence", "species not in the evidence": "The evidence never mentions a {}", "does not name the answer": "It does not name the answer, {}", "states doubt as fact": "It states a doubt as a fact", "claims too much": "It claims too much with the word \"{}\"", "reason not in the evidence": "It gives a reason that is not in the evidence", "hides that sound and photo disagree": "It hides that the sound and the photo disagree", "urges a visit the evidence does not": "It urges a visit the evidence does not call for", "wrong scale": "It uses the wrong scale, {}", "length": "It is too short or too long"}
+
+
+@app.post("/api/check")
+def check_note(case: int = Body(...), note: str = Body(...)):
+    """What the evidence does not support in a note about one of the stored cases. An empty list means it may be shown."""
+    C = json.loads((OUT / "adaption_cases.json").read_text())
+    if not 0 <= case < len(C): raise HTTPException(404, "No such case")
+    return [PLAIN.get(k, k).format(v.strip()) for k, _, v in (x.partition(":") for x in note_check(note[:2000], C[case]["evidence"]))]
 
 
 @app.get("/favicon.ico")
