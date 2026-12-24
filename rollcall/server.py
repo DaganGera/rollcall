@@ -1,10 +1,12 @@
 """Offline server: the dashboard and the prediction API. Run: python -m rollcall.server"""
 import json
-from pathlib import Path
+from pathlib import Path, PurePath
 import numpy as np, pandas as pd
-from fastapi import FastAPI
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+from . import stress
+from .predict import predict, plain, num, SOUND_EXT, IMAGE_EXT
 ROOT = Path(__file__).parents[1]; OUT = ROOT / "outputs"
 app = FastAPI(title="Roll Call", docs_url="/docs")
 app.mount("/web", StaticFiles(directory=ROOT / "web"), name="web")
@@ -32,6 +34,53 @@ def ghost():
     n = len(summ["species"]); sites = q.iloc[::4 * n][["site_id", "region"]].reset_index(drop=True); order = sites.sort_values(["region", "site_id"], key=lambda c: c.map({"NORTH": 0, "CENTRAL": 1, "SOUTH": 2}).fillna(c) if c.name == "region" else c).index.to_numpy()
     cells = np.concatenate([np.arange(n) + i * n for i in order]); Q, R = q.probability.to_numpy().reshape(-1, 4), q.detected_raw.to_numpy().reshape(-1, 4)
     return JSONResponse(dict(species=[dict(id=a, guild=b) for a, b in zip(summ["species"], summ["guild"])], sites=[dict(id=sites.site_id[i], region=sites.region[i]) for i in order], q=Q[cells].round(3).tolist(), raw=R[cells].tolist(), verdict=v.verdict.to_numpy()[cells].tolist(), trends=pd.read_csv(o / "trend_verdicts.csv").to_dict("records"), field=pd.read_csv(o / "field_plan.csv").to_dict("records"), sensors=s.head(8).to_dict("records"), proof=proof()))
+
+
+SOUND_BREAKS, IMAGE_BREAKS, LIMIT = {"rain", "mute", "short", "clip"}, {"night", "blur", "block"}, 60_000_000
+
+
+def sample_list(): p = ROOT / "web/samples/samples.json"; return json.loads(p.read_text()) if p.exists() else []
+
+
+@app.get("/api/samples")
+def samples(): return [{k: v for k, v in s.items() if k not in ("sound", "image")} for s in sample_list()]
+
+
+@app.post("/api/predict")
+def one(sound: UploadFile | None = File(None), image: UploadFile | None = File(None), sample: str = Form(""), elevation: str = Form(""), hour: str = Form(""), habitat: str = Form(""), breaks: str = Form(""), media: bool = Form(True)):
+    """Send a recording, a photo or both. Context fields are optional and may be blank or malformed."""
+    s, i = (f.file.read(LIMIT + 1) if f else None for f in (sound, image))
+    if any(b and len(b) > LIMIT for b in (s, i)): raise HTTPException(413, "Files must be smaller than 60 MB")
+    if sample:
+        x = next((x for x in sample_list() if x["id"] == sample), None)
+        if not x: raise HTTPException(404, "No such sample")
+        s, i = ((ROOT / "web/samples" / x[k]).read_bytes() if x.get(k) else None for k in ("sound", "image"))
+    if s is None and i is None: raise HTTPException(422, "Send a recording, a photo or both")
+    b = set(breaks.split(","))
+    try:
+        if s and b & SOUND_BREAKS: s = stress.sound(s, [k for k in ("short", "rain", "clip", "mute") if k in b])
+        if i and b & IMAGE_BREAKS: i = stress.image(i, [k for k in ("block", "blur", "night") if k in b])
+    except Exception: pass                       # unreadable files go on to the predictor, which explains what is wrong
+    if "nosound" in b: s = None
+    if "noimage" in b: i = None
+    return JSONResponse(plain(predict(s, i, num(elevation), num(hour), habitat or None, media=media)))
+
+
+@app.post("/api/batch")
+def batch(files: list[UploadFile] = File(...)):
+    """Many files at once. Files sharing a name stem are treated as one observation."""
+    obs = {}
+    for f in files:
+        p = PurePath(f.filename or "file"); k = "sound" if p.suffix.lower() in SOUND_EXT else "image" if p.suffix.lower() in IMAGE_EXT else None
+        if k: obs.setdefault(p.stem if k not in obs.get(p.stem, {}) else p.name, {})[k] = f.file.read(LIMIT)
+    return JSONResponse([plain({k: v for k, v in predict(**o, name=n).items() if k not in ("sound", "image")}) for n, o in obs.items()])
+
+
+@app.get("/api/strangers")
+def strangers():
+    p = OUT / "strangers.json"
+    if not p.exists(): raise HTTPException(404, "Clusters have not been built yet")
+    return JSONResponse(json.loads(p.read_text()))
 
 
 def main():
