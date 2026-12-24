@@ -1,0 +1,31 @@
+{
+ "auc": 0.9783,
+ "logloss": 0.1881,
+ "f1": 0.9196,
+ "accuracy": 0.9206,
+ "calibration_error": 0.0123,
+ "loss_auc": 0.9509,
+ "verdict_acc_all": 0.8383,
+ "verdict_acc_when_sure": 0.8992,
+ "undecidable": 0.1483,
+ "loss_precision": 0.8619,
+ "loss_recall": 0.6485,
+ "raw_loss_precision": 0.3884,
+ "raw_loss_recall": 0.4653,
+ "trend_error_all": 0.0442,
+ "raw_trend_error_all": 0.1167,
+ "interval_cover_all": 0.9,
+ "interval_cover_region": 0.9667,
+ "trend_bias": -0.0175,
+ "fixed_by_plan": 78.625,
+ "fixed_by_raw_decline": 65.7417,
+ "fixed_by_most_sites": 73.3917,
+ "fixed_by_random": 61.55,
+ "fixed_by_perfect_foresight": 106.35,
+ "bias_by_wave": {
+  "W0": 0.008,
+  "W1": -0.009,
+  "W2": -0.004,
+  "W3": -0.009
+ }
+}

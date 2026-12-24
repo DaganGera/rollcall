@@ -1,0 +1,1201 @@
+site_id,region,species_id,guild,conservation_weight,raw_first,raw_last,p_lost,p_gained,p_kept,p_absent,verdict,confidence,likely_lost_by,split
+SITE-001,CENTRAL,SP01,canopy_bird,3.0,1,1,0.5905,0.0293,0.2875,0.0927,undecidable,0.5905,W3,BLIND
+SITE-001,CENTRAL,SP02,ground_mammal,1.0,1,1,0.0008,0.0001,0.9991,0.0,"stable, present",0.9991,,BLIND
+SITE-001,CENTRAL,SP03,amphibian,2.0,1,0,0.6192,0.0012,0.3735,0.0061,undecidable,0.6192,W3,BLIND
+SITE-001,CENTRAL,SP04,nocturnal_mammal,4.0,1,1,0.0387,0.0036,0.9575,0.0002,"stable, present",0.9575,,BLIND
+SITE-001,CENTRAL,SP05,understory_bird,2.0,0,1,0.0,0.9965,0.0022,0.0014,genuine gain,0.9965,,BLIND
+SITE-001,CENTRAL,SP06,canopy_bird,1.0,1,1,0.0005,0.0,0.9995,0.0,"stable, present",0.9995,,BLIND
+SITE-001,CENTRAL,SP07,ground_mammal,4.0,1,1,0.5959,0.0,0.4041,0.0,undecidable,0.5959,W2,BLIND
+SITE-001,CENTRAL,SP08,amphibian,2.0,1,1,0.0007,0.0,0.9993,0.0,"stable, present",0.9993,,BLIND
+SITE-001,CENTRAL,SP09,nocturnal_mammal,3.0,1,1,0.0532,0.1847,0.7466,0.0154,"stable, present",0.7466,,BLIND
+SITE-001,CENTRAL,SP10,understory_bird,1.0,1,1,0.0003,0.1636,0.836,0.0001,"stable, present",0.836,,BLIND
+SITE-002,NORTH,SP01,canopy_bird,3.0,1,1,0.2395,0.069,0.0279,0.6636,"stable, absent",0.6636,,CAL
+SITE-002,NORTH,SP02,ground_mammal,1.0,1,0,0.1133,0.0006,0.886,0.0001,false loss (still there),0.886,,CAL
+SITE-002,NORTH,SP03,amphibian,2.0,1,1,0.1239,0.0001,0.876,0.0,"stable, present",0.876,,CAL
+SITE-002,NORTH,SP04,nocturnal_mammal,4.0,0,0,0.0059,0.1116,0.0054,0.8771,"stable, absent",0.8771,,CAL
+SITE-002,NORTH,SP05,understory_bird,2.0,0,0,0.0003,0.0245,0.0,0.9753,"stable, absent",0.9753,,CAL
+SITE-002,NORTH,SP06,canopy_bird,1.0,1,1,0.0383,0.0468,0.9128,0.0021,"stable, present",0.9128,,CAL
+SITE-002,NORTH,SP07,ground_mammal,4.0,1,1,0.1704,0.0001,0.8295,0.0,"stable, present",0.8295,,CAL
+SITE-002,NORTH,SP08,amphibian,2.0,1,0,0.2989,0.0043,0.6469,0.0499,undecidable,0.6469,,CAL
+SITE-002,NORTH,SP09,nocturnal_mammal,3.0,1,1,0.1289,0.0181,0.85,0.003,"stable, present",0.85,,CAL
+SITE-002,NORTH,SP10,understory_bird,1.0,1,1,0.0001,0.0004,0.9995,0.0,"stable, present",0.9995,,CAL
+SITE-003,SOUTH,SP01,canopy_bird,3.0,0,1,0.0817,0.0393,0.0062,0.8728,false gain (never there),0.8728,,CAL
+SITE-003,SOUTH,SP02,ground_mammal,1.0,1,1,0.0151,0.0018,0.9831,0.0,"stable, present",0.9831,,CAL
+SITE-003,SOUTH,SP03,amphibian,2.0,0,0,0.0272,0.0011,0.0,0.9716,"stable, absent",0.9716,,CAL
+SITE-003,SOUTH,SP04,nocturnal_mammal,4.0,1,1,0.0124,0.0377,0.0032,0.9467,"stable, absent",0.9467,,CAL
+SITE-003,SOUTH,SP05,understory_bird,2.0,1,0,0.7138,0.0023,0.0047,0.2792,genuine loss,0.7138,W3,CAL
+SITE-003,SOUTH,SP06,canopy_bird,1.0,1,1,0.0005,0.1759,0.8234,0.0001,"stable, present",0.8234,,CAL
+SITE-003,SOUTH,SP07,ground_mammal,4.0,1,1,0.1307,0.0013,0.8678,0.0002,"stable, present",0.8678,,CAL
+SITE-003,SOUTH,SP08,amphibian,2.0,1,0,0.4854,0.0002,0.5143,0.0002,undecidable,0.5143,,CAL
+SITE-003,SOUTH,SP09,nocturnal_mammal,3.0,0,1,0.0187,0.0294,0.0012,0.9508,false gain (never there),0.9508,,CAL
+SITE-003,SOUTH,SP10,understory_bird,1.0,1,1,0.0,0.0011,0.9988,0.0,"stable, present",0.9988,,CAL
+SITE-004,NORTH,SP01,canopy_bird,3.0,1,0,0.4396,0.0011,0.5584,0.0009,undecidable,0.5584,,BLIND
+SITE-004,NORTH,SP02,ground_mammal,1.0,1,1,0.1035,0.138,0.44,0.3185,undecidable,0.44,,BLIND
+SITE-004,NORTH,SP03,amphibian,2.0,1,0,0.1125,0.0531,0.0094,0.8249,false loss (never there),0.8249,,BLIND
+SITE-004,NORTH,SP04,nocturnal_mammal,4.0,0,1,0.014,0.2169,0.0152,0.754,false gain (never there),0.754,,BLIND
+SITE-004,NORTH,SP05,understory_bird,2.0,1,0,0.0984,0.0114,0.0013,0.8889,false loss (never there),0.8889,,BLIND
+SITE-004,NORTH,SP06,canopy_bird,1.0,1,1,0.0021,0.0341,0.9637,0.0001,"stable, present",0.9637,,BLIND
+SITE-004,NORTH,SP07,ground_mammal,4.0,0,0,0.0012,0.0588,0.0001,0.9399,"stable, absent",0.9399,,BLIND
+SITE-004,NORTH,SP08,amphibian,2.0,1,1,0.0002,0.0002,0.9996,0.0,"stable, present",0.9996,,BLIND
+SITE-004,NORTH,SP09,nocturnal_mammal,3.0,1,1,0.0724,0.061,0.0118,0.8548,"stable, absent",0.8548,,BLIND
+SITE-004,NORTH,SP10,understory_bird,1.0,1,1,0.2059,0.0,0.7941,0.0,"stable, present",0.7941,,BLIND
+SITE-005,CENTRAL,SP01,canopy_bird,3.0,1,1,0.8558,0.0004,0.1413,0.0025,hidden loss,0.8558,W2,BLIND
+SITE-005,CENTRAL,SP02,ground_mammal,1.0,1,0,0.7027,0.0,0.2973,0.0,genuine loss,0.7027,W3,BLIND
+SITE-005,CENTRAL,SP03,amphibian,2.0,0,0,0.1383,0.1949,0.0585,0.6083,undecidable,0.6083,,BLIND
+SITE-005,CENTRAL,SP04,nocturnal_mammal,4.0,1,1,0.046,0.0002,0.9538,0.0,"stable, present",0.9538,,BLIND
+SITE-005,CENTRAL,SP05,understory_bird,2.0,1,0,0.9896,0.0,0.0104,0.0,genuine loss,0.9896,W2,BLIND
+SITE-005,CENTRAL,SP06,canopy_bird,1.0,0,1,0.0,0.9874,0.01,0.0026,genuine gain,0.9874,,BLIND
+SITE-005,CENTRAL,SP07,ground_mammal,4.0,1,0,0.973,0.0,0.0266,0.0004,genuine loss,0.973,W2,BLIND
+SITE-005,CENTRAL,SP08,amphibian,2.0,1,0,0.1874,0.0064,0.0048,0.8014,false loss (never there),0.8014,,BLIND
+SITE-005,CENTRAL,SP09,nocturnal_mammal,3.0,0,0,0.0254,0.0886,0.0063,0.8797,"stable, absent",0.8797,,BLIND
+SITE-005,CENTRAL,SP10,understory_bird,1.0,1,1,0.0008,0.0004,0.9988,0.0,"stable, present",0.9988,,BLIND
+SITE-006,NORTH,SP01,canopy_bird,3.0,1,0,0.8097,0.0001,0.1899,0.0003,genuine loss,0.8097,W2,CAL
+SITE-006,NORTH,SP02,ground_mammal,1.0,0,0,0.004,0.3417,0.0182,0.6361,undecidable,0.6361,,CAL
+SITE-006,NORTH,SP03,amphibian,2.0,1,1,0.2415,0.0068,0.7482,0.0035,"stable, present",0.7482,,CAL
+SITE-006,NORTH,SP04,nocturnal_mammal,4.0,1,1,0.173,0.0,0.827,0.0,"stable, present",0.827,,CAL
+SITE-006,NORTH,SP05,understory_bird,2.0,1,1,0.2507,0.0207,0.7216,0.007,"stable, present",0.7216,,CAL
+SITE-006,NORTH,SP06,canopy_bird,1.0,1,1,0.0986,0.002,0.8992,0.0002,"stable, present",0.8992,,CAL
+SITE-006,NORTH,SP07,ground_mammal,4.0,1,1,0.0047,0.7616,0.1883,0.0454,hidden gain,0.7616,,CAL
+SITE-006,NORTH,SP08,amphibian,2.0,1,0,0.1077,0.0001,0.8922,0.0,false loss (still there),0.8922,,CAL
+SITE-006,NORTH,SP09,nocturnal_mammal,3.0,0,0,0.0468,0.0391,0.0024,0.9117,"stable, absent",0.9117,,CAL
+SITE-006,NORTH,SP10,understory_bird,1.0,1,1,0.5259,0.0001,0.4737,0.0003,undecidable,0.5259,W1,CAL
+SITE-007,SOUTH,SP01,canopy_bird,3.0,1,1,0.5663,0.0607,0.1467,0.2263,undecidable,0.5663,W3,BLIND
+SITE-007,SOUTH,SP02,ground_mammal,1.0,1,1,0.0093,0.0,0.9907,0.0,"stable, present",0.9907,,BLIND
+SITE-007,SOUTH,SP03,amphibian,2.0,1,0,0.979,0.0001,0.011,0.0099,genuine loss,0.979,W2,BLIND
+SITE-007,SOUTH,SP04,nocturnal_mammal,4.0,1,1,0.0093,0.0067,0.9837,0.0002,"stable, present",0.9837,,BLIND
+SITE-007,SOUTH,SP05,understory_bird,2.0,0,0,0.0011,0.0007,0.0,0.9982,"stable, absent",0.9982,,BLIND
+SITE-007,SOUTH,SP06,canopy_bird,1.0,0,1,0.0099,0.0532,0.0006,0.9363,false gain (never there),0.9363,,BLIND
+SITE-007,SOUTH,SP07,ground_mammal,4.0,0,1,0.0123,0.0014,0.0,0.9863,false gain (never there),0.9863,,BLIND
+SITE-007,SOUTH,SP08,amphibian,2.0,1,1,0.0004,0.0278,0.9719,0.0,"stable, present",0.9719,,BLIND
+SITE-007,SOUTH,SP09,nocturnal_mammal,3.0,0,1,0.0256,0.0071,0.0004,0.9669,false gain (never there),0.9669,,BLIND
+SITE-007,SOUTH,SP10,understory_bird,1.0,1,0,0.0488,0.0043,0.0007,0.9463,false loss (never there),0.9463,,BLIND
+SITE-008,NORTH,SP01,canopy_bird,3.0,1,0,0.0868,0.0145,0.0026,0.8961,false loss (never there),0.8961,,CAL
+SITE-008,NORTH,SP02,ground_mammal,1.0,1,1,0.0036,0.0003,0.9961,0.0,"stable, present",0.9961,,CAL
+SITE-008,NORTH,SP03,amphibian,2.0,0,0,0.0165,0.0167,0.0005,0.9662,"stable, absent",0.9662,,CAL
+SITE-008,NORTH,SP04,nocturnal_mammal,4.0,1,1,0.0881,0.0089,0.8992,0.0038,"stable, present",0.8992,,CAL
+SITE-008,NORTH,SP05,understory_bird,2.0,1,1,0.008,0.0124,0.0001,0.9794,"stable, absent",0.9794,,CAL
+SITE-008,NORTH,SP06,canopy_bird,1.0,1,0,0.8228,0.0,0.1772,0.0,genuine loss,0.8228,W2,CAL
+SITE-008,NORTH,SP07,ground_mammal,4.0,1,0,0.4095,0.0346,0.0281,0.5278,undecidable,0.5278,,CAL
+SITE-008,NORTH,SP08,amphibian,2.0,1,0,0.6702,0.001,0.2821,0.0467,genuine loss,0.6702,W1,CAL
+SITE-008,NORTH,SP09,nocturnal_mammal,3.0,1,1,0.0088,0.7978,0.0704,0.123,hidden gain,0.7978,,CAL
+SITE-008,NORTH,SP10,understory_bird,1.0,1,1,0.0001,0.0,0.9999,0.0,"stable, present",0.9999,,CAL
+SITE-009,SOUTH,SP01,canopy_bird,3.0,0,0,0.0385,0.0063,0.0003,0.955,"stable, absent",0.955,,BLIND
+SITE-009,SOUTH,SP02,ground_mammal,1.0,1,1,0.0047,0.0014,0.9939,0.0,"stable, present",0.9939,,BLIND
+SITE-009,SOUTH,SP03,amphibian,2.0,1,1,0.8456,0.0,0.1542,0.0002,hidden loss,0.8456,W2,BLIND
+SITE-009,SOUTH,SP04,nocturnal_mammal,4.0,0,1,0.015,0.0158,0.0003,0.969,false gain (never there),0.969,,BLIND
+SITE-009,SOUTH,SP05,understory_bird,2.0,0,1,0.0035,0.006,0.0,0.9905,false gain (never there),0.9905,,BLIND
+SITE-009,SOUTH,SP06,canopy_bird,1.0,1,0,0.0557,0.0028,0.0002,0.9413,false loss (never there),0.9413,,BLIND
+SITE-009,SOUTH,SP07,ground_mammal,4.0,1,1,0.2984,0.0122,0.0059,0.6835,"stable, absent",0.6835,,BLIND
+SITE-009,SOUTH,SP08,amphibian,2.0,0,1,0.0001,0.1256,0.8742,0.0,false gain (always there),0.8742,,BLIND
+SITE-009,SOUTH,SP09,nocturnal_mammal,3.0,1,0,0.9892,0.0,0.006,0.0048,genuine loss,0.9892,W2,BLIND
+SITE-009,SOUTH,SP10,understory_bird,1.0,1,1,0.0099,0.0057,0.0001,0.9844,"stable, absent",0.9844,,BLIND
+SITE-010,SOUTH,SP01,canopy_bird,3.0,1,1,0.6617,0.0007,0.336,0.0016,hidden loss,0.6617,W3,BLIND
+SITE-010,SOUTH,SP02,ground_mammal,1.0,1,1,0.0508,0.0,0.9492,0.0,"stable, present",0.9492,,BLIND
+SITE-010,SOUTH,SP03,amphibian,2.0,1,0,0.8435,0.0001,0.1562,0.0003,genuine loss,0.8435,W2,BLIND
+SITE-010,SOUTH,SP04,nocturnal_mammal,4.0,1,0,0.3387,0.0302,0.6062,0.0249,undecidable,0.6062,,BLIND
+SITE-010,SOUTH,SP05,understory_bird,2.0,0,1,0.0041,0.6906,0.0088,0.2965,genuine gain,0.6906,,BLIND
+SITE-010,SOUTH,SP06,canopy_bird,1.0,1,1,0.0087,0.0001,0.9913,0.0,"stable, present",0.9913,,BLIND
+SITE-010,SOUTH,SP07,ground_mammal,4.0,0,0,0.0043,0.1198,0.0006,0.8752,"stable, absent",0.8752,,BLIND
+SITE-010,SOUTH,SP08,amphibian,2.0,1,1,0.0334,0.0287,0.9368,0.0012,"stable, present",0.9368,,BLIND
+SITE-010,SOUTH,SP09,nocturnal_mammal,3.0,0,1,0.0089,0.2445,0.0028,0.7438,false gain (never there),0.7438,,BLIND
+SITE-010,SOUTH,SP10,understory_bird,1.0,1,1,0.0002,0.0011,0.9987,0.0,"stable, present",0.9987,,BLIND
+SITE-011,CENTRAL,SP01,canopy_bird,3.0,1,0,0.883,0.0001,0.1158,0.001,genuine loss,0.883,W2,BLIND
+SITE-011,CENTRAL,SP02,ground_mammal,1.0,1,1,0.0242,0.3304,0.6277,0.0177,undecidable,0.6277,,BLIND
+SITE-011,CENTRAL,SP03,amphibian,2.0,0,1,0.0234,0.6261,0.1904,0.1602,undecidable,0.6261,,BLIND
+SITE-011,CENTRAL,SP04,nocturnal_mammal,4.0,0,1,0.0186,0.5384,0.2268,0.2163,undecidable,0.5384,,BLIND
+SITE-011,CENTRAL,SP05,understory_bird,2.0,0,0,0.0034,0.0536,0.0002,0.9428,"stable, absent",0.9428,,BLIND
+SITE-011,CENTRAL,SP06,canopy_bird,1.0,1,0,0.3006,0.0014,0.6974,0.0006,false loss (still there),0.6974,,BLIND
+SITE-011,CENTRAL,SP07,ground_mammal,4.0,1,1,0.0947,0.1653,0.718,0.022,"stable, present",0.718,,BLIND
+SITE-011,CENTRAL,SP08,amphibian,2.0,1,1,0.0,0.0112,0.9887,0.0,"stable, present",0.9887,,BLIND
+SITE-011,CENTRAL,SP09,nocturnal_mammal,3.0,1,1,0.014,0.0039,0.982,0.0001,"stable, present",0.982,,BLIND
+SITE-011,CENTRAL,SP10,understory_bird,1.0,1,1,0.0007,0.0,0.9993,0.0,"stable, present",0.9993,,BLIND
+SITE-012,CENTRAL,SP01,canopy_bird,3.0,1,1,0.295,0.0001,0.7049,0.0,"stable, present",0.7049,,CAL
+SITE-012,CENTRAL,SP02,ground_mammal,1.0,1,1,0.0666,0.064,0.0069,0.8625,"stable, absent",0.8625,,CAL
+SITE-012,CENTRAL,SP03,amphibian,2.0,1,1,0.0534,0.0856,0.0063,0.8547,"stable, absent",0.8547,,CAL
+SITE-012,CENTRAL,SP04,nocturnal_mammal,4.0,1,0,0.0335,0.0475,0.003,0.9159,false loss (never there),0.9159,,CAL
+SITE-012,CENTRAL,SP05,understory_bird,2.0,0,1,0.0003,0.0662,0.0,0.9335,false gain (never there),0.9335,,CAL
+SITE-012,CENTRAL,SP06,canopy_bird,1.0,1,1,0.0209,0.0,0.9791,0.0,"stable, present",0.9791,,CAL
+SITE-012,CENTRAL,SP07,ground_mammal,4.0,0,0,0.0229,0.0162,0.0004,0.9605,"stable, absent",0.9605,,CAL
+SITE-012,CENTRAL,SP08,amphibian,2.0,1,1,0.0007,0.0,0.9993,0.0,"stable, present",0.9993,,CAL
+SITE-012,CENTRAL,SP09,nocturnal_mammal,3.0,1,0,0.8778,0.0016,0.1073,0.0133,genuine loss,0.8778,W2,CAL
+SITE-012,CENTRAL,SP10,understory_bird,1.0,1,1,0.0901,0.0004,0.9094,0.0,"stable, present",0.9094,,CAL
+SITE-013,NORTH,SP01,canopy_bird,3.0,1,1,0.894,0.0029,0.0576,0.0455,hidden loss,0.894,W1,CAL
+SITE-013,NORTH,SP02,ground_mammal,1.0,1,1,0.3793,0.0,0.6207,0.0,undecidable,0.6207,,CAL
+SITE-013,NORTH,SP03,amphibian,2.0,0,1,0.0014,0.6426,0.0054,0.3506,undecidable,0.6426,,CAL
+SITE-013,NORTH,SP04,nocturnal_mammal,4.0,1,0,0.3103,0.0001,0.6896,0.0,false loss (still there),0.6896,,CAL
+SITE-013,NORTH,SP05,understory_bird,2.0,1,0,0.0011,0.0109,0.0,0.9879,false loss (never there),0.9879,,CAL
+SITE-013,NORTH,SP06,canopy_bird,1.0,1,1,0.0883,0.0,0.9117,0.0,"stable, present",0.9117,,CAL
+SITE-013,NORTH,SP07,ground_mammal,4.0,1,0,0.3313,0.0145,0.0075,0.6467,undecidable,0.6467,,CAL
+SITE-013,NORTH,SP08,amphibian,2.0,1,0,0.2555,0.0002,0.7443,0.0001,false loss (still there),0.7443,,CAL
+SITE-013,NORTH,SP09,nocturnal_mammal,3.0,1,1,0.0002,0.1882,0.0001,0.8116,"stable, absent",0.8116,,CAL
+SITE-013,NORTH,SP10,understory_bird,1.0,1,1,0.0493,0.0,0.9507,0.0,"stable, present",0.9507,,CAL
+SITE-014,SOUTH,SP01,canopy_bird,3.0,0,1,0.0368,0.0072,0.0003,0.9557,false gain (never there),0.9557,,CAL
+SITE-014,SOUTH,SP02,ground_mammal,1.0,1,1,0.0266,0.0,0.9734,0.0,"stable, present",0.9734,,CAL
+SITE-014,SOUTH,SP03,amphibian,2.0,1,1,0.0211,0.0,0.9789,0.0,"stable, present",0.9789,,CAL
+SITE-014,SOUTH,SP04,nocturnal_mammal,4.0,1,1,0.0038,0.0091,0.9871,0.0,"stable, present",0.9871,,CAL
+SITE-014,SOUTH,SP05,understory_bird,2.0,0,1,0.0004,0.0173,0.0,0.9823,false gain (never there),0.9823,,CAL
+SITE-014,SOUTH,SP06,canopy_bird,1.0,1,1,0.0,0.0,1.0,0.0,"stable, present",1.0,,CAL
+SITE-014,SOUTH,SP07,ground_mammal,4.0,0,1,0.0004,0.946,0.0416,0.012,genuine gain,0.946,,CAL
+SITE-014,SOUTH,SP08,amphibian,2.0,1,0,0.3021,0.0002,0.6976,0.0001,false loss (still there),0.6976,,CAL
+SITE-014,SOUTH,SP09,nocturnal_mammal,3.0,1,0,0.9804,0.0001,0.0135,0.0061,genuine loss,0.9804,W2,CAL
+SITE-014,SOUTH,SP10,understory_bird,1.0,1,1,0.0043,0.0,0.9957,0.0,"stable, present",0.9957,,CAL
+SITE-015,NORTH,SP01,canopy_bird,3.0,1,0,0.4921,0.0066,0.0074,0.4939,undecidable,0.4939,,BLIND
+SITE-015,NORTH,SP02,ground_mammal,1.0,0,1,0.0446,0.3796,0.0644,0.5114,undecidable,0.5114,,BLIND
+SITE-015,NORTH,SP03,amphibian,2.0,1,0,0.9024,0.0,0.0973,0.0003,genuine loss,0.9024,W2,BLIND
+SITE-015,NORTH,SP04,nocturnal_mammal,4.0,1,0,0.5878,0.0001,0.4119,0.0002,undecidable,0.5878,W3,BLIND
+SITE-015,NORTH,SP05,understory_bird,2.0,1,0,0.9698,0.0,0.0302,0.0,genuine loss,0.9698,W3,BLIND
+SITE-015,NORTH,SP06,canopy_bird,1.0,1,1,0.023,0.0,0.977,0.0,"stable, present",0.977,,BLIND
+SITE-015,NORTH,SP07,ground_mammal,4.0,0,0,0.1216,0.0307,0.0044,0.8433,"stable, absent",0.8433,,BLIND
+SITE-015,NORTH,SP08,amphibian,2.0,1,1,0.0751,0.0001,0.9248,0.0,"stable, present",0.9248,,BLIND
+SITE-015,NORTH,SP09,nocturnal_mammal,3.0,0,0,0.0087,0.0259,0.0004,0.965,"stable, absent",0.965,,BLIND
+SITE-015,NORTH,SP10,understory_bird,1.0,1,1,0.0032,0.7133,0.2723,0.0111,hidden gain,0.7133,,BLIND
+SITE-016,NORTH,SP01,canopy_bird,3.0,0,0,0.0287,0.0616,0.0047,0.905,"stable, absent",0.905,,CAL
+SITE-016,NORTH,SP02,ground_mammal,1.0,1,0,0.1358,0.0001,0.864,0.0001,false loss (still there),0.864,,CAL
+SITE-016,NORTH,SP03,amphibian,2.0,1,0,0.5051,0.0043,0.0046,0.486,undecidable,0.5051,W1,CAL
+SITE-016,NORTH,SP04,nocturnal_mammal,4.0,1,1,0.0937,0.235,0.4942,0.177,undecidable,0.4942,,CAL
+SITE-016,NORTH,SP05,understory_bird,2.0,0,0,0.0015,0.0075,0.0,0.991,"stable, absent",0.991,,CAL
+SITE-016,NORTH,SP06,canopy_bird,1.0,1,1,0.0122,0.0003,0.9875,0.0,"stable, present",0.9875,,CAL
+SITE-016,NORTH,SP07,ground_mammal,4.0,0,0,0.0232,0.0163,0.0009,0.9596,"stable, absent",0.9596,,CAL
+SITE-016,NORTH,SP08,amphibian,2.0,1,1,0.2074,0.0,0.7926,0.0,"stable, present",0.7926,,CAL
+SITE-016,NORTH,SP09,nocturnal_mammal,3.0,1,1,0.4059,0.0572,0.2277,0.3092,undecidable,0.4059,,CAL
+SITE-016,NORTH,SP10,understory_bird,1.0,0,0,0.0033,0.0062,0.0,0.9905,"stable, absent",0.9905,,CAL
+SITE-017,SOUTH,SP01,canopy_bird,3.0,0,1,0.0022,0.1832,0.0007,0.8139,false gain (never there),0.8139,,BLIND
+SITE-017,SOUTH,SP02,ground_mammal,1.0,1,1,0.0007,0.002,0.0,0.9973,"stable, absent",0.9973,,BLIND
+SITE-017,SOUTH,SP03,amphibian,2.0,0,1,0.0989,0.2817,0.0541,0.5654,undecidable,0.5654,,BLIND
+SITE-017,SOUTH,SP04,nocturnal_mammal,4.0,0,1,0.0071,0.8194,0.0672,0.1063,genuine gain,0.8194,,BLIND
+SITE-017,SOUTH,SP05,understory_bird,2.0,1,1,0.0012,0.0,0.9988,0.0,"stable, present",0.9988,,BLIND
+SITE-017,SOUTH,SP06,canopy_bird,1.0,0,1,0.0,0.9449,0.0002,0.0548,genuine gain,0.9449,,BLIND
+SITE-017,SOUTH,SP07,ground_mammal,4.0,1,1,0.0103,0.0052,0.0001,0.9845,"stable, absent",0.9845,,BLIND
+SITE-017,SOUTH,SP08,amphibian,2.0,0,1,0.1986,0.0012,0.0022,0.798,false gain (never there),0.798,,BLIND
+SITE-017,SOUTH,SP09,nocturnal_mammal,3.0,0,1,0.1667,0.3136,0.1348,0.3848,undecidable,0.3848,,BLIND
+SITE-017,SOUTH,SP10,understory_bird,1.0,1,1,0.0037,0.0,0.9963,0.0,"stable, present",0.9963,,BLIND
+SITE-018,CENTRAL,SP01,canopy_bird,3.0,0,1,0.0112,0.0005,0.0,0.9883,false gain (never there),0.9883,,CAL
+SITE-018,CENTRAL,SP02,ground_mammal,1.0,1,1,0.0028,0.0,0.9972,0.0,"stable, present",0.9972,,CAL
+SITE-018,CENTRAL,SP03,amphibian,2.0,1,0,0.994,0.0,0.006,0.0,genuine loss,0.994,W1,CAL
+SITE-018,CENTRAL,SP04,nocturnal_mammal,4.0,1,1,0.0064,0.2166,0.0093,0.7678,"stable, absent",0.7678,,CAL
+SITE-018,CENTRAL,SP05,understory_bird,2.0,0,0,0.0095,0.0029,0.0,0.9876,"stable, absent",0.9876,,CAL
+SITE-018,CENTRAL,SP06,canopy_bird,1.0,1,1,0.0336,0.0133,0.0006,0.9526,"stable, absent",0.9526,,CAL
+SITE-018,CENTRAL,SP07,ground_mammal,4.0,0,1,0.0084,0.0838,0.0008,0.907,false gain (never there),0.907,,CAL
+SITE-018,CENTRAL,SP08,amphibian,2.0,1,1,0.0295,0.0,0.9705,0.0,"stable, present",0.9705,,CAL
+SITE-018,CENTRAL,SP09,nocturnal_mammal,3.0,0,0,0.0103,0.007,0.0001,0.9826,"stable, absent",0.9826,,CAL
+SITE-018,CENTRAL,SP10,understory_bird,1.0,1,1,0.0008,0.0934,0.0001,0.9056,"stable, absent",0.9056,,CAL
+SITE-019,SOUTH,SP01,canopy_bird,3.0,1,0,0.0565,0.0276,0.0017,0.9142,false loss (never there),0.9142,,CAL
+SITE-019,SOUTH,SP02,ground_mammal,1.0,1,1,0.9017,0.0,0.0981,0.0002,hidden loss,0.9017,W2,CAL
+SITE-019,SOUTH,SP03,amphibian,2.0,1,1,0.0971,0.3346,0.4269,0.1414,undecidable,0.4269,,CAL
+SITE-019,SOUTH,SP04,nocturnal_mammal,4.0,1,1,0.035,0.0001,0.9649,0.0,"stable, present",0.9649,,CAL
+SITE-019,SOUTH,SP05,understory_bird,2.0,0,1,0.0004,0.7722,0.0012,0.2263,genuine gain,0.7722,,CAL
+SITE-019,SOUTH,SP06,canopy_bird,1.0,1,0,0.7845,0.0,0.2154,0.0,genuine loss,0.7845,W3,CAL
+SITE-019,SOUTH,SP07,ground_mammal,4.0,1,0,0.8298,0.0049,0.0276,0.1377,genuine loss,0.8298,W2,CAL
+SITE-019,SOUTH,SP08,amphibian,2.0,1,1,0.0026,0.0002,0.9973,0.0,"stable, present",0.9973,,CAL
+SITE-019,SOUTH,SP09,nocturnal_mammal,3.0,1,1,0.0119,0.6393,0.3247,0.0241,undecidable,0.6393,,CAL
+SITE-019,SOUTH,SP10,understory_bird,1.0,1,1,0.0017,0.0002,0.9981,0.0,"stable, present",0.9981,,CAL
+SITE-020,SOUTH,SP01,canopy_bird,3.0,0,0,0.003,0.011,0.0,0.986,"stable, absent",0.986,,CAL
+SITE-020,SOUTH,SP02,ground_mammal,1.0,1,1,0.7368,0.0,0.2632,0.0,hidden loss,0.7368,W2,CAL
+SITE-020,SOUTH,SP03,amphibian,2.0,0,1,0.0004,0.9334,0.0106,0.0556,genuine gain,0.9334,,CAL
+SITE-020,SOUTH,SP04,nocturnal_mammal,4.0,0,1,0.0002,0.958,0.0383,0.0036,genuine gain,0.958,,CAL
+SITE-020,SOUTH,SP05,understory_bird,2.0,1,0,0.0071,0.0073,0.0001,0.9856,false loss (never there),0.9856,,CAL
+SITE-020,SOUTH,SP06,canopy_bird,1.0,1,1,0.0113,0.0001,0.9886,0.0,"stable, present",0.9886,,CAL
+SITE-020,SOUTH,SP07,ground_mammal,4.0,0,1,0.0186,0.1192,0.0027,0.8595,false gain (never there),0.8595,,CAL
+SITE-020,SOUTH,SP08,amphibian,2.0,1,1,0.0076,0.0,0.9924,0.0,"stable, present",0.9924,,CAL
+SITE-020,SOUTH,SP09,nocturnal_mammal,3.0,0,1,0.0,0.9859,0.0082,0.0059,genuine gain,0.9859,,CAL
+SITE-020,SOUTH,SP10,understory_bird,1.0,1,1,0.0005,0.7938,0.2035,0.0022,hidden gain,0.7938,,CAL
+SITE-021,NORTH,SP01,canopy_bird,3.0,0,1,0.0225,0.7117,0.1526,0.1132,genuine gain,0.7117,,BLIND
+SITE-021,NORTH,SP02,ground_mammal,1.0,1,1,0.0205,0.4089,0.546,0.0246,undecidable,0.546,,BLIND
+SITE-021,NORTH,SP03,amphibian,2.0,1,0,0.6261,0.0,0.3738,0.0001,undecidable,0.6261,W3,BLIND
+SITE-021,NORTH,SP04,nocturnal_mammal,4.0,1,1,0.0019,0.1201,0.8777,0.0003,"stable, present",0.8777,,BLIND
+SITE-021,NORTH,SP05,understory_bird,2.0,1,0,0.0113,0.0116,0.0001,0.977,false loss (never there),0.977,,BLIND
+SITE-021,NORTH,SP06,canopy_bird,1.0,1,1,0.0714,0.0002,0.9284,0.0,"stable, present",0.9284,,BLIND
+SITE-021,NORTH,SP07,ground_mammal,4.0,1,0,0.1652,0.1601,0.0582,0.6165,undecidable,0.6165,,BLIND
+SITE-021,NORTH,SP08,amphibian,2.0,1,1,0.0003,0.0049,0.9948,0.0,"stable, present",0.9948,,BLIND
+SITE-021,NORTH,SP09,nocturnal_mammal,3.0,1,1,0.0497,0.2264,0.6957,0.0282,"stable, present",0.6957,,BLIND
+SITE-021,NORTH,SP10,understory_bird,1.0,1,1,0.0031,0.0003,0.9967,0.0,"stable, present",0.9967,,BLIND
+SITE-022,CENTRAL,SP01,canopy_bird,3.0,0,1,0.0035,0.8646,0.031,0.1009,genuine gain,0.8646,,BLIND
+SITE-022,CENTRAL,SP02,ground_mammal,1.0,1,1,0.0536,0.0,0.9464,0.0,"stable, present",0.9464,,BLIND
+SITE-022,CENTRAL,SP03,amphibian,2.0,0,0,0.0197,0.5324,0.0237,0.4242,undecidable,0.5324,,BLIND
+SITE-022,CENTRAL,SP04,nocturnal_mammal,4.0,1,1,0.0031,0.0811,0.9154,0.0004,"stable, present",0.9154,,BLIND
+SITE-022,CENTRAL,SP05,understory_bird,2.0,1,0,0.9228,0.0012,0.0549,0.0212,genuine loss,0.9228,W1,BLIND
+SITE-022,CENTRAL,SP06,canopy_bird,1.0,1,1,0.0001,0.0002,0.9998,0.0,"stable, present",0.9998,,BLIND
+SITE-022,CENTRAL,SP07,ground_mammal,4.0,1,0,0.9311,0.0003,0.0656,0.003,genuine loss,0.9311,W2,BLIND
+SITE-022,CENTRAL,SP08,amphibian,2.0,0,1,0.0013,0.8148,0.0146,0.1693,genuine gain,0.8148,,BLIND
+SITE-022,CENTRAL,SP09,nocturnal_mammal,3.0,1,1,0.0087,0.0181,0.9731,0.0002,"stable, present",0.9731,,BLIND
+SITE-022,CENTRAL,SP10,understory_bird,1.0,1,1,0.0003,0.0004,0.9993,0.0,"stable, present",0.9993,,BLIND
+SITE-023,SOUTH,SP01,canopy_bird,3.0,1,0,0.6398,0.0004,0.0017,0.3581,undecidable,0.6398,W2,CAL
+SITE-023,SOUTH,SP02,ground_mammal,1.0,1,1,0.0167,0.0,0.9833,0.0,"stable, present",0.9833,,CAL
+SITE-023,SOUTH,SP03,amphibian,2.0,1,0,0.9367,0.0,0.0007,0.0626,genuine loss,0.9367,W1,CAL
+SITE-023,SOUTH,SP04,nocturnal_mammal,4.0,0,1,0.0094,0.6125,0.3491,0.029,undecidable,0.6125,,CAL
+SITE-023,SOUTH,SP05,understory_bird,2.0,0,0,0.0055,0.0004,0.0,0.9941,"stable, absent",0.9941,,CAL
+SITE-023,SOUTH,SP06,canopy_bird,1.0,1,1,0.266,0.0,0.734,0.0,"stable, present",0.734,,CAL
+SITE-023,SOUTH,SP07,ground_mammal,4.0,0,1,0.001,0.0026,0.0,0.9964,false gain (never there),0.9964,,CAL
+SITE-023,SOUTH,SP08,amphibian,2.0,1,1,0.0,0.0003,0.9997,0.0,"stable, present",0.9997,,CAL
+SITE-023,SOUTH,SP09,nocturnal_mammal,3.0,0,1,0.0002,0.8695,0.1286,0.0017,genuine gain,0.8695,,CAL
+SITE-023,SOUTH,SP10,understory_bird,1.0,1,1,0.0,0.0,1.0,0.0,"stable, present",1.0,,CAL
+SITE-024,SOUTH,SP01,canopy_bird,3.0,0,0,0.045,0.0047,0.0002,0.9501,"stable, absent",0.9501,,CAL
+SITE-024,SOUTH,SP02,ground_mammal,1.0,1,1,0.1249,0.2786,0.2481,0.3484,undecidable,0.3484,,CAL
+SITE-024,SOUTH,SP03,amphibian,2.0,1,0,0.9887,0.0,0.0111,0.0002,genuine loss,0.9887,W2,CAL
+SITE-024,SOUTH,SP04,nocturnal_mammal,4.0,1,1,0.0045,0.1615,0.8278,0.0062,"stable, present",0.8278,,CAL
+SITE-024,SOUTH,SP05,understory_bird,2.0,1,1,0.0429,0.0929,0.0049,0.8593,"stable, absent",0.8593,,CAL
+SITE-024,SOUTH,SP06,canopy_bird,1.0,1,1,0.0,0.0,1.0,0.0,"stable, present",1.0,,CAL
+SITE-024,SOUTH,SP07,ground_mammal,4.0,1,1,0.1448,0.0176,0.834,0.0036,"stable, present",0.834,,CAL
+SITE-024,SOUTH,SP08,amphibian,2.0,0,1,0.0047,0.0393,0.0012,0.9548,false gain (never there),0.9548,,CAL
+SITE-024,SOUTH,SP09,nocturnal_mammal,3.0,0,1,0.0057,0.0063,0.0,0.9879,false gain (never there),0.9879,,CAL
+SITE-024,SOUTH,SP10,understory_bird,1.0,1,1,0.0,0.0,0.9999,0.0,"stable, present",0.9999,,CAL
+SITE-025,SOUTH,SP01,canopy_bird,3.0,1,1,0.9402,0.0003,0.0089,0.0506,hidden loss,0.9402,W1,BLIND
+SITE-025,SOUTH,SP02,ground_mammal,1.0,1,0,0.6524,0.0001,0.3472,0.0003,genuine loss,0.6524,W3,BLIND
+SITE-025,SOUTH,SP03,amphibian,2.0,1,1,0.0,0.0245,0.9755,0.0,"stable, present",0.9755,,BLIND
+SITE-025,SOUTH,SP04,nocturnal_mammal,4.0,0,1,0.0005,0.897,0.0744,0.0282,genuine gain,0.897,,BLIND
+SITE-025,SOUTH,SP05,understory_bird,2.0,0,1,0.0005,0.001,0.0,0.9986,false gain (never there),0.9986,,BLIND
+SITE-025,SOUTH,SP06,canopy_bird,1.0,1,1,0.0001,0.0004,0.9994,0.0,"stable, present",0.9994,,BLIND
+SITE-025,SOUTH,SP07,ground_mammal,4.0,0,1,0.0052,0.007,0.0,0.9878,false gain (never there),0.9878,,BLIND
+SITE-025,SOUTH,SP08,amphibian,2.0,0,0,0.0031,0.0011,0.0,0.9958,"stable, absent",0.9958,,BLIND
+SITE-025,SOUTH,SP09,nocturnal_mammal,3.0,0,0,0.0008,0.0024,0.0,0.9968,"stable, absent",0.9968,,BLIND
+SITE-025,SOUTH,SP10,understory_bird,1.0,0,0,0.0016,0.0001,0.0,0.9983,"stable, absent",0.9983,,BLIND
+SITE-026,NORTH,SP01,canopy_bird,3.0,0,0,0.0077,0.0081,0.0001,0.9841,"stable, absent",0.9841,,BLIND
+SITE-026,NORTH,SP02,ground_mammal,1.0,1,1,0.0283,0.0,0.9717,0.0,"stable, present",0.9717,,BLIND
+SITE-026,NORTH,SP03,amphibian,2.0,1,1,0.1223,0.0048,0.8715,0.0014,"stable, present",0.8715,,BLIND
+SITE-026,NORTH,SP04,nocturnal_mammal,4.0,0,1,0.0013,0.152,0.0024,0.8443,false gain (never there),0.8443,,BLIND
+SITE-026,NORTH,SP05,understory_bird,2.0,0,1,0.0009,0.0224,0.0,0.9767,false gain (never there),0.9767,,BLIND
+SITE-026,NORTH,SP06,canopy_bird,1.0,0,0,0.0025,0.0285,0.0001,0.9688,"stable, absent",0.9688,,BLIND
+SITE-026,NORTH,SP07,ground_mammal,4.0,0,0,0.0021,0.204,0.0017,0.7922,"stable, absent",0.7922,,BLIND
+SITE-026,NORTH,SP08,amphibian,2.0,1,0,0.192,0.0111,0.7944,0.0026,false loss (still there),0.7944,,BLIND
+SITE-026,NORTH,SP09,nocturnal_mammal,3.0,1,0,0.3787,0.108,0.3163,0.197,undecidable,0.3787,,BLIND
+SITE-026,NORTH,SP10,understory_bird,1.0,0,0,0.0,0.0149,0.0,0.985,"stable, absent",0.985,,BLIND
+SITE-027,CENTRAL,SP01,canopy_bird,3.0,1,0,0.924,0.0015,0.0287,0.0458,genuine loss,0.924,W2,CAL
+SITE-027,CENTRAL,SP02,ground_mammal,1.0,1,0,0.9808,0.0,0.0187,0.0005,genuine loss,0.9808,W2,CAL
+SITE-027,CENTRAL,SP03,amphibian,2.0,1,0,0.5392,0.0002,0.4605,0.0002,undecidable,0.5392,W3,CAL
+SITE-027,CENTRAL,SP04,nocturnal_mammal,4.0,1,1,0.1992,0.1225,0.2148,0.4636,undecidable,0.4636,,CAL
+SITE-027,CENTRAL,SP05,understory_bird,2.0,0,1,0.002,0.0552,0.0001,0.9427,false gain (never there),0.9427,,CAL
+SITE-027,CENTRAL,SP06,canopy_bird,1.0,1,1,0.0,0.0,1.0,0.0,"stable, present",1.0,,CAL
+SITE-027,CENTRAL,SP07,ground_mammal,4.0,1,1,0.9287,0.0,0.0711,0.0002,hidden loss,0.9287,W3,CAL
+SITE-027,CENTRAL,SP08,amphibian,2.0,0,1,0.0006,0.8702,0.1074,0.0218,genuine gain,0.8702,,CAL
+SITE-027,CENTRAL,SP09,nocturnal_mammal,3.0,0,1,0.0071,0.4245,0.0066,0.5617,undecidable,0.5617,,CAL
+SITE-027,CENTRAL,SP10,understory_bird,1.0,1,1,0.0032,0.0007,0.9961,0.0,"stable, present",0.9961,,CAL
+SITE-028,SOUTH,SP01,canopy_bird,3.0,0,1,0.0001,0.9623,0.0358,0.0018,genuine gain,0.9623,,BLIND
+SITE-028,SOUTH,SP02,ground_mammal,1.0,0,0,0.0703,0.3153,0.0384,0.576,undecidable,0.576,,BLIND
+SITE-028,SOUTH,SP03,amphibian,2.0,1,1,0.7052,0.0003,0.2934,0.0011,hidden loss,0.7052,W1,BLIND
+SITE-028,SOUTH,SP04,nocturnal_mammal,4.0,1,1,0.0091,0.0593,0.0007,0.9309,"stable, absent",0.9309,,BLIND
+SITE-028,SOUTH,SP05,understory_bird,2.0,1,1,0.1462,0.0035,0.8496,0.0006,"stable, present",0.8496,,BLIND
+SITE-028,SOUTH,SP06,canopy_bird,1.0,1,1,0.0003,0.0,0.9997,0.0,"stable, present",0.9997,,BLIND
+SITE-028,SOUTH,SP07,ground_mammal,4.0,1,1,0.0016,0.9202,0.0503,0.0279,hidden gain,0.9202,,BLIND
+SITE-028,SOUTH,SP08,amphibian,2.0,1,1,0.0149,0.0,0.9851,0.0,"stable, present",0.9851,,BLIND
+SITE-028,SOUTH,SP09,nocturnal_mammal,3.0,0,1,0.007,0.673,0.0168,0.3032,genuine gain,0.673,,BLIND
+SITE-028,SOUTH,SP10,understory_bird,1.0,1,1,0.0001,0.0,0.9999,0.0,"stable, present",0.9999,,BLIND
+SITE-029,CENTRAL,SP01,canopy_bird,3.0,1,0,0.7457,0.0044,0.0282,0.2217,genuine loss,0.7457,W2,BLIND
+SITE-029,CENTRAL,SP02,ground_mammal,1.0,0,0,0.0123,0.005,0.0002,0.9824,"stable, absent",0.9824,,BLIND
+SITE-029,CENTRAL,SP03,amphibian,2.0,1,0,0.9506,0.0002,0.0157,0.0336,genuine loss,0.9506,W1,BLIND
+SITE-029,CENTRAL,SP04,nocturnal_mammal,4.0,0,0,0.0115,0.0174,0.0005,0.9707,"stable, absent",0.9707,,BLIND
+SITE-029,CENTRAL,SP05,understory_bird,2.0,0,1,0.0073,0.4983,0.0071,0.4872,undecidable,0.4983,,BLIND
+SITE-029,CENTRAL,SP06,canopy_bird,1.0,1,1,0.0646,0.0,0.9354,0.0,"stable, present",0.9354,,BLIND
+SITE-029,CENTRAL,SP07,ground_mammal,4.0,0,1,0.003,0.0646,0.0003,0.9321,false gain (never there),0.9321,,BLIND
+SITE-029,CENTRAL,SP08,amphibian,2.0,1,1,0.4413,0.0007,0.5539,0.0042,undecidable,0.5539,,BLIND
+SITE-029,CENTRAL,SP09,nocturnal_mammal,3.0,0,1,0.0162,0.0087,0.0002,0.9749,false gain (never there),0.9749,,BLIND
+SITE-029,CENTRAL,SP10,understory_bird,1.0,1,0,0.9799,0.0,0.0201,0.0,genuine loss,0.9799,W2,BLIND
+SITE-030,SOUTH,SP01,canopy_bird,3.0,1,1,0.9827,0.0001,0.0102,0.0071,hidden loss,0.9827,W2,BLIND
+SITE-030,SOUTH,SP02,ground_mammal,1.0,1,1,0.0367,0.0002,0.9631,0.0,"stable, present",0.9631,,BLIND
+SITE-030,SOUTH,SP03,amphibian,2.0,1,1,0.0032,0.2937,0.7015,0.0015,"stable, present",0.7015,,BLIND
+SITE-030,SOUTH,SP04,nocturnal_mammal,4.0,1,1,0.0459,0.0654,0.0053,0.8833,"stable, absent",0.8833,,BLIND
+SITE-030,SOUTH,SP05,understory_bird,2.0,1,0,0.0279,0.0015,0.0,0.9705,false loss (never there),0.9705,,BLIND
+SITE-030,SOUTH,SP06,canopy_bird,1.0,1,0,0.9586,0.0,0.0403,0.001,genuine loss,0.9586,W3,BLIND
+SITE-030,SOUTH,SP07,ground_mammal,4.0,0,1,0.0246,0.0492,0.0013,0.9249,false gain (never there),0.9249,,BLIND
+SITE-030,SOUTH,SP08,amphibian,2.0,1,1,0.0,0.0,1.0,0.0,"stable, present",1.0,,BLIND
+SITE-030,SOUTH,SP09,nocturnal_mammal,3.0,1,1,0.9463,0.0002,0.0477,0.0057,hidden loss,0.9463,W2,BLIND
+SITE-030,SOUTH,SP10,understory_bird,1.0,1,1,0.0101,0.0001,0.9899,0.0,"stable, present",0.9899,,BLIND
+SITE-031,SOUTH,SP01,canopy_bird,3.0,1,1,0.1089,0.0025,0.8884,0.0002,"stable, present",0.8884,,BLIND
+SITE-031,SOUTH,SP02,ground_mammal,1.0,1,1,0.0004,0.0014,0.9982,0.0,"stable, present",0.9982,,BLIND
+SITE-031,SOUTH,SP03,amphibian,2.0,1,1,0.7335,0.0001,0.2662,0.0003,hidden loss,0.7335,W1,BLIND
+SITE-031,SOUTH,SP04,nocturnal_mammal,4.0,1,1,0.1241,0.0464,0.8197,0.0098,"stable, present",0.8197,,BLIND
+SITE-031,SOUTH,SP05,understory_bird,2.0,1,1,0.9352,0.0004,0.0034,0.061,hidden loss,0.9352,W2,BLIND
+SITE-031,SOUTH,SP06,canopy_bird,1.0,1,1,0.6889,0.0,0.3111,0.0,hidden loss,0.6889,W3,BLIND
+SITE-031,SOUTH,SP07,ground_mammal,4.0,1,1,0.9946,0.0,0.0048,0.0006,hidden loss,0.9946,W2,BLIND
+SITE-031,SOUTH,SP08,amphibian,2.0,1,1,0.9453,0.0,0.0546,0.0001,hidden loss,0.9453,W1,BLIND
+SITE-031,SOUTH,SP09,nocturnal_mammal,3.0,1,1,0.0045,0.1331,0.8617,0.0007,"stable, present",0.8617,,BLIND
+SITE-031,SOUTH,SP10,understory_bird,1.0,1,1,0.0133,0.0008,0.9858,0.0,"stable, present",0.9858,,BLIND
+SITE-032,CENTRAL,SP01,canopy_bird,3.0,1,0,0.7857,0.011,0.0718,0.1315,genuine loss,0.7857,W1,BLIND
+SITE-032,CENTRAL,SP02,ground_mammal,1.0,1,1,0.0007,0.0216,0.9777,0.0,"stable, present",0.9777,,BLIND
+SITE-032,CENTRAL,SP03,amphibian,2.0,1,1,0.0949,0.0,0.905,0.0,"stable, present",0.905,,BLIND
+SITE-032,CENTRAL,SP04,nocturnal_mammal,4.0,1,1,0.0404,0.0128,0.9462,0.0006,"stable, present",0.9462,,BLIND
+SITE-032,CENTRAL,SP05,understory_bird,2.0,1,0,0.9566,0.0,0.0433,0.0,genuine loss,0.9566,W1,BLIND
+SITE-032,CENTRAL,SP06,canopy_bird,1.0,1,1,0.0357,0.0004,0.9639,0.0,"stable, present",0.9639,,BLIND
+SITE-032,CENTRAL,SP07,ground_mammal,4.0,0,1,0.0203,0.3273,0.0112,0.6413,undecidable,0.6413,,BLIND
+SITE-032,CENTRAL,SP08,amphibian,2.0,1,1,0.0003,0.0431,0.9565,0.0,"stable, present",0.9565,,BLIND
+SITE-032,CENTRAL,SP09,nocturnal_mammal,3.0,1,1,0.017,0.0,0.983,0.0,"stable, present",0.983,,BLIND
+SITE-032,CENTRAL,SP10,understory_bird,1.0,1,1,0.1348,0.3112,0.4545,0.0994,undecidable,0.4545,,BLIND
+SITE-033,NORTH,SP01,canopy_bird,3.0,1,0,0.1936,0.0414,0.0121,0.7528,false loss (never there),0.7528,,CAL
+SITE-033,NORTH,SP02,ground_mammal,1.0,1,0,0.0641,0.0964,0.0156,0.8238,false loss (never there),0.8238,,CAL
+SITE-033,NORTH,SP03,amphibian,2.0,1,1,0.2571,0.0008,0.7417,0.0003,"stable, present",0.7417,,CAL
+SITE-033,NORTH,SP04,nocturnal_mammal,4.0,0,1,0.0023,0.4433,0.0066,0.5478,undecidable,0.5478,,CAL
+SITE-033,NORTH,SP05,understory_bird,2.0,1,0,0.9088,0.0,0.0912,0.0,genuine loss,0.9088,W3,CAL
+SITE-033,NORTH,SP06,canopy_bird,1.0,1,1,0.3227,0.0,0.6772,0.0,"stable, present",0.6772,,CAL
+SITE-033,NORTH,SP07,ground_mammal,4.0,1,0,0.9432,0.0006,0.0426,0.0136,genuine loss,0.9432,W2,CAL
+SITE-033,NORTH,SP08,amphibian,2.0,1,0,0.5477,0.0,0.452,0.0003,undecidable,0.5477,W2,CAL
+SITE-033,NORTH,SP09,nocturnal_mammal,3.0,0,0,0.0023,0.0789,0.0003,0.9185,"stable, absent",0.9185,,CAL
+SITE-033,NORTH,SP10,understory_bird,1.0,1,1,0.2,0.0,0.8,0.0,"stable, present",0.8,,CAL
+SITE-034,SOUTH,SP01,canopy_bird,3.0,0,1,0.0016,0.0084,0.0,0.9899,false gain (never there),0.9899,,BLIND
+SITE-034,SOUTH,SP02,ground_mammal,1.0,1,1,0.0188,0.0,0.9812,0.0,"stable, present",0.9812,,BLIND
+SITE-034,SOUTH,SP03,amphibian,2.0,1,0,0.9908,0.0,0.0089,0.0003,genuine loss,0.9908,W2,BLIND
+SITE-034,SOUTH,SP04,nocturnal_mammal,4.0,0,1,0.0108,0.6728,0.1468,0.1696,genuine gain,0.6728,,BLIND
+SITE-034,SOUTH,SP05,understory_bird,2.0,0,0,0.0006,0.0006,0.0,0.9988,"stable, absent",0.9988,,BLIND
+SITE-034,SOUTH,SP06,canopy_bird,1.0,1,1,0.2901,0.0,0.7099,0.0,"stable, present",0.7099,,BLIND
+SITE-034,SOUTH,SP07,ground_mammal,4.0,0,1,0.0057,0.0189,0.0002,0.9752,false gain (never there),0.9752,,BLIND
+SITE-034,SOUTH,SP08,amphibian,2.0,1,1,0.0023,0.0,0.9977,0.0,"stable, present",0.9977,,BLIND
+SITE-034,SOUTH,SP09,nocturnal_mammal,3.0,0,1,0.0102,0.1788,0.0028,0.8082,false gain (never there),0.8082,,BLIND
+SITE-034,SOUTH,SP10,understory_bird,1.0,1,1,0.0035,0.0,0.9965,0.0,"stable, present",0.9965,,BLIND
+SITE-035,CENTRAL,SP01,canopy_bird,3.0,1,1,0.037,0.0023,0.0001,0.9606,"stable, absent",0.9606,,CAL
+SITE-035,CENTRAL,SP02,ground_mammal,1.0,0,0,0.0053,0.0016,0.0,0.9931,"stable, absent",0.9931,,CAL
+SITE-035,CENTRAL,SP03,amphibian,2.0,1,0,0.856,0.0009,0.0141,0.1291,genuine loss,0.856,W2,CAL
+SITE-035,CENTRAL,SP04,nocturnal_mammal,4.0,0,0,0.0169,0.1363,0.0062,0.8405,"stable, absent",0.8405,,CAL
+SITE-035,CENTRAL,SP05,understory_bird,2.0,1,0,0.8956,0.0001,0.0008,0.1035,genuine loss,0.8956,W2,CAL
+SITE-035,CENTRAL,SP06,canopy_bird,1.0,1,1,0.0009,0.0,0.9991,0.0,"stable, present",0.9991,,CAL
+SITE-035,CENTRAL,SP07,ground_mammal,4.0,1,0,0.9894,0.0,0.0027,0.0079,genuine loss,0.9894,W1,CAL
+SITE-035,CENTRAL,SP08,amphibian,2.0,1,1,0.021,0.0001,0.9789,0.0,"stable, present",0.9789,,CAL
+SITE-035,CENTRAL,SP09,nocturnal_mammal,3.0,1,1,0.7217,0.0094,0.2342,0.0346,hidden loss,0.7217,W3,CAL
+SITE-035,CENTRAL,SP10,understory_bird,1.0,1,0,0.0246,0.0004,0.0,0.9751,false loss (never there),0.9751,,CAL
+SITE-036,SOUTH,SP01,canopy_bird,3.0,1,1,0.0022,0.5264,0.0079,0.4635,undecidable,0.5264,,CAL
+SITE-036,SOUTH,SP02,ground_mammal,1.0,1,1,0.0034,0.0579,0.0028,0.9359,"stable, absent",0.9359,,CAL
+SITE-036,SOUTH,SP03,amphibian,2.0,1,1,0.2409,0.0161,0.0064,0.7366,"stable, absent",0.7366,,CAL
+SITE-036,SOUTH,SP04,nocturnal_mammal,4.0,0,1,0.0129,0.3899,0.5801,0.0171,undecidable,0.5801,,CAL
+SITE-036,SOUTH,SP05,understory_bird,2.0,1,1,0.6892,0.0,0.3108,0.0,hidden loss,0.6892,W3,CAL
+SITE-036,SOUTH,SP06,canopy_bird,1.0,1,1,0.0179,0.0,0.9821,0.0,"stable, present",0.9821,,CAL
+SITE-036,SOUTH,SP07,ground_mammal,4.0,0,1,0.0022,0.0706,0.0009,0.9264,false gain (never there),0.9264,,CAL
+SITE-036,SOUTH,SP08,amphibian,2.0,0,0,0.0054,0.0075,0.0001,0.987,"stable, absent",0.987,,CAL
+SITE-036,SOUTH,SP09,nocturnal_mammal,3.0,0,1,0.0454,0.6052,0.1573,0.192,undecidable,0.6052,,CAL
+SITE-036,SOUTH,SP10,understory_bird,1.0,1,1,0.0006,0.0,0.9994,0.0,"stable, present",0.9994,,CAL
+SITE-037,CENTRAL,SP01,canopy_bird,3.0,0,0,0.0029,0.0167,0.0001,0.9804,"stable, absent",0.9804,,CAL
+SITE-037,CENTRAL,SP02,ground_mammal,1.0,1,0,0.0031,0.0032,0.0,0.9936,false loss (never there),0.9936,,CAL
+SITE-037,CENTRAL,SP03,amphibian,2.0,1,1,0.9644,0.0001,0.0335,0.002,hidden loss,0.9644,W2,CAL
+SITE-037,CENTRAL,SP04,nocturnal_mammal,4.0,1,1,0.0148,0.013,0.0019,0.9703,"stable, absent",0.9703,,CAL
+SITE-037,CENTRAL,SP05,understory_bird,2.0,1,0,0.994,0.0,0.0035,0.0025,genuine loss,0.994,W1,CAL
+SITE-037,CENTRAL,SP06,canopy_bird,1.0,1,1,0.2362,0.0,0.7638,0.0,"stable, present",0.7638,,CAL
+SITE-037,CENTRAL,SP07,ground_mammal,4.0,0,0,0.0004,0.0027,0.0,0.9968,"stable, absent",0.9968,,CAL
+SITE-037,CENTRAL,SP08,amphibian,2.0,1,1,0.0014,0.0,0.9985,0.0,"stable, present",0.9985,,CAL
+SITE-037,CENTRAL,SP09,nocturnal_mammal,3.0,0,1,0.0038,0.0251,0.0001,0.971,false gain (never there),0.971,,CAL
+SITE-037,CENTRAL,SP10,understory_bird,1.0,1,1,0.0,0.9916,0.0035,0.0049,hidden gain,0.9916,,CAL
+SITE-038,CENTRAL,SP01,canopy_bird,3.0,0,1,0.0069,0.0071,0.0001,0.9859,false gain (never there),0.9859,,BLIND
+SITE-038,CENTRAL,SP02,ground_mammal,1.0,0,1,0.0035,0.3146,0.0244,0.6574,false gain (never there),0.6574,,BLIND
+SITE-038,CENTRAL,SP03,amphibian,2.0,1,1,0.0152,0.0243,0.9601,0.0004,"stable, present",0.9601,,BLIND
+SITE-038,CENTRAL,SP04,nocturnal_mammal,4.0,0,0,0.0006,0.189,0.0005,0.8099,"stable, absent",0.8099,,BLIND
+SITE-038,CENTRAL,SP05,understory_bird,2.0,0,1,0.0011,0.0056,0.0,0.9932,false gain (never there),0.9932,,BLIND
+SITE-038,CENTRAL,SP06,canopy_bird,1.0,1,1,0.0001,0.0,0.9999,0.0,"stable, present",0.9999,,BLIND
+SITE-038,CENTRAL,SP07,ground_mammal,4.0,1,0,0.3955,0.0001,0.6044,0.0001,undecidable,0.6044,,BLIND
+SITE-038,CENTRAL,SP08,amphibian,2.0,1,1,0.0364,0.0,0.9636,0.0,"stable, present",0.9636,,BLIND
+SITE-038,CENTRAL,SP09,nocturnal_mammal,3.0,0,1,0.0009,0.1724,0.0005,0.8262,false gain (never there),0.8262,,BLIND
+SITE-038,CENTRAL,SP10,understory_bird,1.0,1,0,0.2471,0.1688,0.5079,0.0762,undecidable,0.5079,,BLIND
+SITE-039,NORTH,SP01,canopy_bird,3.0,1,1,0.8085,0.0005,0.1862,0.0048,hidden loss,0.8085,W2,BLIND
+SITE-039,NORTH,SP02,ground_mammal,1.0,1,1,0.0272,0.0199,0.9513,0.0016,"stable, present",0.9513,,BLIND
+SITE-039,NORTH,SP03,amphibian,2.0,1,1,0.4124,0.0515,0.0713,0.4648,undecidable,0.4648,,BLIND
+SITE-039,NORTH,SP04,nocturnal_mammal,4.0,1,1,0.1982,0.0998,0.6548,0.0471,"stable, present",0.6548,,BLIND
+SITE-039,NORTH,SP05,understory_bird,2.0,0,1,0.0003,0.0197,0.0,0.9799,false gain (never there),0.9799,,BLIND
+SITE-039,NORTH,SP06,canopy_bird,1.0,0,0,0.0003,0.0354,0.0,0.9643,"stable, absent",0.9643,,BLIND
+SITE-039,NORTH,SP07,ground_mammal,4.0,1,0,0.0497,0.014,0.0016,0.9347,false loss (never there),0.9347,,BLIND
+SITE-039,NORTH,SP08,amphibian,2.0,1,1,0.2305,0.0,0.7695,0.0,"stable, present",0.7695,,BLIND
+SITE-039,NORTH,SP09,nocturnal_mammal,3.0,1,0,0.0231,0.0416,0.0026,0.9327,false loss (never there),0.9327,,BLIND
+SITE-039,NORTH,SP10,understory_bird,1.0,1,1,0.0348,0.0,0.9651,0.0,"stable, present",0.9651,,BLIND
+SITE-040,CENTRAL,SP01,canopy_bird,3.0,1,1,0.1062,0.0062,0.0008,0.8868,"stable, absent",0.8868,,BLIND
+SITE-040,CENTRAL,SP02,ground_mammal,1.0,1,1,0.2062,0.0009,0.7927,0.0002,"stable, present",0.7927,,BLIND
+SITE-040,CENTRAL,SP03,amphibian,2.0,0,0,0.1018,0.0045,0.0006,0.8932,"stable, absent",0.8932,,BLIND
+SITE-040,CENTRAL,SP04,nocturnal_mammal,4.0,0,0,0.0362,0.0099,0.001,0.9528,"stable, absent",0.9528,,BLIND
+SITE-040,CENTRAL,SP05,understory_bird,2.0,1,1,0.9464,0.0007,0.0307,0.0222,hidden loss,0.9464,W2,BLIND
+SITE-040,CENTRAL,SP06,canopy_bird,1.0,1,0,0.9125,0.0,0.0874,0.0,genuine loss,0.9125,W3,BLIND
+SITE-040,CENTRAL,SP07,ground_mammal,4.0,0,1,0.013,0.0724,0.0012,0.9134,false gain (never there),0.9134,,BLIND
+SITE-040,CENTRAL,SP08,amphibian,2.0,1,1,0.743,0.0,0.2568,0.0001,hidden loss,0.743,W2,BLIND
+SITE-040,CENTRAL,SP09,nocturnal_mammal,3.0,1,0,0.7219,0.0217,0.1076,0.1488,genuine loss,0.7219,W3,BLIND
+SITE-040,CENTRAL,SP10,understory_bird,1.0,1,1,0.1149,0.0,0.8851,0.0,"stable, present",0.8851,,BLIND
+SITE-041,CENTRAL,SP01,canopy_bird,3.0,0,1,0.0001,0.9129,0.001,0.086,genuine gain,0.9129,,BLIND
+SITE-041,CENTRAL,SP02,ground_mammal,1.0,1,1,0.0014,0.0407,0.9578,0.0001,"stable, present",0.9578,,BLIND
+SITE-041,CENTRAL,SP03,amphibian,2.0,1,0,0.6086,0.0093,0.3601,0.022,undecidable,0.6086,W2,BLIND
+SITE-041,CENTRAL,SP04,nocturnal_mammal,4.0,1,1,0.0052,0.0045,0.9903,0.0,"stable, present",0.9903,,BLIND
+SITE-041,CENTRAL,SP05,understory_bird,2.0,0,1,0.0005,0.8744,0.0037,0.1214,genuine gain,0.8744,,BLIND
+SITE-041,CENTRAL,SP06,canopy_bird,1.0,1,1,0.0005,0.0,0.9995,0.0,"stable, present",0.9995,,BLIND
+SITE-041,CENTRAL,SP07,ground_mammal,4.0,1,0,0.7507,0.0002,0.2484,0.0006,genuine loss,0.7507,W3,BLIND
+SITE-041,CENTRAL,SP08,amphibian,2.0,1,1,0.0024,0.0003,0.9973,0.0,"stable, present",0.9973,,BLIND
+SITE-041,CENTRAL,SP09,nocturnal_mammal,3.0,1,0,0.628,0.0051,0.3368,0.0301,undecidable,0.628,W2,BLIND
+SITE-041,CENTRAL,SP10,understory_bird,1.0,1,1,0.5055,0.0797,0.2495,0.1652,undecidable,0.5055,W1,BLIND
+SITE-042,NORTH,SP01,canopy_bird,3.0,0,0,0.0101,0.0795,0.0014,0.909,"stable, absent",0.909,,CAL
+SITE-042,NORTH,SP02,ground_mammal,1.0,0,1,0.0008,0.5688,0.0282,0.4022,undecidable,0.5688,,CAL
+SITE-042,NORTH,SP03,amphibian,2.0,1,0,0.4737,0.0536,0.1145,0.3581,undecidable,0.4737,,CAL
+SITE-042,NORTH,SP04,nocturnal_mammal,4.0,1,1,0.0141,0.0618,0.9231,0.001,"stable, present",0.9231,,CAL
+SITE-042,NORTH,SP05,understory_bird,2.0,0,1,0.0001,0.9223,0.0009,0.0767,genuine gain,0.9223,,CAL
+SITE-042,NORTH,SP06,canopy_bird,1.0,1,1,0.109,0.0,0.891,0.0,"stable, present",0.891,,CAL
+SITE-042,NORTH,SP07,ground_mammal,4.0,0,1,0.0118,0.1231,0.0045,0.8606,false gain (never there),0.8606,,CAL
+SITE-042,NORTH,SP08,amphibian,2.0,1,0,0.1136,0.0282,0.0567,0.8015,false loss (never there),0.8015,,CAL
+SITE-042,NORTH,SP09,nocturnal_mammal,3.0,1,1,0.1872,0.0125,0.0045,0.7958,"stable, absent",0.7958,,CAL
+SITE-042,NORTH,SP10,understory_bird,1.0,1,1,0.8183,0.0053,0.1343,0.0421,hidden loss,0.8183,W1,CAL
+SITE-043,NORTH,SP01,canopy_bird,3.0,0,0,0.0185,0.0195,0.0005,0.9615,"stable, absent",0.9615,,BLIND
+SITE-043,NORTH,SP02,ground_mammal,1.0,1,1,0.0608,0.0,0.9392,0.0,"stable, present",0.9392,,BLIND
+SITE-043,NORTH,SP03,amphibian,2.0,1,1,0.8349,0.0045,0.1006,0.0601,hidden loss,0.8349,W1,BLIND
+SITE-043,NORTH,SP04,nocturnal_mammal,4.0,0,1,0.0165,0.4151,0.053,0.5154,undecidable,0.5154,,BLIND
+SITE-043,NORTH,SP05,understory_bird,2.0,1,1,0.0024,0.2463,0.0007,0.7505,"stable, absent",0.7505,,BLIND
+SITE-043,NORTH,SP06,canopy_bird,1.0,1,1,0.0656,0.0001,0.9343,0.0,"stable, present",0.9343,,BLIND
+SITE-043,NORTH,SP07,ground_mammal,4.0,1,1,0.0225,0.594,0.2437,0.1399,undecidable,0.594,,BLIND
+SITE-043,NORTH,SP08,amphibian,2.0,1,0,0.1944,0.0002,0.8054,0.0001,false loss (still there),0.8054,,BLIND
+SITE-043,NORTH,SP09,nocturnal_mammal,3.0,0,0,0.0134,0.1558,0.0035,0.8273,"stable, absent",0.8273,,BLIND
+SITE-043,NORTH,SP10,understory_bird,1.0,1,1,0.015,0.143,0.0026,0.8394,"stable, absent",0.8394,,BLIND
+SITE-044,NORTH,SP01,canopy_bird,3.0,0,1,0.0279,0.0026,0.0008,0.9686,false gain (never there),0.9686,,BLIND
+SITE-044,NORTH,SP02,ground_mammal,1.0,1,0,0.9239,0.0,0.0727,0.0034,genuine loss,0.9239,W1,BLIND
+SITE-044,NORTH,SP03,amphibian,2.0,1,1,0.9657,0.0,0.0343,0.0,hidden loss,0.9657,W3,BLIND
+SITE-044,NORTH,SP04,nocturnal_mammal,4.0,0,1,0.0021,0.1092,0.0012,0.8875,false gain (never there),0.8875,,BLIND
+SITE-044,NORTH,SP05,understory_bird,2.0,1,1,0.0013,0.0036,0.0,0.9952,"stable, absent",0.9952,,BLIND
+SITE-044,NORTH,SP06,canopy_bird,1.0,1,1,0.7799,0.0,0.2201,0.0,hidden loss,0.7799,W3,BLIND
+SITE-044,NORTH,SP07,ground_mammal,4.0,0,0,0.0217,0.0031,0.0001,0.9751,"stable, absent",0.9751,,BLIND
+SITE-044,NORTH,SP08,amphibian,2.0,1,0,0.5637,0.0007,0.0361,0.3995,undecidable,0.5637,W1,BLIND
+SITE-044,NORTH,SP09,nocturnal_mammal,3.0,0,1,0.0016,0.0155,0.0,0.9829,false gain (never there),0.9829,,BLIND
+SITE-044,NORTH,SP10,understory_bird,1.0,0,1,0.0002,0.0005,0.0,0.9993,false gain (never there),0.9993,,BLIND
+SITE-045,CENTRAL,SP01,canopy_bird,3.0,1,0,0.0513,0.0104,0.0006,0.9377,false loss (never there),0.9377,,CAL
+SITE-045,CENTRAL,SP02,ground_mammal,1.0,0,1,0.0006,0.6557,0.0175,0.3262,genuine gain,0.6557,,CAL
+SITE-045,CENTRAL,SP03,amphibian,2.0,1,1,0.8507,0.0,0.1493,0.0,hidden loss,0.8507,W2,CAL
+SITE-045,CENTRAL,SP04,nocturnal_mammal,4.0,1,0,0.1279,0.3526,0.1518,0.3677,undecidable,0.3677,,CAL
+SITE-045,CENTRAL,SP05,understory_bird,2.0,1,0,0.0798,0.0058,0.0005,0.9139,false loss (never there),0.9139,,CAL
+SITE-045,CENTRAL,SP06,canopy_bird,1.0,1,1,0.0529,0.0006,0.9465,0.0,"stable, present",0.9465,,CAL
+SITE-045,CENTRAL,SP07,ground_mammal,4.0,1,0,0.9905,0.0,0.0085,0.001,genuine loss,0.9905,W2,CAL
+SITE-045,CENTRAL,SP08,amphibian,2.0,1,1,0.0016,0.0033,0.9951,0.0,"stable, present",0.9951,,CAL
+SITE-045,CENTRAL,SP09,nocturnal_mammal,3.0,1,1,0.7838,0.0073,0.1603,0.0486,hidden loss,0.7838,W2,CAL
+SITE-045,CENTRAL,SP10,understory_bird,1.0,1,1,0.9709,0.0,0.0289,0.0003,hidden loss,0.9709,W2,CAL
+SITE-046,CENTRAL,SP01,canopy_bird,3.0,1,1,0.045,0.0934,0.8564,0.0052,"stable, present",0.8564,,CAL
+SITE-046,CENTRAL,SP02,ground_mammal,1.0,0,0,0.0174,0.0082,0.0002,0.9742,"stable, absent",0.9742,,CAL
+SITE-046,CENTRAL,SP03,amphibian,2.0,1,0,0.906,0.0012,0.033,0.0598,genuine loss,0.906,W1,CAL
+SITE-046,CENTRAL,SP04,nocturnal_mammal,4.0,0,1,0.0015,0.8269,0.0566,0.115,genuine gain,0.8269,,CAL
+SITE-046,CENTRAL,SP05,understory_bird,2.0,0,0,0.0212,0.0056,0.0001,0.9731,"stable, absent",0.9731,,CAL
+SITE-046,CENTRAL,SP06,canopy_bird,1.0,1,1,0.0004,0.0,0.9996,0.0,"stable, present",0.9996,,CAL
+SITE-046,CENTRAL,SP07,ground_mammal,4.0,0,1,0.0354,0.0137,0.0005,0.9504,false gain (never there),0.9504,,CAL
+SITE-046,CENTRAL,SP08,amphibian,2.0,1,1,0.0,0.0,1.0,0.0,"stable, present",1.0,,CAL
+SITE-046,CENTRAL,SP09,nocturnal_mammal,3.0,0,0,0.0229,0.0218,0.0006,0.9548,"stable, absent",0.9548,,CAL
+SITE-046,CENTRAL,SP10,understory_bird,1.0,1,1,0.0018,0.0014,0.9968,0.0,"stable, present",0.9968,,CAL
+SITE-047,NORTH,SP01,canopy_bird,3.0,1,0,0.3837,0.0994,0.1534,0.3635,undecidable,0.3837,,BLIND
+SITE-047,NORTH,SP02,ground_mammal,1.0,1,1,0.0264,0.0007,0.9728,0.0,"stable, present",0.9728,,BLIND
+SITE-047,NORTH,SP03,amphibian,2.0,1,1,0.7723,0.0052,0.1928,0.0297,hidden loss,0.7723,W1,BLIND
+SITE-047,NORTH,SP04,nocturnal_mammal,4.0,0,0,0.0297,0.0273,0.0057,0.9373,"stable, absent",0.9373,,BLIND
+SITE-047,NORTH,SP05,understory_bird,2.0,1,0,0.0173,0.0132,0.0003,0.9692,false loss (never there),0.9692,,BLIND
+SITE-047,NORTH,SP06,canopy_bird,1.0,1,1,0.2108,0.0019,0.7867,0.0006,"stable, present",0.7867,,BLIND
+SITE-047,NORTH,SP07,ground_mammal,4.0,1,0,0.8658,0.0,0.1339,0.0002,genuine loss,0.8658,W2,BLIND
+SITE-047,NORTH,SP08,amphibian,2.0,0,0,0.0309,0.0546,0.0216,0.8929,"stable, absent",0.8929,,BLIND
+SITE-047,NORTH,SP09,nocturnal_mammal,3.0,1,0,0.0371,0.0165,0.0011,0.9453,false loss (never there),0.9453,,BLIND
+SITE-047,NORTH,SP10,understory_bird,1.0,1,0,0.4063,0.0001,0.5933,0.0003,undecidable,0.5933,,BLIND
+SITE-048,CENTRAL,SP01,canopy_bird,3.0,0,1,0.0031,0.007,0.0,0.9899,false gain (never there),0.9899,,CAL
+SITE-048,CENTRAL,SP02,ground_mammal,1.0,0,1,0.0305,0.0278,0.0047,0.937,false gain (never there),0.937,,CAL
+SITE-048,CENTRAL,SP03,amphibian,2.0,1,0,0.9431,0.0,0.0568,0.0001,genuine loss,0.9431,W3,CAL
+SITE-048,CENTRAL,SP04,nocturnal_mammal,4.0,0,0,0.0107,0.0103,0.0002,0.9789,"stable, absent",0.9789,,CAL
+SITE-048,CENTRAL,SP05,understory_bird,2.0,0,0,0.0003,0.0009,0.0,0.9988,"stable, absent",0.9988,,CAL
+SITE-048,CENTRAL,SP06,canopy_bird,1.0,1,1,0.0629,0.0061,0.0005,0.9304,"stable, absent",0.9304,,CAL
+SITE-048,CENTRAL,SP07,ground_mammal,4.0,1,0,0.6832,0.0149,0.0404,0.2616,genuine loss,0.6832,W2,CAL
+SITE-048,CENTRAL,SP08,amphibian,2.0,1,1,0.3007,0.0001,0.6991,0.0,"stable, present",0.6991,,CAL
+SITE-048,CENTRAL,SP09,nocturnal_mammal,3.0,0,0,0.0029,0.0101,0.0001,0.9869,"stable, absent",0.9869,,CAL
+SITE-048,CENTRAL,SP10,understory_bird,1.0,0,1,0.0002,0.0216,0.0,0.9782,false gain (never there),0.9782,,CAL
+SITE-049,NORTH,SP01,canopy_bird,3.0,1,0,0.5653,0.0001,0.4345,0.0001,undecidable,0.5653,W3,BLIND
+SITE-049,NORTH,SP02,ground_mammal,1.0,1,0,0.0769,0.0038,0.9174,0.002,false loss (still there),0.9174,,BLIND
+SITE-049,NORTH,SP03,amphibian,2.0,1,0,0.3345,0.0251,0.6256,0.0148,undecidable,0.6256,,BLIND
+SITE-049,NORTH,SP04,nocturnal_mammal,4.0,1,0,0.0688,0.0929,0.0201,0.8182,false loss (never there),0.8182,,BLIND
+SITE-049,NORTH,SP05,understory_bird,2.0,1,1,0.1632,0.0,0.8367,0.0,"stable, present",0.8367,,BLIND
+SITE-049,NORTH,SP06,canopy_bird,1.0,1,1,0.4582,0.0015,0.5383,0.002,undecidable,0.5383,,BLIND
+SITE-049,NORTH,SP07,ground_mammal,4.0,1,0,0.2078,0.0694,0.6812,0.0416,false loss (still there),0.6812,,BLIND
+SITE-049,NORTH,SP08,amphibian,2.0,0,1,0.0012,0.8376,0.1527,0.0086,genuine gain,0.8376,,BLIND
+SITE-049,NORTH,SP09,nocturnal_mammal,3.0,1,1,0.0148,0.0001,0.985,0.0,"stable, present",0.985,,BLIND
+SITE-049,NORTH,SP10,understory_bird,1.0,1,1,0.0039,0.0,0.9961,0.0,"stable, present",0.9961,,BLIND
+SITE-050,NORTH,SP01,canopy_bird,3.0,1,1,0.1862,0.2259,0.4922,0.0956,undecidable,0.4922,,BLIND
+SITE-050,NORTH,SP02,ground_mammal,1.0,1,0,0.1091,0.0218,0.8662,0.0029,false loss (still there),0.8662,,BLIND
+SITE-050,NORTH,SP03,amphibian,2.0,1,0,0.4258,0.055,0.4523,0.0669,undecidable,0.4523,,BLIND
+SITE-050,NORTH,SP04,nocturnal_mammal,4.0,1,0,0.141,0.2384,0.3312,0.2893,undecidable,0.3312,,BLIND
+SITE-050,NORTH,SP05,understory_bird,2.0,1,0,0.9472,0.0003,0.0466,0.0059,genuine loss,0.9472,W1,BLIND
+SITE-050,NORTH,SP06,canopy_bird,1.0,1,1,0.0,0.1428,0.8572,0.0,"stable, present",0.8572,,BLIND
+SITE-050,NORTH,SP07,ground_mammal,4.0,1,1,0.1222,0.0283,0.0049,0.8446,"stable, absent",0.8446,,BLIND
+SITE-050,NORTH,SP08,amphibian,2.0,1,1,0.0032,0.0,0.9968,0.0,"stable, present",0.9968,,BLIND
+SITE-050,NORTH,SP09,nocturnal_mammal,3.0,1,0,0.8651,0.0,0.1345,0.0004,genuine loss,0.8651,W1,BLIND
+SITE-050,NORTH,SP10,understory_bird,1.0,1,1,0.0117,0.136,0.8505,0.0018,"stable, present",0.8505,,BLIND
+SITE-051,SOUTH,SP01,canopy_bird,3.0,1,1,0.1345,0.0057,0.8587,0.0011,"stable, present",0.8587,,CAL
+SITE-051,SOUTH,SP02,ground_mammal,1.0,0,1,0.1293,0.3802,0.2182,0.2723,undecidable,0.3802,,CAL
+SITE-051,SOUTH,SP03,amphibian,2.0,1,1,0.0025,0.0003,0.9972,0.0,"stable, present",0.9972,,CAL
+SITE-051,SOUTH,SP04,nocturnal_mammal,4.0,1,1,0.0008,0.0374,0.9618,0.0,"stable, present",0.9618,,CAL
+SITE-051,SOUTH,SP05,understory_bird,2.0,0,0,0.0135,0.0027,0.0,0.9838,"stable, absent",0.9838,,CAL
+SITE-051,SOUTH,SP06,canopy_bird,1.0,1,0,0.9889,0.0,0.0052,0.0058,genuine loss,0.9889,W1,CAL
+SITE-051,SOUTH,SP07,ground_mammal,4.0,0,1,0.0047,0.0293,0.0001,0.9659,false gain (never there),0.9659,,CAL
+SITE-051,SOUTH,SP08,amphibian,2.0,1,1,0.001,0.0,0.999,0.0,"stable, present",0.999,,CAL
+SITE-051,SOUTH,SP09,nocturnal_mammal,3.0,0,1,0.0137,0.0804,0.0022,0.9037,false gain (never there),0.9037,,CAL
+SITE-051,SOUTH,SP10,understory_bird,1.0,1,1,0.0003,0.0,0.9997,0.0,"stable, present",0.9997,,CAL
+SITE-052,CENTRAL,SP01,canopy_bird,3.0,1,1,0.0506,0.0132,0.001,0.9351,"stable, absent",0.9351,,CAL
+SITE-052,CENTRAL,SP02,ground_mammal,1.0,0,0,0.0021,0.0029,0.0,0.995,"stable, absent",0.995,,CAL
+SITE-052,CENTRAL,SP03,amphibian,2.0,1,1,0.9684,0.0001,0.0271,0.0045,hidden loss,0.9684,W1,CAL
+SITE-052,CENTRAL,SP04,nocturnal_mammal,4.0,1,1,0.1343,0.0008,0.8648,0.0001,"stable, present",0.8648,,CAL
+SITE-052,CENTRAL,SP05,understory_bird,2.0,1,1,0.0387,0.0078,0.0004,0.9531,"stable, absent",0.9531,,CAL
+SITE-052,CENTRAL,SP06,canopy_bird,1.0,1,1,0.0063,0.0001,0.9936,0.0,"stable, present",0.9936,,CAL
+SITE-052,CENTRAL,SP07,ground_mammal,4.0,0,1,0.0058,0.002,0.0,0.9922,false gain (never there),0.9922,,CAL
+SITE-052,CENTRAL,SP08,amphibian,2.0,1,1,0.0012,0.0001,0.9987,0.0,"stable, present",0.9987,,CAL
+SITE-052,CENTRAL,SP09,nocturnal_mammal,3.0,0,0,0.1864,0.0663,0.0187,0.7286,"stable, absent",0.7286,,CAL
+SITE-052,CENTRAL,SP10,understory_bird,1.0,1,0,0.9977,0.0,0.0023,0.0,genuine loss,0.9977,W2,CAL
+SITE-053,SOUTH,SP01,canopy_bird,3.0,0,1,0.0095,0.0354,0.0004,0.9547,false gain (never there),0.9547,,CAL
+SITE-053,SOUTH,SP02,ground_mammal,1.0,1,1,0.0398,0.0267,0.9322,0.0013,"stable, present",0.9322,,CAL
+SITE-053,SOUTH,SP03,amphibian,2.0,0,0,0.0279,0.0054,0.0002,0.9665,"stable, absent",0.9665,,CAL
+SITE-053,SOUTH,SP04,nocturnal_mammal,4.0,1,1,0.2134,0.0559,0.6002,0.1305,undecidable,0.6002,,CAL
+SITE-053,SOUTH,SP05,understory_bird,2.0,1,0,0.0164,0.003,0.0001,0.9806,false loss (never there),0.9806,,CAL
+SITE-053,SOUTH,SP06,canopy_bird,1.0,1,1,0.0123,0.0005,0.9872,0.0,"stable, present",0.9872,,CAL
+SITE-053,SOUTH,SP07,ground_mammal,4.0,1,1,0.0035,0.356,0.0049,0.6356,undecidable,0.6356,,CAL
+SITE-053,SOUTH,SP08,amphibian,2.0,0,0,0.1037,0.2761,0.5781,0.0421,undecidable,0.5781,,CAL
+SITE-053,SOUTH,SP09,nocturnal_mammal,3.0,0,1,0.0292,0.0198,0.0023,0.9487,false gain (never there),0.9487,,CAL
+SITE-053,SOUTH,SP10,understory_bird,1.0,1,0,0.1808,0.0,0.8192,0.0,false loss (still there),0.8192,,CAL
+SITE-054,CENTRAL,SP01,canopy_bird,3.0,1,1,0.6028,0.0041,0.3865,0.0066,undecidable,0.6028,W3,CAL
+SITE-054,CENTRAL,SP02,ground_mammal,1.0,0,0,0.0067,0.0064,0.0003,0.9866,"stable, absent",0.9866,,CAL
+SITE-054,CENTRAL,SP03,amphibian,2.0,1,1,0.3606,0.0014,0.634,0.004,undecidable,0.634,,CAL
+SITE-054,CENTRAL,SP04,nocturnal_mammal,4.0,1,0,0.7185,0.0103,0.2433,0.0279,genuine loss,0.7185,W2,CAL
+SITE-054,CENTRAL,SP05,understory_bird,2.0,0,1,0.0,0.992,0.0076,0.0004,genuine gain,0.992,,CAL
+SITE-054,CENTRAL,SP06,canopy_bird,1.0,1,1,0.001,0.0003,0.9987,0.0,"stable, present",0.9987,,CAL
+SITE-054,CENTRAL,SP07,ground_mammal,4.0,0,1,0.0005,0.075,0.0,0.9245,false gain (never there),0.9245,,CAL
+SITE-054,CENTRAL,SP08,amphibian,2.0,1,1,0.0078,0.0,0.9922,0.0,"stable, present",0.9922,,CAL
+SITE-054,CENTRAL,SP09,nocturnal_mammal,3.0,1,0,0.0208,0.021,0.0006,0.9576,false loss (never there),0.9576,,CAL
+SITE-054,CENTRAL,SP10,understory_bird,1.0,1,1,0.0,0.0002,0.9998,0.0,"stable, present",0.9998,,CAL
+SITE-055,NORTH,SP01,canopy_bird,3.0,1,0,0.8739,0.0,0.1261,0.0,genuine loss,0.8739,W3,CAL
+SITE-055,NORTH,SP02,ground_mammal,1.0,0,1,0.0065,0.8399,0.061,0.0926,genuine gain,0.8399,,CAL
+SITE-055,NORTH,SP03,amphibian,2.0,1,1,0.8997,0.0,0.1003,0.0,hidden loss,0.8997,W1,CAL
+SITE-055,NORTH,SP04,nocturnal_mammal,4.0,0,1,0.0013,0.1735,0.0009,0.8244,false gain (never there),0.8244,,CAL
+SITE-055,NORTH,SP05,understory_bird,2.0,0,1,0.0001,0.0398,0.0,0.9601,false gain (never there),0.9601,,CAL
+SITE-055,NORTH,SP06,canopy_bird,1.0,0,0,0.0002,0.0128,0.0,0.987,"stable, absent",0.987,,CAL
+SITE-055,NORTH,SP07,ground_mammal,4.0,0,0,0.0001,0.0271,0.0,0.9728,"stable, absent",0.9728,,CAL
+SITE-055,NORTH,SP08,amphibian,2.0,1,1,0.752,0.0005,0.2456,0.0018,hidden loss,0.752,W2,CAL
+SITE-055,NORTH,SP09,nocturnal_mammal,3.0,0,1,0.0005,0.0613,0.0,0.9382,false gain (never there),0.9382,,CAL
+SITE-055,NORTH,SP10,understory_bird,1.0,1,1,0.0749,0.0,0.9251,0.0,"stable, present",0.9251,,CAL
+SITE-056,SOUTH,SP01,canopy_bird,3.0,1,1,0.0675,0.0019,0.0003,0.9303,"stable, absent",0.9303,,CAL
+SITE-056,SOUTH,SP02,ground_mammal,1.0,1,1,0.0178,0.0073,0.9731,0.0018,"stable, present",0.9731,,CAL
+SITE-056,SOUTH,SP03,amphibian,2.0,1,1,0.12,0.3485,0.2329,0.2986,undecidable,0.3485,,CAL
+SITE-056,SOUTH,SP04,nocturnal_mammal,4.0,1,1,0.0215,0.0126,0.9656,0.0004,"stable, present",0.9656,,CAL
+SITE-056,SOUTH,SP05,understory_bird,2.0,0,1,0.0023,0.002,0.0,0.9957,false gain (never there),0.9957,,CAL
+SITE-056,SOUTH,SP06,canopy_bird,1.0,0,1,0.0003,0.766,0.0106,0.2232,genuine gain,0.766,,CAL
+SITE-056,SOUTH,SP07,ground_mammal,4.0,0,1,0.0053,0.1073,0.0017,0.8857,false gain (never there),0.8857,,CAL
+SITE-056,SOUTH,SP08,amphibian,2.0,1,1,0.0042,0.0444,0.9512,0.0002,"stable, present",0.9512,,CAL
+SITE-056,SOUTH,SP09,nocturnal_mammal,3.0,1,1,0.0003,0.004,0.9957,0.0,"stable, present",0.9957,,CAL
+SITE-056,SOUTH,SP10,understory_bird,1.0,1,1,0.0007,0.0,0.9993,0.0,"stable, present",0.9993,,CAL
+SITE-057,NORTH,SP01,canopy_bird,3.0,1,0,0.0128,0.0063,0.0001,0.9808,false loss (never there),0.9808,,CAL
+SITE-057,NORTH,SP02,ground_mammal,1.0,1,0,0.0813,0.2073,0.1578,0.5537,undecidable,0.5537,,CAL
+SITE-057,NORTH,SP03,amphibian,2.0,0,1,0.0513,0.0031,0.0004,0.9452,false gain (never there),0.9452,,CAL
+SITE-057,NORTH,SP04,nocturnal_mammal,4.0,0,0,0.0044,0.0816,0.0024,0.9116,"stable, absent",0.9116,,CAL
+SITE-057,NORTH,SP05,understory_bird,2.0,0,0,0.0018,0.0024,0.0,0.9958,"stable, absent",0.9958,,CAL
+SITE-057,NORTH,SP06,canopy_bird,1.0,1,1,0.5942,0.0032,0.3531,0.0494,undecidable,0.5942,W1,CAL
+SITE-057,NORTH,SP07,ground_mammal,4.0,0,1,0.015,0.0689,0.0013,0.9147,false gain (never there),0.9147,,CAL
+SITE-057,NORTH,SP08,amphibian,2.0,1,1,0.0728,0.0021,0.9222,0.0029,"stable, present",0.9222,,CAL
+SITE-057,NORTH,SP09,nocturnal_mammal,3.0,0,1,0.0017,0.9196,0.0448,0.0339,genuine gain,0.9196,,CAL
+SITE-057,NORTH,SP10,understory_bird,1.0,1,1,0.0215,0.0004,0.978,0.0001,"stable, present",0.978,,CAL
+SITE-058,SOUTH,SP01,canopy_bird,3.0,0,0,0.0155,0.0146,0.0002,0.9696,"stable, absent",0.9696,,BLIND
+SITE-058,SOUTH,SP02,ground_mammal,1.0,1,1,0.0008,0.0797,0.9194,0.0001,"stable, present",0.9194,,BLIND
+SITE-058,SOUTH,SP03,amphibian,2.0,1,1,0.2221,0.0071,0.7688,0.0021,"stable, present",0.7688,,BLIND
+SITE-058,SOUTH,SP04,nocturnal_mammal,4.0,1,1,0.3981,0.0286,0.427,0.1463,undecidable,0.427,,BLIND
+SITE-058,SOUTH,SP05,understory_bird,2.0,0,0,0.0004,0.002,0.0,0.9976,"stable, absent",0.9976,,BLIND
+SITE-058,SOUTH,SP06,canopy_bird,1.0,1,1,0.0781,0.1477,0.7599,0.0144,"stable, present",0.7599,,BLIND
+SITE-058,SOUTH,SP07,ground_mammal,4.0,1,1,0.0123,0.5144,0.0138,0.4595,undecidable,0.5144,,BLIND
+SITE-058,SOUTH,SP08,amphibian,2.0,1,1,0.0019,0.0,0.9981,0.0,"stable, present",0.9981,,BLIND
+SITE-058,SOUTH,SP09,nocturnal_mammal,3.0,0,1,0.001,0.0951,0.0001,0.9037,false gain (never there),0.9037,,BLIND
+SITE-058,SOUTH,SP10,understory_bird,1.0,1,1,0.0001,0.0047,0.9952,0.0,"stable, present",0.9952,,BLIND
+SITE-059,NORTH,SP01,canopy_bird,3.0,1,0,0.8763,0.0029,0.0364,0.0844,genuine loss,0.8763,W1,BLIND
+SITE-059,NORTH,SP02,ground_mammal,1.0,1,0,0.2537,0.0,0.7462,0.0,false loss (still there),0.7462,,BLIND
+SITE-059,NORTH,SP03,amphibian,2.0,1,1,0.0937,0.0016,0.9045,0.0002,"stable, present",0.9045,,BLIND
+SITE-059,NORTH,SP04,nocturnal_mammal,4.0,1,0,0.4772,0.0026,0.5033,0.0169,undecidable,0.5033,,BLIND
+SITE-059,NORTH,SP05,understory_bird,2.0,0,0,0.0012,0.0338,0.0001,0.965,"stable, absent",0.965,,BLIND
+SITE-059,NORTH,SP06,canopy_bird,1.0,1,1,0.3018,0.0011,0.6966,0.0005,"stable, present",0.6966,,BLIND
+SITE-059,NORTH,SP07,ground_mammal,4.0,0,1,0.0406,0.2313,0.0142,0.7139,false gain (never there),0.7139,,BLIND
+SITE-059,NORTH,SP08,amphibian,2.0,1,1,0.0356,0.0239,0.9394,0.0011,"stable, present",0.9394,,BLIND
+SITE-059,NORTH,SP09,nocturnal_mammal,3.0,1,1,0.0468,0.336,0.5708,0.0464,undecidable,0.5708,,BLIND
+SITE-059,NORTH,SP10,understory_bird,1.0,1,0,0.0905,0.0039,0.9052,0.0004,false loss (still there),0.9052,,BLIND
+SITE-060,NORTH,SP01,canopy_bird,3.0,0,1,0.0465,0.0492,0.0029,0.9014,false gain (never there),0.9014,,CAL
+SITE-060,NORTH,SP02,ground_mammal,1.0,0,1,0.0015,0.1904,0.0009,0.8071,false gain (never there),0.8071,,CAL
+SITE-060,NORTH,SP03,amphibian,2.0,0,0,0.1247,0.0031,0.0005,0.8717,"stable, absent",0.8717,,CAL
+SITE-060,NORTH,SP04,nocturnal_mammal,4.0,1,1,0.1113,0.0338,0.8287,0.0261,"stable, present",0.8287,,CAL
+SITE-060,NORTH,SP05,understory_bird,2.0,0,0,0.0002,0.0054,0.0,0.9945,"stable, absent",0.9945,,CAL
+SITE-060,NORTH,SP06,canopy_bird,1.0,1,1,0.1422,0.0,0.8578,0.0,"stable, present",0.8578,,CAL
+SITE-060,NORTH,SP07,ground_mammal,4.0,1,1,0.002,0.011,0.0,0.987,"stable, absent",0.987,,CAL
+SITE-060,NORTH,SP08,amphibian,2.0,1,1,0.0952,0.0002,0.9045,0.0,"stable, present",0.9045,,CAL
+SITE-060,NORTH,SP09,nocturnal_mammal,3.0,1,0,0.7107,0.0127,0.0679,0.2088,genuine loss,0.7107,W3,CAL
+SITE-060,NORTH,SP10,understory_bird,1.0,1,1,0.8732,0.0,0.1268,0.0,hidden loss,0.8732,W2,CAL
+SITE-061,CENTRAL,SP01,canopy_bird,3.0,1,1,0.9863,0.0,0.0028,0.0108,hidden loss,0.9863,W1,CAL
+SITE-061,CENTRAL,SP02,ground_mammal,1.0,1,0,0.9996,0.0,0.0003,0.0,genuine loss,0.9996,W2,CAL
+SITE-061,CENTRAL,SP03,amphibian,2.0,1,1,0.9509,0.0,0.049,0.0,hidden loss,0.9509,W2,CAL
+SITE-061,CENTRAL,SP04,nocturnal_mammal,4.0,1,1,0.0819,0.3903,0.3436,0.1841,undecidable,0.3903,,CAL
+SITE-061,CENTRAL,SP05,understory_bird,2.0,1,0,0.0371,0.0002,0.0,0.9626,false loss (never there),0.9626,,CAL
+SITE-061,CENTRAL,SP06,canopy_bird,1.0,1,1,0.0229,0.0,0.9771,0.0,"stable, present",0.9771,,CAL
+SITE-061,CENTRAL,SP07,ground_mammal,4.0,1,0,0.981,0.0,0.0012,0.0178,genuine loss,0.981,W2,CAL
+SITE-061,CENTRAL,SP08,amphibian,2.0,1,1,0.0058,0.0,0.9942,0.0,"stable, present",0.9942,,CAL
+SITE-061,CENTRAL,SP09,nocturnal_mammal,3.0,1,0,0.2505,0.0044,0.0016,0.7435,false loss (never there),0.7435,,CAL
+SITE-061,CENTRAL,SP10,understory_bird,1.0,1,1,0.0361,0.0015,0.9623,0.0001,"stable, present",0.9623,,CAL
+SITE-062,NORTH,SP01,canopy_bird,3.0,1,1,0.3005,0.0276,0.013,0.6589,"stable, absent",0.6589,,BLIND
+SITE-062,NORTH,SP02,ground_mammal,1.0,1,1,0.2159,0.0002,0.7839,0.0001,"stable, present",0.7839,,BLIND
+SITE-062,NORTH,SP03,amphibian,2.0,1,1,0.2187,0.0037,0.7762,0.0015,"stable, present",0.7762,,BLIND
+SITE-062,NORTH,SP04,nocturnal_mammal,4.0,1,0,0.1257,0.1255,0.106,0.6427,undecidable,0.6427,,BLIND
+SITE-062,NORTH,SP05,understory_bird,2.0,1,1,0.9296,0.0001,0.0689,0.0014,hidden loss,0.9296,W2,BLIND
+SITE-062,NORTH,SP06,canopy_bird,1.0,1,0,0.398,0.0,0.602,0.0,undecidable,0.602,,BLIND
+SITE-062,NORTH,SP07,ground_mammal,4.0,1,0,0.8648,0.0,0.135,0.0001,genuine loss,0.8648,W2,BLIND
+SITE-062,NORTH,SP08,amphibian,2.0,1,1,0.0011,0.0,0.9989,0.0,"stable, present",0.9989,,BLIND
+SITE-062,NORTH,SP09,nocturnal_mammal,3.0,0,1,0.0031,0.1557,0.0011,0.8402,false gain (never there),0.8402,,BLIND
+SITE-062,NORTH,SP10,understory_bird,1.0,1,1,0.0011,0.0,0.9988,0.0,"stable, present",0.9988,,BLIND
+SITE-063,CENTRAL,SP01,canopy_bird,3.0,1,0,0.9644,0.0002,0.0236,0.0118,genuine loss,0.9644,W1,BLIND
+SITE-063,CENTRAL,SP02,ground_mammal,1.0,0,0,0.2175,0.0394,0.0137,0.7294,"stable, absent",0.7294,,BLIND
+SITE-063,CENTRAL,SP03,amphibian,2.0,1,0,0.5199,0.0058,0.4503,0.0241,undecidable,0.5199,W3,BLIND
+SITE-063,CENTRAL,SP04,nocturnal_mammal,4.0,0,1,0.0124,0.2804,0.0119,0.6953,false gain (never there),0.6953,,BLIND
+SITE-063,CENTRAL,SP05,understory_bird,2.0,1,1,0.9888,0.0,0.0112,0.0,hidden loss,0.9888,W2,BLIND
+SITE-063,CENTRAL,SP06,canopy_bird,1.0,1,1,0.0006,0.0003,0.9991,0.0,"stable, present",0.9991,,BLIND
+SITE-063,CENTRAL,SP07,ground_mammal,4.0,1,1,0.0071,0.7952,0.0341,0.1637,hidden gain,0.7952,,BLIND
+SITE-063,CENTRAL,SP08,amphibian,2.0,1,1,0.0002,0.0,0.9998,0.0,"stable, present",0.9998,,BLIND
+SITE-063,CENTRAL,SP09,nocturnal_mammal,3.0,0,0,0.0058,0.2264,0.0046,0.7633,"stable, absent",0.7633,,BLIND
+SITE-063,CENTRAL,SP10,understory_bird,1.0,1,1,0.0032,0.0,0.9967,0.0,"stable, present",0.9967,,BLIND
+SITE-064,NORTH,SP01,canopy_bird,3.0,1,1,0.0317,0.0427,0.0017,0.9239,"stable, absent",0.9239,,CAL
+SITE-064,NORTH,SP02,ground_mammal,1.0,1,1,0.0161,0.0001,0.9838,0.0,"stable, present",0.9838,,CAL
+SITE-064,NORTH,SP03,amphibian,2.0,0,1,0.0662,0.068,0.0077,0.858,false gain (never there),0.858,,CAL
+SITE-064,NORTH,SP04,nocturnal_mammal,4.0,0,1,0.0122,0.0152,0.0002,0.9724,false gain (never there),0.9724,,CAL
+SITE-064,NORTH,SP05,understory_bird,2.0,0,0,0.0042,0.004,0.0,0.9917,"stable, absent",0.9917,,CAL
+SITE-064,NORTH,SP06,canopy_bird,1.0,1,1,0.0004,0.0228,0.9768,0.0,"stable, present",0.9768,,CAL
+SITE-064,NORTH,SP07,ground_mammal,4.0,1,0,0.2576,0.0376,0.139,0.5658,undecidable,0.5658,,CAL
+SITE-064,NORTH,SP08,amphibian,2.0,0,1,0.0055,0.3509,0.0145,0.629,undecidable,0.629,,CAL
+SITE-064,NORTH,SP09,nocturnal_mammal,3.0,0,1,0.0373,0.0456,0.003,0.914,false gain (never there),0.914,,CAL
+SITE-064,NORTH,SP10,understory_bird,1.0,1,1,0.0853,0.0047,0.9088,0.0012,"stable, present",0.9088,,CAL
+SITE-065,SOUTH,SP01,canopy_bird,3.0,0,0,0.0916,0.0673,0.0075,0.8336,"stable, absent",0.8336,,BLIND
+SITE-065,SOUTH,SP02,ground_mammal,1.0,1,1,0.0121,0.0127,0.9751,0.0002,"stable, present",0.9751,,BLIND
+SITE-065,SOUTH,SP03,amphibian,2.0,1,1,0.0618,0.0017,0.9363,0.0001,"stable, present",0.9363,,BLIND
+SITE-065,SOUTH,SP04,nocturnal_mammal,4.0,0,1,0.0002,0.9387,0.0076,0.0535,genuine gain,0.9387,,BLIND
+SITE-065,SOUTH,SP05,understory_bird,2.0,0,1,0.0048,0.0103,0.0,0.9848,false gain (never there),0.9848,,BLIND
+SITE-065,SOUTH,SP06,canopy_bird,1.0,1,1,0.8859,0.0019,0.0609,0.0513,hidden loss,0.8859,W2,BLIND
+SITE-065,SOUTH,SP07,ground_mammal,4.0,1,1,0.9551,0.0005,0.0271,0.0173,hidden loss,0.9551,W1,BLIND
+SITE-065,SOUTH,SP08,amphibian,2.0,0,1,0.0289,0.0394,0.0019,0.9298,false gain (never there),0.9298,,BLIND
+SITE-065,SOUTH,SP09,nocturnal_mammal,3.0,0,1,0.0,0.9921,0.003,0.0049,genuine gain,0.9921,,BLIND
+SITE-065,SOUTH,SP10,understory_bird,1.0,1,1,0.0,0.0005,0.9995,0.0,"stable, present",0.9995,,BLIND
+SITE-066,SOUTH,SP01,canopy_bird,3.0,1,1,0.8698,0.0,0.1302,0.0,hidden loss,0.8698,W2,CAL
+SITE-066,SOUTH,SP02,ground_mammal,1.0,0,1,0.0035,0.1924,0.0018,0.8023,false gain (never there),0.8023,,CAL
+SITE-066,SOUTH,SP03,amphibian,2.0,0,0,0.0059,0.0061,0.0001,0.988,"stable, absent",0.988,,CAL
+SITE-066,SOUTH,SP04,nocturnal_mammal,4.0,0,0,0.004,0.2142,0.0071,0.7747,"stable, absent",0.7747,,CAL
+SITE-066,SOUTH,SP05,understory_bird,2.0,0,1,0.0039,0.0907,0.0004,0.905,false gain (never there),0.905,,CAL
+SITE-066,SOUTH,SP06,canopy_bird,1.0,1,1,0.0038,0.0,0.9962,0.0,"stable, present",0.9962,,CAL
+SITE-066,SOUTH,SP07,ground_mammal,4.0,1,1,0.0689,0.3199,0.5404,0.0708,undecidable,0.5404,,CAL
+SITE-066,SOUTH,SP08,amphibian,2.0,1,1,0.0068,0.0001,0.993,0.0,"stable, present",0.993,,CAL
+SITE-066,SOUTH,SP09,nocturnal_mammal,3.0,0,1,0.0003,0.0075,0.0,0.9922,false gain (never there),0.9922,,CAL
+SITE-066,SOUTH,SP10,understory_bird,1.0,1,1,0.0042,0.0,0.9958,0.0,"stable, present",0.9958,,CAL
+SITE-067,SOUTH,SP01,canopy_bird,3.0,1,0,0.9668,0.0002,0.0115,0.0215,genuine loss,0.9668,W3,BLIND
+SITE-067,SOUTH,SP02,ground_mammal,1.0,1,1,0.7236,0.0,0.2764,0.0,hidden loss,0.7236,W3,BLIND
+SITE-067,SOUTH,SP03,amphibian,2.0,1,1,0.0006,0.0001,0.9993,0.0,"stable, present",0.9993,,BLIND
+SITE-067,SOUTH,SP04,nocturnal_mammal,4.0,1,1,0.0289,0.0002,0.9708,0.0,"stable, present",0.9708,,BLIND
+SITE-067,SOUTH,SP05,understory_bird,2.0,1,0,0.9996,0.0,0.0004,0.0,genuine loss,0.9996,W2,BLIND
+SITE-067,SOUTH,SP06,canopy_bird,1.0,0,1,0.0041,0.7242,0.0129,0.2588,genuine gain,0.7242,,BLIND
+SITE-067,SOUTH,SP07,ground_mammal,4.0,1,0,0.9824,0.0,0.0175,0.0001,genuine loss,0.9824,W2,BLIND
+SITE-067,SOUTH,SP08,amphibian,2.0,1,1,0.0003,0.0025,0.9973,0.0,"stable, present",0.9973,,BLIND
+SITE-067,SOUTH,SP09,nocturnal_mammal,3.0,0,1,0.0,0.9841,0.0141,0.0018,genuine gain,0.9841,,BLIND
+SITE-067,SOUTH,SP10,understory_bird,1.0,0,1,0.0,0.9942,0.0058,0.0,genuine gain,0.9942,,BLIND
+SITE-068,SOUTH,SP01,canopy_bird,3.0,1,1,0.3745,0.1283,0.289,0.2082,undecidable,0.3745,,CAL
+SITE-068,SOUTH,SP02,ground_mammal,1.0,1,1,0.002,0.0002,0.9977,0.0,"stable, present",0.9977,,CAL
+SITE-068,SOUTH,SP03,amphibian,2.0,0,0,0.0125,0.0064,0.0001,0.981,"stable, absent",0.981,,CAL
+SITE-068,SOUTH,SP04,nocturnal_mammal,4.0,1,1,0.008,0.0001,0.9918,0.0,"stable, present",0.9918,,CAL
+SITE-068,SOUTH,SP05,understory_bird,2.0,1,0,0.0328,0.0004,0.0,0.9668,false loss (never there),0.9668,,CAL
+SITE-068,SOUTH,SP06,canopy_bird,1.0,1,1,0.0,0.078,0.9219,0.0,"stable, present",0.9219,,CAL
+SITE-068,SOUTH,SP07,ground_mammal,4.0,1,1,0.5846,0.0007,0.4135,0.0012,undecidable,0.5846,W3,CAL
+SITE-068,SOUTH,SP08,amphibian,2.0,1,1,0.1526,0.0109,0.0021,0.8344,"stable, absent",0.8344,,CAL
+SITE-068,SOUTH,SP09,nocturnal_mammal,3.0,1,1,0.6674,0.0304,0.1025,0.1998,hidden loss,0.6674,W1,CAL
+SITE-068,SOUTH,SP10,understory_bird,1.0,1,1,0.0032,0.7496,0.0092,0.238,hidden gain,0.7496,,CAL
+SITE-069,CENTRAL,SP01,canopy_bird,3.0,0,1,0.0034,0.773,0.0144,0.2092,genuine gain,0.773,,CAL
+SITE-069,CENTRAL,SP02,ground_mammal,1.0,1,0,0.0061,0.0178,0.0001,0.9759,false loss (never there),0.9759,,CAL
+SITE-069,CENTRAL,SP03,amphibian,2.0,1,1,0.1437,0.0123,0.8419,0.0021,"stable, present",0.8419,,CAL
+SITE-069,CENTRAL,SP04,nocturnal_mammal,4.0,0,0,0.0694,0.4147,0.4282,0.0876,undecidable,0.4282,,CAL
+SITE-069,CENTRAL,SP05,understory_bird,2.0,1,1,0.0004,0.0005,0.9991,0.0,"stable, present",0.9991,,CAL
+SITE-069,CENTRAL,SP06,canopy_bird,1.0,1,1,0.0042,0.0004,0.9954,0.0,"stable, present",0.9954,,CAL
+SITE-069,CENTRAL,SP07,ground_mammal,4.0,1,1,0.059,0.0157,0.0009,0.9244,"stable, absent",0.9244,,CAL
+SITE-069,CENTRAL,SP08,amphibian,2.0,1,1,0.0003,0.0,0.9997,0.0,"stable, present",0.9997,,CAL
+SITE-069,CENTRAL,SP09,nocturnal_mammal,3.0,0,0,0.0072,0.028,0.0002,0.9645,"stable, absent",0.9645,,CAL
+SITE-069,CENTRAL,SP10,understory_bird,1.0,1,1,0.0005,0.0,0.9995,0.0,"stable, present",0.9995,,CAL
+SITE-070,CENTRAL,SP01,canopy_bird,3.0,0,1,0.0561,0.362,0.5432,0.0386,undecidable,0.5432,,CAL
+SITE-070,CENTRAL,SP02,ground_mammal,1.0,0,1,0.0001,0.8695,0.115,0.0154,genuine gain,0.8695,,CAL
+SITE-070,CENTRAL,SP03,amphibian,2.0,0,1,0.0186,0.3492,0.0248,0.6074,undecidable,0.6074,,CAL
+SITE-070,CENTRAL,SP04,nocturnal_mammal,4.0,0,0,0.013,0.0554,0.0036,0.928,"stable, absent",0.928,,CAL
+SITE-070,CENTRAL,SP05,understory_bird,2.0,1,0,0.0147,0.0636,0.0012,0.9204,false loss (never there),0.9204,,CAL
+SITE-070,CENTRAL,SP06,canopy_bird,1.0,1,1,0.0,0.0,1.0,0.0,"stable, present",1.0,,CAL
+SITE-070,CENTRAL,SP07,ground_mammal,4.0,0,1,0.0022,0.9067,0.0579,0.0331,genuine gain,0.9067,,CAL
+SITE-070,CENTRAL,SP08,amphibian,2.0,1,1,0.0523,0.2995,0.0739,0.5743,undecidable,0.5743,,CAL
+SITE-070,CENTRAL,SP09,nocturnal_mammal,3.0,1,0,0.3516,0.0223,0.6005,0.0255,undecidable,0.6005,,CAL
+SITE-070,CENTRAL,SP10,understory_bird,1.0,1,0,0.0062,0.0026,0.0,0.9912,false loss (never there),0.9912,,CAL
+SITE-071,NORTH,SP01,canopy_bird,3.0,0,0,0.0057,0.0148,0.0002,0.9794,"stable, absent",0.9794,,CAL
+SITE-071,NORTH,SP02,ground_mammal,1.0,0,1,0.0021,0.6134,0.0892,0.2954,undecidable,0.6134,,CAL
+SITE-071,NORTH,SP03,amphibian,2.0,1,1,0.908,0.0004,0.005,0.0866,hidden loss,0.908,W1,CAL
+SITE-071,NORTH,SP04,nocturnal_mammal,4.0,0,1,0.0133,0.0139,0.0007,0.972,false gain (never there),0.972,,CAL
+SITE-071,NORTH,SP05,understory_bird,2.0,1,1,0.9064,0.0,0.0935,0.0001,hidden loss,0.9064,W2,CAL
+SITE-071,NORTH,SP06,canopy_bird,1.0,1,0,0.0633,0.0098,0.0056,0.9212,false loss (never there),0.9212,,CAL
+SITE-071,NORTH,SP07,ground_mammal,4.0,0,0,0.0778,0.0096,0.0028,0.9098,"stable, absent",0.9098,,CAL
+SITE-071,NORTH,SP08,amphibian,2.0,1,0,0.0049,0.0099,0.0002,0.985,false loss (never there),0.985,,CAL
+SITE-071,NORTH,SP09,nocturnal_mammal,3.0,0,1,0.0064,0.0006,0.0,0.9929,false gain (never there),0.9929,,CAL
+SITE-071,NORTH,SP10,understory_bird,1.0,1,1,0.164,0.0,0.836,0.0,"stable, present",0.836,,CAL
+SITE-072,SOUTH,SP01,canopy_bird,3.0,1,1,0.6948,0.0008,0.3026,0.0019,hidden loss,0.6948,W1,BLIND
+SITE-072,SOUTH,SP02,ground_mammal,1.0,1,1,0.2106,0.0,0.7894,0.0,"stable, present",0.7894,,BLIND
+SITE-072,SOUTH,SP03,amphibian,2.0,1,1,0.1236,0.006,0.8696,0.0009,"stable, present",0.8696,,BLIND
+SITE-072,SOUTH,SP04,nocturnal_mammal,4.0,1,1,0.192,0.0572,0.7301,0.0207,"stable, present",0.7301,,BLIND
+SITE-072,SOUTH,SP05,understory_bird,2.0,1,1,0.9921,0.0,0.0079,0.0,hidden loss,0.9921,W2,BLIND
+SITE-072,SOUTH,SP06,canopy_bird,1.0,1,1,0.0001,0.9655,0.0325,0.0019,hidden gain,0.9655,,BLIND
+SITE-072,SOUTH,SP07,ground_mammal,4.0,1,1,0.0202,0.0226,0.0005,0.9568,"stable, absent",0.9568,,BLIND
+SITE-072,SOUTH,SP08,amphibian,2.0,1,1,0.0055,0.0,0.9945,0.0,"stable, present",0.9945,,BLIND
+SITE-072,SOUTH,SP09,nocturnal_mammal,3.0,1,0,0.945,0.0004,0.0457,0.009,genuine loss,0.945,W1,BLIND
+SITE-072,SOUTH,SP10,understory_bird,1.0,1,1,0.0693,0.0,0.9307,0.0,"stable, present",0.9307,,BLIND
+SITE-073,CENTRAL,SP01,canopy_bird,3.0,1,0,0.9739,0.0,0.0244,0.0017,genuine loss,0.9739,W2,BLIND
+SITE-073,CENTRAL,SP02,ground_mammal,1.0,1,1,0.1525,0.0043,0.0014,0.8418,"stable, absent",0.8418,,BLIND
+SITE-073,CENTRAL,SP03,amphibian,2.0,1,0,0.9857,0.0,0.0121,0.0023,genuine loss,0.9857,W1,BLIND
+SITE-073,CENTRAL,SP04,nocturnal_mammal,4.0,1,0,0.2384,0.0714,0.0274,0.6629,false loss (never there),0.6629,,BLIND
+SITE-073,CENTRAL,SP05,understory_bird,2.0,0,0,0.0021,0.0012,0.0,0.9967,"stable, absent",0.9967,,BLIND
+SITE-073,CENTRAL,SP06,canopy_bird,1.0,0,1,0.0223,0.0525,0.0015,0.9237,false gain (never there),0.9237,,BLIND
+SITE-073,CENTRAL,SP07,ground_mammal,4.0,1,0,0.041,0.0012,0.0,0.9577,false loss (never there),0.9577,,BLIND
+SITE-073,CENTRAL,SP08,amphibian,2.0,0,0,0.1153,0.0092,0.0148,0.8608,"stable, absent",0.8608,,BLIND
+SITE-073,CENTRAL,SP09,nocturnal_mammal,3.0,1,1,0.9954,0.0,0.0046,0.0001,hidden loss,0.9954,W1,BLIND
+SITE-073,CENTRAL,SP10,understory_bird,1.0,0,0,0.0016,0.0068,0.0,0.9916,"stable, absent",0.9916,,BLIND
+SITE-074,CENTRAL,SP01,canopy_bird,3.0,1,0,0.9902,0.0,0.0016,0.0082,genuine loss,0.9902,W1,BLIND
+SITE-074,CENTRAL,SP02,ground_mammal,1.0,1,1,0.0005,0.0169,0.9825,0.0,"stable, present",0.9825,,BLIND
+SITE-074,CENTRAL,SP03,amphibian,2.0,0,0,0.1371,0.0005,0.0001,0.8623,"stable, absent",0.8623,,BLIND
+SITE-074,CENTRAL,SP04,nocturnal_mammal,4.0,1,1,0.0067,0.0034,0.9899,0.0,"stable, present",0.9899,,BLIND
+SITE-074,CENTRAL,SP05,understory_bird,2.0,1,0,0.2333,0.0001,0.0,0.7666,false loss (never there),0.7666,,BLIND
+SITE-074,CENTRAL,SP06,canopy_bird,1.0,1,1,0.9909,0.0,0.0009,0.0082,hidden loss,0.9909,W1,BLIND
+SITE-074,CENTRAL,SP07,ground_mammal,4.0,0,1,0.0724,0.0163,0.0017,0.9096,false gain (never there),0.9096,,BLIND
+SITE-074,CENTRAL,SP08,amphibian,2.0,1,1,0.0008,0.0516,0.9476,0.0,"stable, present",0.9476,,BLIND
+SITE-074,CENTRAL,SP09,nocturnal_mammal,3.0,0,0,0.0353,0.0014,0.0001,0.9632,"stable, absent",0.9632,,BLIND
+SITE-074,CENTRAL,SP10,understory_bird,1.0,1,1,0.0023,0.0001,0.9976,0.0,"stable, present",0.9976,,BLIND
+SITE-075,SOUTH,SP01,canopy_bird,3.0,0,1,0.0002,0.7971,0.0008,0.2019,genuine gain,0.7971,,CAL
+SITE-075,SOUTH,SP02,ground_mammal,1.0,1,1,0.2887,0.0035,0.0227,0.6851,"stable, absent",0.6851,,CAL
+SITE-075,SOUTH,SP03,amphibian,2.0,1,1,0.0099,0.0001,0.99,0.0,"stable, present",0.99,,CAL
+SITE-075,SOUTH,SP04,nocturnal_mammal,4.0,1,1,0.0241,0.0023,0.973,0.0006,"stable, present",0.973,,CAL
+SITE-075,SOUTH,SP05,understory_bird,2.0,1,1,0.0125,0.0123,0.0002,0.975,"stable, absent",0.975,,CAL
+SITE-075,SOUTH,SP06,canopy_bird,1.0,1,1,0.332,0.0016,0.6655,0.0009,"stable, present",0.6655,,CAL
+SITE-075,SOUTH,SP07,ground_mammal,4.0,0,1,0.0001,0.0128,0.0,0.9871,false gain (never there),0.9871,,CAL
+SITE-075,SOUTH,SP08,amphibian,2.0,1,1,0.0026,0.0001,0.9974,0.0,"stable, present",0.9974,,CAL
+SITE-075,SOUTH,SP09,nocturnal_mammal,3.0,1,0,0.3104,0.0026,0.002,0.685,false loss (never there),0.685,,CAL
+SITE-075,SOUTH,SP10,understory_bird,1.0,1,1,0.0347,0.007,0.0003,0.958,"stable, absent",0.958,,CAL
+SITE-076,NORTH,SP01,canopy_bird,3.0,1,1,0.9695,0.0,0.0302,0.0003,hidden loss,0.9695,W2,CAL
+SITE-076,NORTH,SP02,ground_mammal,1.0,1,0,0.5688,0.0009,0.4291,0.0012,undecidable,0.5688,W3,CAL
+SITE-076,NORTH,SP03,amphibian,2.0,0,0,0.0534,0.0131,0.0017,0.9318,"stable, absent",0.9318,,CAL
+SITE-076,NORTH,SP04,nocturnal_mammal,4.0,0,1,0.0003,0.061,0.0,0.9387,false gain (never there),0.9387,,CAL
+SITE-076,NORTH,SP05,understory_bird,2.0,1,0,0.0213,0.0007,0.0,0.978,false loss (never there),0.978,,CAL
+SITE-076,NORTH,SP06,canopy_bird,1.0,1,1,0.3506,0.0,0.6494,0.0,undecidable,0.6494,,CAL
+SITE-076,NORTH,SP07,ground_mammal,4.0,1,0,0.9401,0.0004,0.0082,0.0514,genuine loss,0.9401,W1,CAL
+SITE-076,NORTH,SP08,amphibian,2.0,0,0,0.0078,0.0225,0.0026,0.9672,"stable, absent",0.9672,,CAL
+SITE-076,NORTH,SP09,nocturnal_mammal,3.0,0,0,0.0003,0.0545,0.0,0.9452,"stable, absent",0.9452,,CAL
+SITE-076,NORTH,SP10,understory_bird,1.0,0,1,0.0007,0.2021,0.0002,0.797,false gain (never there),0.797,,CAL
+SITE-077,NORTH,SP01,canopy_bird,3.0,0,0,0.0356,0.0301,0.0029,0.9314,"stable, absent",0.9314,,BLIND
+SITE-077,NORTH,SP02,ground_mammal,1.0,1,1,0.0471,0.0007,0.9521,0.0,"stable, present",0.9521,,BLIND
+SITE-077,NORTH,SP03,amphibian,2.0,1,1,0.0095,0.0164,0.9739,0.0002,"stable, present",0.9739,,BLIND
+SITE-077,NORTH,SP04,nocturnal_mammal,4.0,0,0,0.0166,0.058,0.0042,0.9212,"stable, absent",0.9212,,BLIND
+SITE-077,NORTH,SP05,understory_bird,2.0,0,0,0.0025,0.0139,0.0,0.9835,"stable, absent",0.9835,,BLIND
+SITE-077,NORTH,SP06,canopy_bird,1.0,1,1,0.0005,0.0076,0.9919,0.0,"stable, present",0.9919,,BLIND
+SITE-077,NORTH,SP07,ground_mammal,4.0,0,1,0.003,0.7704,0.1942,0.0324,genuine gain,0.7704,,BLIND
+SITE-077,NORTH,SP08,amphibian,2.0,1,0,0.1178,0.0168,0.8629,0.0025,false loss (still there),0.8629,,BLIND
+SITE-077,NORTH,SP09,nocturnal_mammal,3.0,0,1,0.0031,0.8149,0.0222,0.1598,genuine gain,0.8149,,BLIND
+SITE-077,NORTH,SP10,understory_bird,1.0,1,0,0.652,0.0,0.3478,0.0002,genuine loss,0.652,W2,BLIND
+SITE-078,NORTH,SP01,canopy_bird,3.0,1,0,0.9954,0.0,0.0043,0.0003,genuine loss,0.9954,W1,BLIND
+SITE-078,NORTH,SP02,ground_mammal,1.0,1,0,0.804,0.0015,0.1853,0.0092,genuine loss,0.804,W2,BLIND
+SITE-078,NORTH,SP03,amphibian,2.0,0,0,0.0335,0.0043,0.0002,0.9621,"stable, absent",0.9621,,BLIND
+SITE-078,NORTH,SP04,nocturnal_mammal,4.0,0,1,0.0155,0.033,0.0011,0.9504,false gain (never there),0.9504,,BLIND
+SITE-078,NORTH,SP05,understory_bird,2.0,1,0,0.0035,0.0011,0.0,0.9954,false loss (never there),0.9954,,BLIND
+SITE-078,NORTH,SP06,canopy_bird,1.0,0,0,0.0234,0.0123,0.0003,0.9639,"stable, absent",0.9639,,BLIND
+SITE-078,NORTH,SP07,ground_mammal,4.0,1,0,0.0353,0.004,0.0001,0.9605,false loss (never there),0.9605,,BLIND
+SITE-078,NORTH,SP08,amphibian,2.0,1,1,0.0015,0.0133,0.9852,0.0,"stable, present",0.9852,,BLIND
+SITE-078,NORTH,SP09,nocturnal_mammal,3.0,1,0,0.9987,0.0,0.0013,0.0,genuine loss,0.9987,W1,BLIND
+SITE-078,NORTH,SP10,understory_bird,1.0,0,0,0.0021,0.006,0.0,0.9918,"stable, absent",0.9918,,BLIND
+SITE-079,SOUTH,SP01,canopy_bird,3.0,1,1,0.4137,0.1189,0.3261,0.1412,undecidable,0.4137,,CAL
+SITE-079,SOUTH,SP02,ground_mammal,1.0,1,1,0.0133,0.0063,0.9803,0.0001,"stable, present",0.9803,,CAL
+SITE-079,SOUTH,SP03,amphibian,2.0,1,1,0.0004,0.0004,0.9992,0.0,"stable, present",0.9992,,CAL
+SITE-079,SOUTH,SP04,nocturnal_mammal,4.0,1,1,0.0335,0.0006,0.9659,0.0,"stable, present",0.9659,,CAL
+SITE-079,SOUTH,SP05,understory_bird,2.0,1,1,0.0,0.9941,0.0021,0.0039,hidden gain,0.9941,,CAL
+SITE-079,SOUTH,SP06,canopy_bird,1.0,1,1,0.7009,0.0,0.299,0.0001,hidden loss,0.7009,W2,CAL
+SITE-079,SOUTH,SP07,ground_mammal,4.0,1,0,0.6033,0.0237,0.0354,0.3376,undecidable,0.6033,W2,CAL
+SITE-079,SOUTH,SP08,amphibian,2.0,1,1,0.0029,0.0023,0.9948,0.0,"stable, present",0.9948,,CAL
+SITE-079,SOUTH,SP09,nocturnal_mammal,3.0,1,1,0.0385,0.0002,0.9613,0.0,"stable, present",0.9613,,CAL
+SITE-079,SOUTH,SP10,understory_bird,1.0,1,1,0.0003,0.0,0.9997,0.0,"stable, present",0.9997,,CAL
+SITE-080,CENTRAL,SP01,canopy_bird,3.0,1,0,0.158,0.0088,0.0019,0.8313,false loss (never there),0.8313,,CAL
+SITE-080,CENTRAL,SP02,ground_mammal,1.0,0,1,0.0001,0.9518,0.0039,0.0442,genuine gain,0.9518,,CAL
+SITE-080,CENTRAL,SP03,amphibian,2.0,1,0,0.7299,0.006,0.1368,0.1273,genuine loss,0.7299,W2,CAL
+SITE-080,CENTRAL,SP04,nocturnal_mammal,4.0,1,0,0.0433,0.2061,0.738,0.0126,false loss (still there),0.738,,CAL
+SITE-080,CENTRAL,SP05,understory_bird,2.0,0,0,0.0041,0.0097,0.0001,0.9862,"stable, absent",0.9862,,CAL
+SITE-080,CENTRAL,SP06,canopy_bird,1.0,1,1,0.0009,0.0001,0.999,0.0,"stable, present",0.999,,CAL
+SITE-080,CENTRAL,SP07,ground_mammal,4.0,1,1,0.0662,0.0241,0.908,0.0017,"stable, present",0.908,,CAL
+SITE-080,CENTRAL,SP08,amphibian,2.0,1,1,0.0111,0.0028,0.9861,0.0,"stable, present",0.9861,,CAL
+SITE-080,CENTRAL,SP09,nocturnal_mammal,3.0,1,1,0.2557,0.0261,0.0141,0.7041,"stable, absent",0.7041,,CAL
+SITE-080,CENTRAL,SP10,understory_bird,1.0,1,1,0.1569,0.0006,0.8416,0.0009,"stable, present",0.8416,,CAL
+SITE-081,SOUTH,SP01,canopy_bird,3.0,0,0,0.0049,0.0027,0.0,0.9923,"stable, absent",0.9923,,CAL
+SITE-081,SOUTH,SP02,ground_mammal,1.0,1,1,0.0127,0.0007,0.9866,0.0,"stable, present",0.9866,,CAL
+SITE-081,SOUTH,SP03,amphibian,2.0,1,1,0.5058,0.0,0.4941,0.0,undecidable,0.5058,W2,CAL
+SITE-081,SOUTH,SP04,nocturnal_mammal,4.0,0,1,0.0068,0.0133,0.0002,0.9797,false gain (never there),0.9797,,CAL
+SITE-081,SOUTH,SP05,understory_bird,2.0,0,1,0.0002,0.0304,0.0,0.9694,false gain (never there),0.9694,,CAL
+SITE-081,SOUTH,SP06,canopy_bird,1.0,0,1,0.0004,0.529,0.0005,0.4701,undecidable,0.529,,CAL
+SITE-081,SOUTH,SP07,ground_mammal,4.0,1,0,0.9976,0.0,0.0023,0.0,genuine loss,0.9976,W2,CAL
+SITE-081,SOUTH,SP08,amphibian,2.0,1,1,0.0,0.0,1.0,0.0,"stable, present",1.0,,CAL
+SITE-081,SOUTH,SP09,nocturnal_mammal,3.0,0,1,0.0049,0.0163,0.0001,0.9786,false gain (never there),0.9786,,CAL
+SITE-081,SOUTH,SP10,understory_bird,1.0,0,1,0.0001,0.7264,0.0003,0.2732,genuine gain,0.7264,,CAL
+SITE-082,CENTRAL,SP01,canopy_bird,3.0,1,0,0.7796,0.0105,0.0653,0.1445,genuine loss,0.7796,W1,BLIND
+SITE-082,CENTRAL,SP02,ground_mammal,1.0,1,1,0.0006,0.0291,0.9703,0.0,"stable, present",0.9703,,BLIND
+SITE-082,CENTRAL,SP03,amphibian,2.0,1,1,0.4534,0.026,0.0276,0.493,undecidable,0.493,,BLIND
+SITE-082,CENTRAL,SP04,nocturnal_mammal,4.0,1,1,0.1075,0.0445,0.8411,0.0069,"stable, present",0.8411,,BLIND
+SITE-082,CENTRAL,SP05,understory_bird,2.0,0,0,0.0097,0.015,0.0002,0.9751,"stable, absent",0.9751,,BLIND
+SITE-082,CENTRAL,SP06,canopy_bird,1.0,1,1,0.0086,0.0127,0.9785,0.0002,"stable, present",0.9785,,BLIND
+SITE-082,CENTRAL,SP07,ground_mammal,4.0,0,1,0.0289,0.1434,0.0056,0.8221,false gain (never there),0.8221,,BLIND
+SITE-082,CENTRAL,SP08,amphibian,2.0,1,1,0.0098,0.0001,0.9901,0.0,"stable, present",0.9901,,BLIND
+SITE-082,CENTRAL,SP09,nocturnal_mammal,3.0,1,0,0.1952,0.0502,0.016,0.7386,false loss (never there),0.7386,,BLIND
+SITE-082,CENTRAL,SP10,understory_bird,1.0,0,1,0.0002,0.969,0.0135,0.0173,genuine gain,0.969,,BLIND
+SITE-083,SOUTH,SP01,canopy_bird,3.0,0,0,0.0244,0.0032,0.0001,0.9722,"stable, absent",0.9722,,BLIND
+SITE-083,SOUTH,SP02,ground_mammal,1.0,0,0,0.0045,0.0021,0.0,0.9934,"stable, absent",0.9934,,BLIND
+SITE-083,SOUTH,SP03,amphibian,2.0,0,1,0.0757,0.0266,0.0023,0.8954,false gain (never there),0.8954,,BLIND
+SITE-083,SOUTH,SP04,nocturnal_mammal,4.0,0,1,0.0244,0.3606,0.0475,0.5675,undecidable,0.5675,,BLIND
+SITE-083,SOUTH,SP05,understory_bird,2.0,1,1,0.0744,0.0073,0.0006,0.9177,"stable, absent",0.9177,,BLIND
+SITE-083,SOUTH,SP06,canopy_bird,1.0,0,0,0.0434,0.0012,0.0001,0.9553,"stable, absent",0.9553,,BLIND
+SITE-083,SOUTH,SP07,ground_mammal,4.0,0,1,0.0962,0.1757,0.0321,0.696,false gain (never there),0.696,,BLIND
+SITE-083,SOUTH,SP08,amphibian,2.0,1,1,0.0084,0.0068,0.9847,0.0001,"stable, present",0.9847,,BLIND
+SITE-083,SOUTH,SP09,nocturnal_mammal,3.0,0,1,0.0172,0.025,0.0005,0.9573,false gain (never there),0.9573,,BLIND
+SITE-083,SOUTH,SP10,understory_bird,1.0,0,1,0.0,0.9404,0.0008,0.0588,genuine gain,0.9404,,BLIND
+SITE-084,CENTRAL,SP01,canopy_bird,3.0,1,1,0.9902,0.0,0.0054,0.0044,hidden loss,0.9902,W2,CAL
+SITE-084,CENTRAL,SP02,ground_mammal,1.0,1,1,0.5817,0.0006,0.4167,0.001,undecidable,0.5817,W3,CAL
+SITE-084,CENTRAL,SP03,amphibian,2.0,1,1,0.1198,0.0944,0.0185,0.7673,"stable, absent",0.7673,,CAL
+SITE-084,CENTRAL,SP04,nocturnal_mammal,4.0,1,0,0.021,0.0843,0.0087,0.886,false loss (never there),0.886,,CAL
+SITE-084,CENTRAL,SP05,understory_bird,2.0,1,1,0.839,0.0013,0.1513,0.0083,hidden loss,0.839,W1,CAL
+SITE-084,CENTRAL,SP06,canopy_bird,1.0,1,0,0.733,0.0,0.267,0.0,genuine loss,0.733,W3,CAL
+SITE-084,CENTRAL,SP07,ground_mammal,4.0,0,1,0.0076,0.0433,0.0004,0.9487,false gain (never there),0.9487,,CAL
+SITE-084,CENTRAL,SP08,amphibian,2.0,1,1,0.0186,0.0,0.9814,0.0,"stable, present",0.9814,,CAL
+SITE-084,CENTRAL,SP09,nocturnal_mammal,3.0,0,1,0.0024,0.1908,0.0008,0.806,false gain (never there),0.806,,CAL
+SITE-084,CENTRAL,SP10,understory_bird,1.0,1,1,0.0086,0.0001,0.9913,0.0,"stable, present",0.9913,,CAL
+SITE-085,SOUTH,SP01,canopy_bird,3.0,1,0,0.0527,0.0032,0.0002,0.9439,false loss (never there),0.9439,,BLIND
+SITE-085,SOUTH,SP02,ground_mammal,1.0,0,0,0.0045,0.0016,0.0,0.9939,"stable, absent",0.9939,,BLIND
+SITE-085,SOUTH,SP03,amphibian,2.0,1,0,0.9748,0.0001,0.0025,0.0227,genuine loss,0.9748,W1,BLIND
+SITE-085,SOUTH,SP04,nocturnal_mammal,4.0,1,1,0.0347,0.0026,0.9626,0.0001,"stable, present",0.9626,,BLIND
+SITE-085,SOUTH,SP05,understory_bird,2.0,0,0,0.0007,0.0002,0.0,0.9991,"stable, absent",0.9991,,BLIND
+SITE-085,SOUTH,SP06,canopy_bird,1.0,1,1,0.616,0.0001,0.3838,0.0001,undecidable,0.616,W3,BLIND
+SITE-085,SOUTH,SP07,ground_mammal,4.0,1,1,0.0011,0.0089,0.0,0.99,"stable, absent",0.99,,BLIND
+SITE-085,SOUTH,SP08,amphibian,2.0,1,0,0.0057,0.002,0.0,0.9923,false loss (never there),0.9923,,BLIND
+SITE-085,SOUTH,SP09,nocturnal_mammal,3.0,1,1,0.0388,0.0053,0.0002,0.9557,"stable, absent",0.9557,,BLIND
+SITE-085,SOUTH,SP10,understory_bird,1.0,1,1,0.0003,0.0021,0.9976,0.0,"stable, present",0.9976,,BLIND
+SITE-086,SOUTH,SP01,canopy_bird,3.0,1,1,0.5548,0.0022,0.4392,0.0037,undecidable,0.5548,W1,CAL
+SITE-086,SOUTH,SP02,ground_mammal,1.0,1,0,0.1851,0.0,0.8149,0.0,false loss (still there),0.8149,,CAL
+SITE-086,SOUTH,SP03,amphibian,2.0,1,1,0.2462,0.1764,0.2789,0.2985,undecidable,0.2985,,CAL
+SITE-086,SOUTH,SP04,nocturnal_mammal,4.0,1,1,0.0706,0.1062,0.8131,0.0101,"stable, present",0.8131,,CAL
+SITE-086,SOUTH,SP05,understory_bird,2.0,1,1,0.8932,0.0,0.1068,0.0,hidden loss,0.8932,W3,CAL
+SITE-086,SOUTH,SP06,canopy_bird,1.0,1,1,0.1055,0.0144,0.8784,0.0017,"stable, present",0.8784,,CAL
+SITE-086,SOUTH,SP07,ground_mammal,4.0,0,0,0.0012,0.0084,0.0,0.9905,"stable, absent",0.9905,,CAL
+SITE-086,SOUTH,SP08,amphibian,2.0,0,0,0.0017,0.0161,0.0,0.9822,"stable, absent",0.9822,,CAL
+SITE-086,SOUTH,SP09,nocturnal_mammal,3.0,0,1,0.0302,0.0376,0.0018,0.9304,false gain (never there),0.9304,,CAL
+SITE-086,SOUTH,SP10,understory_bird,1.0,1,1,0.0592,0.0,0.9408,0.0,"stable, present",0.9408,,CAL
+SITE-087,SOUTH,SP01,canopy_bird,3.0,1,1,0.5001,0.0265,0.4442,0.0292,undecidable,0.5001,W1,BLIND
+SITE-087,SOUTH,SP02,ground_mammal,1.0,1,1,0.0343,0.0029,0.9627,0.0001,"stable, present",0.9627,,BLIND
+SITE-087,SOUTH,SP03,amphibian,2.0,1,1,0.1053,0.0002,0.8945,0.0,"stable, present",0.8945,,BLIND
+SITE-087,SOUTH,SP04,nocturnal_mammal,4.0,1,0,0.399,0.0001,0.6009,0.0001,undecidable,0.6009,,BLIND
+SITE-087,SOUTH,SP05,understory_bird,2.0,1,1,0.0001,0.7542,0.2456,0.0002,hidden gain,0.7542,,BLIND
+SITE-087,SOUTH,SP06,canopy_bird,1.0,1,1,0.0646,0.0,0.9354,0.0,"stable, present",0.9354,,BLIND
+SITE-087,SOUTH,SP07,ground_mammal,4.0,0,1,0.0007,0.8326,0.0035,0.1633,genuine gain,0.8326,,BLIND
+SITE-087,SOUTH,SP08,amphibian,2.0,1,1,0.0052,0.0075,0.9873,0.0,"stable, present",0.9873,,BLIND
+SITE-087,SOUTH,SP09,nocturnal_mammal,3.0,1,1,0.7817,0.0002,0.2172,0.0009,hidden loss,0.7817,W3,BLIND
+SITE-087,SOUTH,SP10,understory_bird,1.0,1,1,0.0665,0.0004,0.933,0.0,"stable, present",0.933,,BLIND
+SITE-088,SOUTH,SP01,canopy_bird,3.0,0,1,0.0137,0.023,0.0004,0.9629,false gain (never there),0.9629,,BLIND
+SITE-088,SOUTH,SP02,ground_mammal,1.0,1,1,0.0578,0.0,0.9421,0.0,"stable, present",0.9421,,BLIND
+SITE-088,SOUTH,SP03,amphibian,2.0,1,0,0.9965,0.0,0.0034,0.0001,genuine loss,0.9965,W1,BLIND
+SITE-088,SOUTH,SP04,nocturnal_mammal,4.0,0,1,0.0058,0.0893,0.0009,0.904,false gain (never there),0.904,,BLIND
+SITE-088,SOUTH,SP05,understory_bird,2.0,0,1,0.0007,0.005,0.0,0.9944,false gain (never there),0.9944,,BLIND
+SITE-088,SOUTH,SP06,canopy_bird,1.0,0,1,0.0076,0.8158,0.0608,0.1159,genuine gain,0.8158,,BLIND
+SITE-088,SOUTH,SP07,ground_mammal,4.0,0,1,0.0,0.9921,0.0051,0.0028,genuine gain,0.9921,,BLIND
+SITE-088,SOUTH,SP08,amphibian,2.0,1,1,0.6363,0.0005,0.361,0.0022,undecidable,0.6363,W3,BLIND
+SITE-088,SOUTH,SP09,nocturnal_mammal,3.0,1,1,0.2568,0.1717,0.1392,0.4323,undecidable,0.4323,,BLIND
+SITE-088,SOUTH,SP10,understory_bird,1.0,1,1,0.004,0.0,0.996,0.0,"stable, present",0.996,,BLIND
+SITE-089,NORTH,SP01,canopy_bird,3.0,1,0,0.3988,0.1288,0.1688,0.3037,undecidable,0.3988,,BLIND
+SITE-089,NORTH,SP02,ground_mammal,1.0,0,1,0.1145,0.1592,0.6653,0.061,false gain (always there),0.6653,,BLIND
+SITE-089,NORTH,SP03,amphibian,2.0,1,1,0.0991,0.001,0.8997,0.0002,"stable, present",0.8997,,BLIND
+SITE-089,NORTH,SP04,nocturnal_mammal,4.0,0,1,0.035,0.3386,0.6046,0.0218,undecidable,0.6046,,BLIND
+SITE-089,NORTH,SP05,understory_bird,2.0,0,1,0.0032,0.7129,0.2772,0.0067,genuine gain,0.7129,,BLIND
+SITE-089,NORTH,SP06,canopy_bird,1.0,0,1,0.0074,0.5881,0.3951,0.0094,undecidable,0.5881,,BLIND
+SITE-089,NORTH,SP07,ground_mammal,4.0,0,1,0.0646,0.2865,0.0302,0.6187,undecidable,0.6187,,BLIND
+SITE-089,NORTH,SP08,amphibian,2.0,0,1,0.001,0.4423,0.556,0.0008,undecidable,0.556,,BLIND
+SITE-089,NORTH,SP09,nocturnal_mammal,3.0,1,1,0.0855,0.0001,0.9145,0.0,"stable, present",0.9145,,BLIND
+SITE-089,NORTH,SP10,understory_bird,1.0,1,1,0.0003,0.0081,0.9916,0.0,"stable, present",0.9916,,BLIND
+SITE-090,SOUTH,SP01,canopy_bird,3.0,0,1,0.0015,0.0203,0.0001,0.9781,false gain (never there),0.9781,,CAL
+SITE-090,SOUTH,SP02,ground_mammal,1.0,1,1,0.0389,0.0061,0.9333,0.0218,"stable, present",0.9333,,CAL
+SITE-090,SOUTH,SP03,amphibian,2.0,0,1,0.0117,0.02,0.0003,0.9679,false gain (never there),0.9679,,CAL
+SITE-090,SOUTH,SP04,nocturnal_mammal,4.0,1,1,0.0011,0.8686,0.0218,0.1085,hidden gain,0.8686,,CAL
+SITE-090,SOUTH,SP05,understory_bird,2.0,0,1,0.0003,0.0011,0.0,0.9986,false gain (never there),0.9986,,CAL
+SITE-090,SOUTH,SP06,canopy_bird,1.0,1,1,0.0021,0.0,0.9979,0.0,"stable, present",0.9979,,CAL
+SITE-090,SOUTH,SP07,ground_mammal,4.0,1,0,0.001,0.0081,0.0,0.9909,false loss (never there),0.9909,,CAL
+SITE-090,SOUTH,SP08,amphibian,2.0,0,0,0.0071,0.0015,0.0001,0.9914,"stable, absent",0.9914,,CAL
+SITE-090,SOUTH,SP09,nocturnal_mammal,3.0,0,1,0.0011,0.1144,0.0002,0.8843,false gain (never there),0.8843,,CAL
+SITE-090,SOUTH,SP10,understory_bird,1.0,0,1,0.0,0.3228,0.0,0.6772,false gain (never there),0.6772,,CAL
+SITE-091,NORTH,SP01,canopy_bird,3.0,1,1,0.0022,0.0311,0.0001,0.9665,"stable, absent",0.9665,,CAL
+SITE-091,NORTH,SP02,ground_mammal,1.0,1,1,0.7911,0.0016,0.174,0.0332,hidden loss,0.7911,W1,CAL
+SITE-091,NORTH,SP03,amphibian,2.0,1,0,0.06,0.0344,0.0032,0.9024,false loss (never there),0.9024,,CAL
+SITE-091,NORTH,SP04,nocturnal_mammal,4.0,0,0,0.0042,0.0679,0.0018,0.9261,"stable, absent",0.9261,,CAL
+SITE-091,NORTH,SP05,understory_bird,2.0,1,1,0.0022,0.866,0.0147,0.1171,hidden gain,0.866,,CAL
+SITE-091,NORTH,SP06,canopy_bird,1.0,1,0,0.0077,0.1102,0.0013,0.8808,false loss (never there),0.8808,,CAL
+SITE-091,NORTH,SP07,ground_mammal,4.0,1,1,0.5432,0.0,0.4568,0.0,undecidable,0.5432,W2,CAL
+SITE-091,NORTH,SP08,amphibian,2.0,1,0,0.3558,0.0,0.6442,0.0,undecidable,0.6442,,CAL
+SITE-091,NORTH,SP09,nocturnal_mammal,3.0,0,1,0.0036,0.4705,0.0157,0.5101,undecidable,0.5101,,CAL
+SITE-091,NORTH,SP10,understory_bird,1.0,1,1,0.0004,0.7734,0.225,0.0012,hidden gain,0.7734,,CAL
+SITE-092,CENTRAL,SP01,canopy_bird,3.0,1,1,0.6412,0.0212,0.0572,0.2803,undecidable,0.6412,W1,CAL
+SITE-092,CENTRAL,SP02,ground_mammal,1.0,1,0,0.8447,0.001,0.1479,0.0064,genuine loss,0.8447,W3,CAL
+SITE-092,CENTRAL,SP03,amphibian,2.0,1,0,0.7027,0.0,0.2972,0.0,genuine loss,0.7027,W2,CAL
+SITE-092,CENTRAL,SP04,nocturnal_mammal,4.0,1,0,0.3634,0.0953,0.3494,0.1918,undecidable,0.3634,,CAL
+SITE-092,CENTRAL,SP05,understory_bird,2.0,1,0,0.6502,0.0213,0.049,0.2795,genuine loss,0.6502,W3,CAL
+SITE-092,CENTRAL,SP06,canopy_bird,1.0,1,0,0.853,0.0007,0.1421,0.0042,genuine loss,0.853,W3,CAL
+SITE-092,CENTRAL,SP07,ground_mammal,4.0,1,1,0.6633,0.032,0.2078,0.0968,hidden loss,0.6633,W3,CAL
+SITE-092,CENTRAL,SP08,amphibian,2.0,0,1,0.0079,0.6886,0.2855,0.018,genuine gain,0.6886,,CAL
+SITE-092,CENTRAL,SP09,nocturnal_mammal,3.0,0,1,0.0158,0.5513,0.0239,0.409,undecidable,0.5513,,CAL
+SITE-092,CENTRAL,SP10,understory_bird,1.0,0,1,0.0,0.9849,0.0133,0.0018,genuine gain,0.9849,,CAL
+SITE-093,NORTH,SP01,canopy_bird,3.0,1,0,0.9725,0.0,0.0263,0.0011,genuine loss,0.9725,W2,BLIND
+SITE-093,NORTH,SP02,ground_mammal,1.0,0,0,0.0029,0.0287,0.0001,0.9682,"stable, absent",0.9682,,BLIND
+SITE-093,NORTH,SP03,amphibian,2.0,0,0,0.0345,0.0263,0.0011,0.938,"stable, absent",0.938,,BLIND
+SITE-093,NORTH,SP04,nocturnal_mammal,4.0,0,0,0.0079,0.0434,0.0007,0.948,"stable, absent",0.948,,BLIND
+SITE-093,NORTH,SP05,understory_bird,2.0,1,0,0.9908,0.0,0.0086,0.0007,genuine loss,0.9908,W1,BLIND
+SITE-093,NORTH,SP06,canopy_bird,1.0,1,1,0.4134,0.0,0.5866,0.0,undecidable,0.5866,,BLIND
+SITE-093,NORTH,SP07,ground_mammal,4.0,1,0,0.9766,0.0,0.0225,0.0009,genuine loss,0.9766,W2,BLIND
+SITE-093,NORTH,SP08,amphibian,2.0,1,0,0.4695,0.0003,0.5287,0.0014,undecidable,0.5287,,BLIND
+SITE-093,NORTH,SP09,nocturnal_mammal,3.0,1,0,0.3911,0.0108,0.0084,0.5897,undecidable,0.5897,,BLIND
+SITE-093,NORTH,SP10,understory_bird,1.0,1,1,0.0052,0.2668,0.0051,0.723,"stable, absent",0.723,,BLIND
+SITE-094,CENTRAL,SP01,canopy_bird,3.0,1,0,0.4103,0.0106,0.5711,0.008,undecidable,0.5711,,BLIND
+SITE-094,CENTRAL,SP02,ground_mammal,1.0,1,1,0.0144,0.0004,0.9852,0.0,"stable, present",0.9852,,BLIND
+SITE-094,CENTRAL,SP03,amphibian,2.0,1,0,0.988,0.0,0.0095,0.0025,genuine loss,0.988,W1,BLIND
+SITE-094,CENTRAL,SP04,nocturnal_mammal,4.0,0,0,0.0017,0.1036,0.0037,0.891,"stable, absent",0.891,,BLIND
+SITE-094,CENTRAL,SP05,understory_bird,2.0,0,1,0.0001,0.0227,0.0,0.9773,false gain (never there),0.9773,,BLIND
+SITE-094,CENTRAL,SP06,canopy_bird,1.0,0,1,0.002,0.8312,0.1566,0.0102,genuine gain,0.8312,,BLIND
+SITE-094,CENTRAL,SP07,ground_mammal,4.0,0,1,0.0003,0.0101,0.0,0.9896,false gain (never there),0.9896,,BLIND
+SITE-094,CENTRAL,SP08,amphibian,2.0,1,1,0.0212,0.0,0.9788,0.0,"stable, present",0.9788,,BLIND
+SITE-094,CENTRAL,SP09,nocturnal_mammal,3.0,0,1,0.0106,0.2838,0.0198,0.6858,false gain (never there),0.6858,,BLIND
+SITE-094,CENTRAL,SP10,understory_bird,1.0,0,0,0.0001,0.0077,0.0,0.9922,"stable, absent",0.9922,,BLIND
+SITE-095,NORTH,SP01,canopy_bird,3.0,0,0,0.0067,0.0278,0.0002,0.9652,"stable, absent",0.9652,,BLIND
+SITE-095,NORTH,SP02,ground_mammal,1.0,0,0,0.0128,0.0421,0.0058,0.9393,"stable, absent",0.9393,,BLIND
+SITE-095,NORTH,SP03,amphibian,2.0,1,0,0.946,0.0003,0.047,0.0067,genuine loss,0.946,W2,BLIND
+SITE-095,NORTH,SP04,nocturnal_mammal,4.0,0,0,0.0226,0.0216,0.0015,0.9543,"stable, absent",0.9543,,BLIND
+SITE-095,NORTH,SP05,understory_bird,2.0,1,1,0.0128,0.0125,0.0002,0.9746,"stable, absent",0.9746,,BLIND
+SITE-095,NORTH,SP06,canopy_bird,1.0,1,1,0.1495,0.0,0.8505,0.0,"stable, present",0.8505,,BLIND
+SITE-095,NORTH,SP07,ground_mammal,4.0,1,0,0.1722,0.0643,0.0228,0.7407,false loss (never there),0.7407,,BLIND
+SITE-095,NORTH,SP08,amphibian,2.0,1,1,0.0377,0.0046,0.9575,0.0002,"stable, present",0.9575,,BLIND
+SITE-095,NORTH,SP09,nocturnal_mammal,3.0,1,0,0.053,0.0249,0.0019,0.9202,false loss (never there),0.9202,,BLIND
+SITE-095,NORTH,SP10,understory_bird,1.0,1,1,0.0004,0.0054,0.0,0.9942,"stable, absent",0.9942,,BLIND
+SITE-096,SOUTH,SP01,canopy_bird,3.0,1,1,0.0099,0.0071,0.9828,0.0001,"stable, present",0.9828,,BLIND
+SITE-096,SOUTH,SP02,ground_mammal,1.0,1,1,0.0056,0.0001,0.9944,0.0,"stable, present",0.9944,,BLIND
+SITE-096,SOUTH,SP03,amphibian,2.0,1,0,0.9835,0.0,0.0165,0.0,genuine loss,0.9835,W2,BLIND
+SITE-096,SOUTH,SP04,nocturnal_mammal,4.0,0,1,0.0088,0.0804,0.0012,0.9096,false gain (never there),0.9096,,BLIND
+SITE-096,SOUTH,SP05,understory_bird,2.0,1,1,0.0003,0.0005,0.9992,0.0,"stable, present",0.9992,,BLIND
+SITE-096,SOUTH,SP06,canopy_bird,1.0,1,1,0.0,0.9971,0.0006,0.0022,hidden gain,0.9971,,BLIND
+SITE-096,SOUTH,SP07,ground_mammal,4.0,1,0,0.9943,0.0,0.0056,0.0001,genuine loss,0.9943,W1,BLIND
+SITE-096,SOUTH,SP08,amphibian,2.0,1,1,0.0062,0.0022,0.9917,0.0,"stable, present",0.9917,,BLIND
+SITE-096,SOUTH,SP09,nocturnal_mammal,3.0,1,1,0.3191,0.0636,0.0371,0.5801,undecidable,0.5801,,BLIND
+SITE-096,SOUTH,SP10,understory_bird,1.0,1,1,0.0001,0.0,0.9999,0.0,"stable, present",0.9999,,BLIND
+SITE-097,SOUTH,SP01,canopy_bird,3.0,0,0,0.0132,0.0015,0.0,0.9853,"stable, absent",0.9853,,CAL
+SITE-097,SOUTH,SP02,ground_mammal,1.0,1,1,0.0797,0.0003,0.92,0.0001,"stable, present",0.92,,CAL
+SITE-097,SOUTH,SP03,amphibian,2.0,1,1,0.8522,0.0055,0.0862,0.0561,hidden loss,0.8522,W3,CAL
+SITE-097,SOUTH,SP04,nocturnal_mammal,4.0,0,1,0.0001,0.9464,0.0055,0.048,genuine gain,0.9464,,CAL
+SITE-097,SOUTH,SP05,understory_bird,2.0,0,1,0.0028,0.3856,0.0017,0.6099,undecidable,0.6099,,CAL
+SITE-097,SOUTH,SP06,canopy_bird,1.0,1,1,0.925,0.0001,0.0015,0.0734,hidden loss,0.925,W1,CAL
+SITE-097,SOUTH,SP07,ground_mammal,4.0,1,1,0.9632,0.0002,0.0067,0.0299,hidden loss,0.9632,W1,CAL
+SITE-097,SOUTH,SP08,amphibian,2.0,1,1,0.0,0.0006,0.9994,0.0,"stable, present",0.9994,,CAL
+SITE-097,SOUTH,SP09,nocturnal_mammal,3.0,0,1,0.0047,0.2969,0.0022,0.6963,false gain (never there),0.6963,,CAL
+SITE-097,SOUTH,SP10,understory_bird,1.0,1,1,0.9927,0.0,0.0066,0.0007,hidden loss,0.9927,W2,CAL
+SITE-098,CENTRAL,SP01,canopy_bird,3.0,1,1,0.1763,0.0081,0.0018,0.8139,"stable, absent",0.8139,,BLIND
+SITE-098,CENTRAL,SP02,ground_mammal,1.0,1,1,0.9566,0.0,0.0434,0.0,hidden loss,0.9566,W3,BLIND
+SITE-098,CENTRAL,SP03,amphibian,2.0,0,0,0.7036,0.0042,0.0112,0.281,hidden loss,0.7036,W2,BLIND
+SITE-098,CENTRAL,SP04,nocturnal_mammal,4.0,0,1,0.0034,0.4762,0.0088,0.5116,undecidable,0.5116,,BLIND
+SITE-098,CENTRAL,SP05,understory_bird,2.0,1,0,0.0119,0.0009,0.0,0.9872,false loss (never there),0.9872,,BLIND
+SITE-098,CENTRAL,SP06,canopy_bird,1.0,1,1,0.9769,0.0001,0.0174,0.0056,hidden loss,0.9769,W2,BLIND
+SITE-098,CENTRAL,SP07,ground_mammal,4.0,1,1,0.9437,0.0001,0.0547,0.0016,hidden loss,0.9437,W1,BLIND
+SITE-098,CENTRAL,SP08,amphibian,2.0,1,1,0.1318,0.0234,0.0065,0.8382,"stable, absent",0.8382,,BLIND
+SITE-098,CENTRAL,SP09,nocturnal_mammal,3.0,0,0,0.0048,0.0167,0.0002,0.9784,"stable, absent",0.9784,,BLIND
+SITE-098,CENTRAL,SP10,understory_bird,1.0,1,1,0.0004,0.8944,0.1004,0.0047,hidden gain,0.8944,,BLIND
+SITE-099,SOUTH,SP01,canopy_bird,3.0,1,1,0.1808,0.2229,0.158,0.4383,undecidable,0.4383,,BLIND
+SITE-099,SOUTH,SP02,ground_mammal,1.0,1,1,0.0121,0.0003,0.9876,0.0,"stable, present",0.9876,,BLIND
+SITE-099,SOUTH,SP03,amphibian,2.0,0,0,0.0169,0.0043,0.0001,0.9786,"stable, absent",0.9786,,BLIND
+SITE-099,SOUTH,SP04,nocturnal_mammal,4.0,0,1,0.1104,0.2026,0.0874,0.5996,undecidable,0.5996,,BLIND
+SITE-099,SOUTH,SP05,understory_bird,2.0,0,1,0.003,0.3891,0.0022,0.6057,undecidable,0.6057,,BLIND
+SITE-099,SOUTH,SP06,canopy_bird,1.0,1,1,0.0732,0.0001,0.9266,0.0001,"stable, present",0.9266,,BLIND
+SITE-099,SOUTH,SP07,ground_mammal,4.0,1,1,0.3706,0.102,0.0954,0.4319,undecidable,0.4319,,BLIND
+SITE-099,SOUTH,SP08,amphibian,2.0,1,1,0.0096,0.0,0.9904,0.0,"stable, present",0.9904,,BLIND
+SITE-099,SOUTH,SP09,nocturnal_mammal,3.0,0,0,0.0077,0.017,0.0002,0.9751,"stable, absent",0.9751,,BLIND
+SITE-099,SOUTH,SP10,understory_bird,1.0,1,1,0.0037,0.0021,0.9942,0.0,"stable, present",0.9942,,BLIND
+SITE-100,CENTRAL,SP01,canopy_bird,3.0,1,1,0.6,0.0352,0.0739,0.2909,undecidable,0.6,W1,BLIND
+SITE-100,CENTRAL,SP02,ground_mammal,1.0,1,1,0.1548,0.0,0.8451,0.0,"stable, present",0.8451,,BLIND
+SITE-100,CENTRAL,SP03,amphibian,2.0,1,1,0.3152,0.0002,0.6846,0.0001,"stable, present",0.6846,,BLIND
+SITE-100,CENTRAL,SP04,nocturnal_mammal,4.0,1,0,0.5324,0.0004,0.4666,0.0005,undecidable,0.5324,W3,BLIND
+SITE-100,CENTRAL,SP05,understory_bird,2.0,0,1,0.0067,0.0221,0.0002,0.971,false gain (never there),0.971,,BLIND
+SITE-100,CENTRAL,SP06,canopy_bird,1.0,1,0,0.4805,0.0,0.5195,0.0,undecidable,0.5195,,BLIND
+SITE-100,CENTRAL,SP07,ground_mammal,4.0,1,1,0.9396,0.0,0.0603,0.0001,hidden loss,0.9396,W2,BLIND
+SITE-100,CENTRAL,SP08,amphibian,2.0,1,1,0.0461,0.0,0.9539,0.0,"stable, present",0.9539,,BLIND
+SITE-100,CENTRAL,SP09,nocturnal_mammal,3.0,1,0,0.8781,0.0018,0.0181,0.102,genuine loss,0.8781,W2,BLIND
+SITE-100,CENTRAL,SP10,understory_bird,1.0,0,0,0.0013,0.0022,0.0,0.9965,"stable, absent",0.9965,,BLIND
+SITE-101,NORTH,SP01,canopy_bird,3.0,0,0,0.0078,0.1129,0.002,0.8773,"stable, absent",0.8773,,BLIND
+SITE-101,NORTH,SP02,ground_mammal,1.0,1,1,0.1363,0.0073,0.8336,0.0227,"stable, present",0.8336,,BLIND
+SITE-101,NORTH,SP03,amphibian,2.0,0,1,0.0081,0.591,0.0143,0.3866,undecidable,0.591,,BLIND
+SITE-101,NORTH,SP04,nocturnal_mammal,4.0,1,1,0.0724,0.2935,0.0797,0.5545,undecidable,0.5545,,BLIND
+SITE-101,NORTH,SP05,understory_bird,2.0,1,0,0.9917,0.0,0.0083,0.0,genuine loss,0.9917,W2,BLIND
+SITE-101,NORTH,SP06,canopy_bird,1.0,0,1,0.0,0.9742,0.0009,0.0248,genuine gain,0.9742,,BLIND
+SITE-101,NORTH,SP07,ground_mammal,4.0,0,0,0.0091,0.0339,0.0008,0.9562,"stable, absent",0.9562,,BLIND
+SITE-101,NORTH,SP08,amphibian,2.0,1,1,0.0016,0.0,0.9984,0.0,"stable, present",0.9984,,BLIND
+SITE-101,NORTH,SP09,nocturnal_mammal,3.0,1,0,0.8913,0.0001,0.1074,0.0012,genuine loss,0.8913,W3,BLIND
+SITE-101,NORTH,SP10,understory_bird,1.0,1,1,0.0003,0.0001,0.9997,0.0,"stable, present",0.9997,,BLIND
+SITE-102,CENTRAL,SP01,canopy_bird,3.0,1,1,0.8846,0.0022,0.0354,0.0778,hidden loss,0.8846,W2,BLIND
+SITE-102,CENTRAL,SP02,ground_mammal,1.0,1,1,0.1351,0.0,0.8649,0.0,"stable, present",0.8649,,BLIND
+SITE-102,CENTRAL,SP03,amphibian,2.0,0,0,0.0277,0.0417,0.0023,0.9283,"stable, absent",0.9283,,BLIND
+SITE-102,CENTRAL,SP04,nocturnal_mammal,4.0,0,1,0.0346,0.2874,0.1078,0.5702,undecidable,0.5702,,BLIND
+SITE-102,CENTRAL,SP05,understory_bird,2.0,0,1,0.0002,0.9719,0.0082,0.0197,genuine gain,0.9719,,BLIND
+SITE-102,CENTRAL,SP06,canopy_bird,1.0,1,1,0.0487,0.0007,0.9506,0.0,"stable, present",0.9506,,BLIND
+SITE-102,CENTRAL,SP07,ground_mammal,4.0,1,1,0.6172,0.0,0.3827,0.0001,undecidable,0.6172,W3,BLIND
+SITE-102,CENTRAL,SP08,amphibian,2.0,1,1,0.0168,0.0004,0.9828,0.0,"stable, present",0.9828,,BLIND
+SITE-102,CENTRAL,SP09,nocturnal_mammal,3.0,0,1,0.0016,0.5602,0.0044,0.4337,undecidable,0.5602,,BLIND
+SITE-102,CENTRAL,SP10,understory_bird,1.0,1,1,0.0025,0.6252,0.0039,0.3684,undecidable,0.6252,,BLIND
+SITE-103,NORTH,SP01,canopy_bird,3.0,0,1,0.0063,0.8311,0.1094,0.0533,genuine gain,0.8311,,CAL
+SITE-103,NORTH,SP02,ground_mammal,1.0,1,0,0.062,0.06,0.8726,0.0054,false loss (still there),0.8726,,CAL
+SITE-103,NORTH,SP03,amphibian,2.0,1,0,0.2587,0.0,0.7413,0.0,false loss (still there),0.7413,,CAL
+SITE-103,NORTH,SP04,nocturnal_mammal,4.0,1,0,0.1111,0.0118,0.8747,0.0024,false loss (still there),0.8747,,CAL
+SITE-103,NORTH,SP05,understory_bird,2.0,0,1,0.0078,0.837,0.0628,0.0923,genuine gain,0.837,,CAL
+SITE-103,NORTH,SP06,canopy_bird,1.0,1,1,0.2592,0.0605,0.6591,0.0212,"stable, present",0.6591,,CAL
+SITE-103,NORTH,SP07,ground_mammal,4.0,1,1,0.3669,0.014,0.011,0.6081,undecidable,0.6081,,CAL
+SITE-103,NORTH,SP08,amphibian,2.0,1,1,0.0251,0.0002,0.9746,0.0001,"stable, present",0.9746,,CAL
+SITE-103,NORTH,SP09,nocturnal_mammal,3.0,1,1,0.264,0.1458,0.4067,0.1835,undecidable,0.4067,,CAL
+SITE-103,NORTH,SP10,understory_bird,1.0,1,0,0.2062,0.0025,0.7902,0.0012,false loss (still there),0.7902,,CAL
+SITE-104,NORTH,SP01,canopy_bird,3.0,0,1,0.0248,0.7107,0.1191,0.1454,genuine gain,0.7107,,CAL
+SITE-104,NORTH,SP02,ground_mammal,1.0,1,1,0.0406,0.0,0.9594,0.0,"stable, present",0.9594,,CAL
+SITE-104,NORTH,SP03,amphibian,2.0,1,0,0.3767,0.1409,0.3004,0.1821,undecidable,0.3767,,CAL
+SITE-104,NORTH,SP04,nocturnal_mammal,4.0,0,1,0.0293,0.5091,0.142,0.3195,undecidable,0.5091,,CAL
+SITE-104,NORTH,SP05,understory_bird,2.0,1,0,0.822,0.0003,0.1764,0.0013,genuine loss,0.822,W3,CAL
+SITE-104,NORTH,SP06,canopy_bird,1.0,1,1,0.0376,0.0,0.9624,0.0,"stable, present",0.9624,,CAL
+SITE-104,NORTH,SP07,ground_mammal,4.0,1,1,0.3615,0.0526,0.0318,0.5541,undecidable,0.5541,,CAL
+SITE-104,NORTH,SP08,amphibian,2.0,1,1,0.0377,0.0013,0.9609,0.0001,"stable, present",0.9609,,CAL
+SITE-104,NORTH,SP09,nocturnal_mammal,3.0,0,0,0.0625,0.1059,0.0109,0.8207,"stable, absent",0.8207,,CAL
+SITE-104,NORTH,SP10,understory_bird,1.0,1,1,0.0697,0.0,0.9302,0.0,"stable, present",0.9302,,CAL
+SITE-105,CENTRAL,SP01,canopy_bird,3.0,1,1,0.0912,0.2151,0.0366,0.6571,"stable, absent",0.6571,,CAL
+SITE-105,CENTRAL,SP02,ground_mammal,1.0,1,1,0.0016,0.0,0.9984,0.0,"stable, present",0.9984,,CAL
+SITE-105,CENTRAL,SP03,amphibian,2.0,0,0,0.0776,0.3946,0.1122,0.4156,undecidable,0.4156,,CAL
+SITE-105,CENTRAL,SP04,nocturnal_mammal,4.0,0,1,0.0325,0.6176,0.1269,0.2229,undecidable,0.6176,,CAL
+SITE-105,CENTRAL,SP05,understory_bird,2.0,1,1,0.4872,0.0,0.5128,0.0,undecidable,0.5128,,CAL
+SITE-105,CENTRAL,SP06,canopy_bird,1.0,1,1,0.0013,0.777,0.0114,0.2103,hidden gain,0.777,,CAL
+SITE-105,CENTRAL,SP07,ground_mammal,4.0,1,1,0.054,0.0074,0.0009,0.9376,"stable, absent",0.9376,,CAL
+SITE-105,CENTRAL,SP08,amphibian,2.0,1,0,0.9832,0.0,0.0167,0.0001,genuine loss,0.9832,W1,CAL
+SITE-105,CENTRAL,SP09,nocturnal_mammal,3.0,1,1,0.0526,0.0093,0.9376,0.0006,"stable, present",0.9376,,CAL
+SITE-105,CENTRAL,SP10,understory_bird,1.0,0,0,0.0008,0.0123,0.0,0.9869,"stable, absent",0.9869,,CAL
+SITE-106,NORTH,SP01,canopy_bird,3.0,1,0,0.6294,0.0002,0.37,0.0004,undecidable,0.6294,W2,CAL
+SITE-106,NORTH,SP02,ground_mammal,1.0,1,1,0.1838,0.0065,0.8063,0.0033,"stable, present",0.8063,,CAL
+SITE-106,NORTH,SP03,amphibian,2.0,1,1,0.3316,0.0,0.6684,0.0,"stable, present",0.6684,,CAL
+SITE-106,NORTH,SP04,nocturnal_mammal,4.0,0,1,0.0028,0.8645,0.1037,0.029,genuine gain,0.8645,,CAL
+SITE-106,NORTH,SP05,understory_bird,2.0,0,0,0.0037,0.1981,0.0009,0.7973,"stable, absent",0.7973,,CAL
+SITE-106,NORTH,SP06,canopy_bird,1.0,1,1,0.0389,0.489,0.0627,0.4095,undecidable,0.489,,CAL
+SITE-106,NORTH,SP07,ground_mammal,4.0,1,0,0.8297,0.0001,0.1695,0.0006,genuine loss,0.8297,W3,CAL
+SITE-106,NORTH,SP08,amphibian,2.0,1,0,0.0452,0.2352,0.6943,0.0252,false loss (still there),0.6943,,CAL
+SITE-106,NORTH,SP09,nocturnal_mammal,3.0,0,0,0.007,0.0966,0.0014,0.895,"stable, absent",0.895,,CAL
+SITE-106,NORTH,SP10,understory_bird,1.0,1,1,0.1184,0.0,0.8816,0.0,"stable, present",0.8816,,CAL
+SITE-107,NORTH,SP01,canopy_bird,3.0,1,0,0.7787,0.0026,0.2095,0.0092,genuine loss,0.7787,W3,CAL
+SITE-107,NORTH,SP02,ground_mammal,1.0,1,1,0.3451,0.022,0.6154,0.0175,undecidable,0.6154,,CAL
+SITE-107,NORTH,SP03,amphibian,2.0,1,0,0.5555,0.0025,0.4387,0.0033,undecidable,0.5555,W3,CAL
+SITE-107,NORTH,SP04,nocturnal_mammal,4.0,0,0,0.0079,0.1436,0.0033,0.8453,"stable, absent",0.8453,,CAL
+SITE-107,NORTH,SP05,understory_bird,2.0,0,1,0.0001,0.9748,0.0203,0.0048,genuine gain,0.9748,,CAL
+SITE-107,NORTH,SP06,canopy_bird,1.0,1,1,0.0002,0.0324,0.9674,0.0,"stable, present",0.9674,,CAL
+SITE-107,NORTH,SP07,ground_mammal,4.0,0,1,0.0001,0.9836,0.0079,0.0084,genuine gain,0.9836,,CAL
+SITE-107,NORTH,SP08,amphibian,2.0,1,0,0.0204,0.2917,0.0109,0.6771,false loss (never there),0.6771,,CAL
+SITE-107,NORTH,SP09,nocturnal_mammal,3.0,0,1,0.0008,0.9257,0.0222,0.0514,genuine gain,0.9257,,CAL
+SITE-107,NORTH,SP10,understory_bird,1.0,1,1,0.0239,0.0004,0.9757,0.0,"stable, present",0.9757,,CAL
+SITE-108,CENTRAL,SP01,canopy_bird,3.0,1,1,0.041,0.0066,0.9521,0.0003,"stable, present",0.9521,,CAL
+SITE-108,CENTRAL,SP02,ground_mammal,1.0,1,1,0.0,0.2599,0.7401,0.0,"stable, present",0.7401,,CAL
+SITE-108,CENTRAL,SP03,amphibian,2.0,1,0,0.0682,0.0676,0.0157,0.8485,false loss (never there),0.8485,,CAL
+SITE-108,CENTRAL,SP04,nocturnal_mammal,4.0,1,1,0.0027,0.1103,0.886,0.0011,"stable, present",0.886,,CAL
+SITE-108,CENTRAL,SP05,understory_bird,2.0,1,1,0.8676,0.0,0.1322,0.0001,hidden loss,0.8676,W2,CAL
+SITE-108,CENTRAL,SP06,canopy_bird,1.0,1,1,0.0001,0.0,0.9999,0.0,"stable, present",0.9999,,CAL
+SITE-108,CENTRAL,SP07,ground_mammal,4.0,0,1,0.0043,0.0449,0.0002,0.9506,false gain (never there),0.9506,,CAL
+SITE-108,CENTRAL,SP08,amphibian,2.0,0,1,0.0011,0.6966,0.253,0.0493,genuine gain,0.6966,,CAL
+SITE-108,CENTRAL,SP09,nocturnal_mammal,3.0,0,1,0.0078,0.2298,0.0037,0.7587,false gain (never there),0.7587,,CAL
+SITE-108,CENTRAL,SP10,understory_bird,1.0,1,1,0.14,0.1117,0.0326,0.7157,"stable, absent",0.7157,,CAL
+SITE-109,NORTH,SP01,canopy_bird,3.0,1,0,0.8228,0.0003,0.1755,0.0014,genuine loss,0.8228,W2,BLIND
+SITE-109,NORTH,SP02,ground_mammal,1.0,1,1,0.0106,0.0013,0.9881,0.0,"stable, present",0.9881,,BLIND
+SITE-109,NORTH,SP03,amphibian,2.0,0,0,0.0178,0.0334,0.0024,0.9463,"stable, absent",0.9463,,BLIND
+SITE-109,NORTH,SP04,nocturnal_mammal,4.0,0,0,0.004,0.1179,0.0016,0.8765,"stable, absent",0.8765,,BLIND
+SITE-109,NORTH,SP05,understory_bird,2.0,0,0,0.0002,0.0174,0.0,0.9824,"stable, absent",0.9824,,BLIND
+SITE-109,NORTH,SP06,canopy_bird,1.0,0,0,0.0023,0.1477,0.0014,0.8486,"stable, absent",0.8486,,BLIND
+SITE-109,NORTH,SP07,ground_mammal,4.0,1,1,0.8328,0.0035,0.112,0.0517,hidden loss,0.8328,W2,BLIND
+SITE-109,NORTH,SP08,amphibian,2.0,1,1,0.0253,0.0001,0.9745,0.0001,"stable, present",0.9745,,BLIND
+SITE-109,NORTH,SP09,nocturnal_mammal,3.0,1,0,0.4534,0.0,0.5466,0.0,undecidable,0.5466,,BLIND
+SITE-109,NORTH,SP10,understory_bird,1.0,0,1,0.0004,0.8272,0.003,0.1695,genuine gain,0.8272,,BLIND
+SITE-110,SOUTH,SP01,canopy_bird,3.0,1,1,0.5749,0.0536,0.2379,0.1336,undecidable,0.5749,W2,CAL
+SITE-110,SOUTH,SP02,ground_mammal,1.0,1,1,0.0008,0.0019,0.9973,0.0,"stable, present",0.9973,,CAL
+SITE-110,SOUTH,SP03,amphibian,2.0,1,1,0.0172,0.0038,0.979,0.0001,"stable, present",0.979,,CAL
+SITE-110,SOUTH,SP04,nocturnal_mammal,4.0,0,1,0.0034,0.0659,0.0004,0.9303,false gain (never there),0.9303,,CAL
+SITE-110,SOUTH,SP05,understory_bird,2.0,1,1,0.9809,0.0,0.0191,0.0,hidden loss,0.9809,W3,CAL
+SITE-110,SOUTH,SP06,canopy_bird,1.0,1,1,0.0007,0.0005,0.9987,0.0,"stable, present",0.9987,,CAL
+SITE-110,SOUTH,SP07,ground_mammal,4.0,1,1,0.2645,0.0052,0.0019,0.7285,"stable, absent",0.7285,,CAL
+SITE-110,SOUTH,SP08,amphibian,2.0,1,1,0.0498,0.0,0.9502,0.0,"stable, present",0.9502,,CAL
+SITE-110,SOUTH,SP09,nocturnal_mammal,3.0,1,1,0.0013,0.0004,0.9984,0.0,"stable, present",0.9984,,CAL
+SITE-110,SOUTH,SP10,understory_bird,1.0,1,1,0.0013,0.001,0.9977,0.0,"stable, present",0.9977,,CAL
+SITE-111,CENTRAL,SP01,canopy_bird,3.0,1,0,0.4111,0.0013,0.5837,0.004,undecidable,0.5837,,CAL
+SITE-111,CENTRAL,SP02,ground_mammal,1.0,1,0,0.0014,0.0293,0.0011,0.9682,false loss (never there),0.9682,,CAL
+SITE-111,CENTRAL,SP03,amphibian,2.0,1,0,0.8676,0.0033,0.0619,0.0672,genuine loss,0.8676,W1,CAL
+SITE-111,CENTRAL,SP04,nocturnal_mammal,4.0,1,0,0.0235,0.2597,0.0626,0.6542,false loss (never there),0.6542,,CAL
+SITE-111,CENTRAL,SP05,understory_bird,2.0,1,1,0.0226,0.0,0.9774,0.0,"stable, present",0.9774,,CAL
+SITE-111,CENTRAL,SP06,canopy_bird,1.0,1,0,0.3013,0.0,0.6987,0.0,false loss (still there),0.6987,,CAL
+SITE-111,CENTRAL,SP07,ground_mammal,4.0,0,1,0.004,0.7926,0.0186,0.1848,genuine gain,0.7926,,CAL
+SITE-111,CENTRAL,SP08,amphibian,2.0,1,1,0.0007,0.0036,0.9957,0.0,"stable, present",0.9957,,CAL
+SITE-111,CENTRAL,SP09,nocturnal_mammal,3.0,0,0,0.0093,0.0536,0.0019,0.9352,"stable, absent",0.9352,,CAL
+SITE-111,CENTRAL,SP10,understory_bird,1.0,1,1,0.0001,0.0078,0.992,0.0,"stable, present",0.992,,CAL
+SITE-112,CENTRAL,SP01,canopy_bird,3.0,0,1,0.0014,0.0644,0.0001,0.9341,false gain (never there),0.9341,,CAL
+SITE-112,CENTRAL,SP02,ground_mammal,1.0,1,1,0.0604,0.1426,0.7845,0.0125,"stable, present",0.7845,,CAL
+SITE-112,CENTRAL,SP03,amphibian,2.0,1,1,0.2241,0.1116,0.0832,0.5811,undecidable,0.5811,,CAL
+SITE-112,CENTRAL,SP04,nocturnal_mammal,4.0,0,1,0.0026,0.5045,0.0226,0.4703,undecidable,0.5045,,CAL
+SITE-112,CENTRAL,SP05,understory_bird,2.0,1,0,0.1375,0.0057,0.0017,0.8551,false loss (never there),0.8551,,CAL
+SITE-112,CENTRAL,SP06,canopy_bird,1.0,1,1,0.0046,0.0,0.9954,0.0,"stable, present",0.9954,,CAL
+SITE-112,CENTRAL,SP07,ground_mammal,4.0,1,0,0.014,0.0409,0.0011,0.944,false loss (never there),0.944,,CAL
+SITE-112,CENTRAL,SP08,amphibian,2.0,1,1,0.0,0.0005,0.9995,0.0,"stable, present",0.9995,,CAL
+SITE-112,CENTRAL,SP09,nocturnal_mammal,3.0,1,1,0.3294,0.0045,0.6605,0.0055,"stable, present",0.6605,,CAL
+SITE-112,CENTRAL,SP10,understory_bird,1.0,1,0,0.0081,0.0005,0.0,0.9914,false loss (never there),0.9914,,CAL
+SITE-113,CENTRAL,SP01,canopy_bird,3.0,1,0,0.6694,0.0022,0.3205,0.0079,genuine loss,0.6694,W3,BLIND
+SITE-113,CENTRAL,SP02,ground_mammal,1.0,1,1,0.0451,0.0007,0.9541,0.0,"stable, present",0.9541,,BLIND
+SITE-113,CENTRAL,SP03,amphibian,2.0,1,0,0.5438,0.0019,0.452,0.0023,undecidable,0.5438,W2,BLIND
+SITE-113,CENTRAL,SP04,nocturnal_mammal,4.0,0,1,0.0305,0.566,0.3417,0.0617,undecidable,0.566,,BLIND
+SITE-113,CENTRAL,SP05,understory_bird,2.0,1,0,0.8918,0.0,0.1082,0.0,genuine loss,0.8918,W3,BLIND
+SITE-113,CENTRAL,SP06,canopy_bird,1.0,1,1,0.0006,0.0,0.9994,0.0,"stable, present",0.9994,,BLIND
+SITE-113,CENTRAL,SP07,ground_mammal,4.0,1,0,0.6304,0.0002,0.369,0.0004,undecidable,0.6304,W3,BLIND
+SITE-113,CENTRAL,SP08,amphibian,2.0,1,1,0.0031,0.0006,0.9962,0.0,"stable, present",0.9962,,BLIND
+SITE-113,CENTRAL,SP09,nocturnal_mammal,3.0,1,0,0.2488,0.0612,0.0388,0.6512,false loss (never there),0.6512,,BLIND
+SITE-113,CENTRAL,SP10,understory_bird,1.0,1,1,0.2024,0.0005,0.7969,0.0002,"stable, present",0.7969,,BLIND
+SITE-114,NORTH,SP01,canopy_bird,3.0,1,1,0.7488,0.0088,0.2094,0.033,hidden loss,0.7488,W3,BLIND
+SITE-114,NORTH,SP02,ground_mammal,1.0,1,0,0.2197,0.1577,0.5506,0.0721,undecidable,0.5506,,BLIND
+SITE-114,NORTH,SP03,amphibian,2.0,1,0,0.618,0.0002,0.3814,0.0004,undecidable,0.618,W2,BLIND
+SITE-114,NORTH,SP04,nocturnal_mammal,4.0,0,1,0.0122,0.436,0.0318,0.52,undecidable,0.52,,BLIND
+SITE-114,NORTH,SP05,understory_bird,2.0,1,0,0.8924,0.0014,0.0909,0.0153,genuine loss,0.8924,W1,BLIND
+SITE-114,NORTH,SP06,canopy_bird,1.0,0,1,0.0544,0.4942,0.3763,0.0751,undecidable,0.4942,,BLIND
+SITE-114,NORTH,SP07,ground_mammal,4.0,1,1,0.4453,0.0208,0.515,0.0188,undecidable,0.515,,BLIND
+SITE-114,NORTH,SP08,amphibian,2.0,1,1,0.0008,0.0,0.9992,0.0,"stable, present",0.9992,,BLIND
+SITE-114,NORTH,SP09,nocturnal_mammal,3.0,0,1,0.0195,0.2678,0.0126,0.7001,false gain (never there),0.7001,,BLIND
+SITE-114,NORTH,SP10,understory_bird,1.0,1,1,0.1384,0.0001,0.8615,0.0,"stable, present",0.8615,,BLIND
+SITE-115,NORTH,SP01,canopy_bird,3.0,0,0,0.0391,0.023,0.0011,0.9368,"stable, absent",0.9368,,CAL
+SITE-115,NORTH,SP02,ground_mammal,1.0,1,0,0.0872,0.0001,0.9127,0.0,false loss (still there),0.9127,,CAL
+SITE-115,NORTH,SP03,amphibian,2.0,0,0,0.0135,0.0439,0.001,0.9415,"stable, absent",0.9415,,CAL
+SITE-115,NORTH,SP04,nocturnal_mammal,4.0,0,0,0.0019,0.2361,0.0012,0.7608,"stable, absent",0.7608,,CAL
+SITE-115,NORTH,SP05,understory_bird,2.0,0,0,0.0013,0.0121,0.0,0.9865,"stable, absent",0.9865,,CAL
+SITE-115,NORTH,SP06,canopy_bird,1.0,1,0,0.4027,0.0,0.5972,0.0,undecidable,0.5972,,CAL
+SITE-115,NORTH,SP07,ground_mammal,4.0,1,1,0.0301,0.0631,0.0023,0.9045,"stable, absent",0.9045,,CAL
+SITE-115,NORTH,SP08,amphibian,2.0,1,1,0.0025,0.0,0.9975,0.0,"stable, present",0.9975,,CAL
+SITE-115,NORTH,SP09,nocturnal_mammal,3.0,0,0,0.0251,0.0927,0.0053,0.8769,"stable, absent",0.8769,,CAL
+SITE-115,NORTH,SP10,understory_bird,1.0,0,1,0.0002,0.0934,0.0,0.9064,false gain (never there),0.9064,,CAL
+SITE-116,CENTRAL,SP01,canopy_bird,3.0,1,1,0.9394,0.0001,0.0035,0.0569,hidden loss,0.9394,W1,BLIND
+SITE-116,CENTRAL,SP02,ground_mammal,1.0,0,0,0.0022,0.0004,0.0,0.9974,"stable, absent",0.9974,,BLIND
+SITE-116,CENTRAL,SP03,amphibian,2.0,1,0,0.9884,0.0,0.0023,0.0092,genuine loss,0.9884,W2,BLIND
+SITE-116,CENTRAL,SP04,nocturnal_mammal,4.0,1,1,0.0038,0.1254,0.0013,0.8696,"stable, absent",0.8696,,BLIND
+SITE-116,CENTRAL,SP05,understory_bird,2.0,0,1,0.0002,0.0026,0.0,0.9972,false gain (never there),0.9972,,BLIND
+SITE-116,CENTRAL,SP06,canopy_bird,1.0,1,1,0.0367,0.0101,0.9527,0.0005,"stable, present",0.9527,,BLIND
+SITE-116,CENTRAL,SP07,ground_mammal,4.0,1,0,0.1397,0.0922,0.0238,0.7443,false loss (never there),0.7443,,BLIND
+SITE-116,CENTRAL,SP08,amphibian,2.0,1,1,0.0,0.0,1.0,0.0,"stable, present",1.0,,BLIND
+SITE-116,CENTRAL,SP09,nocturnal_mammal,3.0,0,0,0.0017,0.0043,0.0,0.994,"stable, absent",0.994,,BLIND
+SITE-116,CENTRAL,SP10,understory_bird,1.0,1,1,0.0071,0.0,0.0,0.9929,"stable, absent",0.9929,,BLIND
+SITE-117,CENTRAL,SP01,canopy_bird,3.0,1,1,0.2934,0.0129,0.0106,0.6832,"stable, absent",0.6832,,BLIND
+SITE-117,CENTRAL,SP02,ground_mammal,1.0,1,1,0.0,0.0044,0.9956,0.0,"stable, present",0.9956,,BLIND
+SITE-117,CENTRAL,SP03,amphibian,2.0,1,0,0.7434,0.011,0.0447,0.2008,genuine loss,0.7434,W3,BLIND
+SITE-117,CENTRAL,SP04,nocturnal_mammal,4.0,1,1,0.0027,0.0001,0.9972,0.0,"stable, present",0.9972,,BLIND
+SITE-117,CENTRAL,SP05,understory_bird,2.0,1,0,0.0089,0.0005,0.0,0.9906,false loss (never there),0.9906,,BLIND
+SITE-117,CENTRAL,SP06,canopy_bird,1.0,0,1,0.0155,0.0657,0.0064,0.9124,false gain (never there),0.9124,,BLIND
+SITE-117,CENTRAL,SP07,ground_mammal,4.0,1,0,0.9695,0.0001,0.0058,0.0246,genuine loss,0.9695,W1,BLIND
+SITE-117,CENTRAL,SP08,amphibian,2.0,1,1,0.0306,0.0006,0.9688,0.0,"stable, present",0.9688,,BLIND
+SITE-117,CENTRAL,SP09,nocturnal_mammal,3.0,0,1,0.0013,0.8361,0.1551,0.0075,genuine gain,0.8361,,BLIND
+SITE-117,CENTRAL,SP10,understory_bird,1.0,1,1,0.0002,0.0,0.9998,0.0,"stable, present",0.9998,,BLIND
+SITE-118,SOUTH,SP01,canopy_bird,3.0,1,1,0.2937,0.0494,0.0266,0.6303,undecidable,0.6303,,CAL
+SITE-118,SOUTH,SP02,ground_mammal,1.0,1,1,0.0011,0.0002,0.9987,0.0,"stable, present",0.9987,,CAL
+SITE-118,SOUTH,SP03,amphibian,2.0,1,1,0.0122,0.0034,0.9843,0.0001,"stable, present",0.9843,,CAL
+SITE-118,SOUTH,SP04,nocturnal_mammal,4.0,1,1,0.2267,0.1503,0.5199,0.1031,undecidable,0.5199,,CAL
+SITE-118,SOUTH,SP05,understory_bird,2.0,0,1,0.0052,0.5036,0.0052,0.486,undecidable,0.5036,,CAL
+SITE-118,SOUTH,SP06,canopy_bird,1.0,1,1,0.0001,0.223,0.7768,0.0,"stable, present",0.7768,,CAL
+SITE-118,SOUTH,SP07,ground_mammal,4.0,0,1,0.0027,0.0141,0.0001,0.9831,false gain (never there),0.9831,,CAL
+SITE-118,SOUTH,SP08,amphibian,2.0,1,1,0.0248,0.0,0.9752,0.0,"stable, present",0.9752,,CAL
+SITE-118,SOUTH,SP09,nocturnal_mammal,3.0,0,0,0.1429,0.0117,0.0024,0.8429,"stable, absent",0.8429,,CAL
+SITE-118,SOUTH,SP10,understory_bird,1.0,0,1,0.0219,0.1382,0.0051,0.8348,false gain (never there),0.8348,,CAL
+SITE-119,NORTH,SP01,canopy_bird,3.0,0,1,0.0027,0.4349,0.0021,0.5603,undecidable,0.5603,,CAL
+SITE-119,NORTH,SP02,ground_mammal,1.0,0,1,0.0043,0.2642,0.0047,0.7268,false gain (never there),0.7268,,CAL
+SITE-119,NORTH,SP03,amphibian,2.0,1,1,0.4851,0.0,0.5148,0.0,undecidable,0.5148,,CAL
+SITE-119,NORTH,SP04,nocturnal_mammal,4.0,0,1,0.0026,0.2283,0.0016,0.7676,false gain (never there),0.7676,,CAL
+SITE-119,NORTH,SP05,understory_bird,2.0,1,0,0.0221,0.0045,0.0001,0.9733,false loss (never there),0.9733,,CAL
+SITE-119,NORTH,SP06,canopy_bird,1.0,1,0,0.5083,0.0,0.4917,0.0,undecidable,0.5083,W3,CAL
+SITE-119,NORTH,SP07,ground_mammal,4.0,0,1,0.1851,0.0873,0.0232,0.7044,false gain (never there),0.7044,,CAL
+SITE-119,NORTH,SP08,amphibian,2.0,1,0,0.0828,0.0009,0.9162,0.0001,false loss (still there),0.9162,,CAL
+SITE-119,NORTH,SP09,nocturnal_mammal,3.0,0,0,0.002,0.014,0.0,0.9839,"stable, absent",0.9839,,CAL
+SITE-119,NORTH,SP10,understory_bird,1.0,1,1,0.0288,0.0,0.9712,0.0,"stable, present",0.9712,,CAL
+SITE-120,SOUTH,SP01,canopy_bird,3.0,1,0,0.0593,0.0027,0.0002,0.9377,false loss (never there),0.9377,,BLIND
+SITE-120,SOUTH,SP02,ground_mammal,1.0,1,1,0.0012,0.0006,0.9982,0.0,"stable, present",0.9982,,BLIND
+SITE-120,SOUTH,SP03,amphibian,2.0,1,1,0.0635,0.0101,0.9256,0.0009,"stable, present",0.9256,,BLIND
+SITE-120,SOUTH,SP04,nocturnal_mammal,4.0,1,1,0.0093,0.0822,0.9047,0.0038,"stable, present",0.9047,,BLIND
+SITE-120,SOUTH,SP05,understory_bird,2.0,0,0,0.0008,0.0003,0.0,0.9989,"stable, absent",0.9989,,BLIND
+SITE-120,SOUTH,SP06,canopy_bird,1.0,0,1,0.0027,0.0369,0.0005,0.96,false gain (never there),0.96,,BLIND
+SITE-120,SOUTH,SP07,ground_mammal,4.0,1,1,0.0018,0.6338,0.0048,0.3597,undecidable,0.6338,,BLIND
+SITE-120,SOUTH,SP08,amphibian,2.0,1,0,0.7824,0.0,0.2175,0.0,genuine loss,0.7824,W2,BLIND
+SITE-120,SOUTH,SP09,nocturnal_mammal,3.0,0,0,0.0103,0.0036,0.0,0.986,"stable, absent",0.986,,BLIND
+SITE-120,SOUTH,SP10,understory_bird,1.0,1,1,0.2684,0.0015,0.7294,0.0007,"stable, present",0.7294,,BLIND

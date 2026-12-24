@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+data/media/
+data/noise/
+data/raw/
+models/*.onnx
+models/hf/
+*.log
+.pytest_cache/

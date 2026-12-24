@@ -1,0 +1,21 @@
+condition,model,auc,logloss,brier,trend_error,finds_fault_auc
+clean,full,0.9785,0.1871,0.0566,0.0478,
+clean,no roll call,0.9784,0.1877,0.0572,0.0516,
+clean,no unlabelled,0.9778,0.1895,0.0574,0.049,
+clean,no scores,0.9774,0.1921,0.0579,0.0446,
+muted,full,0.9664,0.2438,0.0745,0.0915,0.8929
+muted,no roll call,0.9586,0.2909,0.0869,0.129,
+muted,no unlabelled,0.9658,0.2428,0.0739,0.0866,0.8999
+muted,no scores,0.9632,0.2533,0.0775,0.0859,0.8919
+partly muted,full,0.9701,0.2262,0.0686,0.0772,0.7149
+partly muted,no roll call,0.9677,0.2415,0.0729,0.0916,
+high notes lost,full,0.9634,0.2506,0.0754,0.0821,0.8079
+high notes lost,no roll call,0.9565,0.2872,0.084,0.1111,
+slow decay,full,0.9708,0.2242,0.0681,0.0809,0.7197
+slow decay,no roll call,0.9685,0.2383,0.0715,0.096,
+false alarms,full,0.9585,0.2847,0.0845,0.0771,0.8239
+false alarms,no roll call,0.9525,0.3239,0.0916,0.1024,
+firmware unlogged,full,0.9733,0.2089,0.064,0.0641,
+firmware unlogged,no roll call,0.9724,0.2128,0.0652,0.0658,
+firmware unknown,full,0.9785,0.1869,0.0566,0.0471,
+firmware unknown,no roll call,0.9784,0.1876,0.0572,0.0507,
