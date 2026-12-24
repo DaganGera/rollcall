@@ -54,7 +54,7 @@ python -m rollcall.predict --folder test_data --meta context.csv --out predictio
 python -m rollcall.predict call.wav photo.jpg --elevation 1900 --hour 6
 ```
 
-`context.csv` is optional: `name, elevation, hour, habitat`. The output always holds a `best_guess`, even when the status is `unfamiliar` or `ambiguous`, so it can be scored as a plain classifier too. The API takes the same inputs at `POST /api/predict` and `POST /api/batch`.
+`context.csv` is optional: `name, elevation, hour, habitat`. Whenever an animal is found the output holds a `best_guess`, even if the status is `unfamiliar` or `ambiguous`, so it can be scored as a plain classifier too. The API takes the same inputs at `POST /api/predict` and `POST /api/batch`.
 
 Rebuild the Ghost Population outputs from the raw tables:
 
