@@ -133,15 +133,15 @@ Tests: `pytest -n 3`.
 ## What to know before trusting it
 
 - Perch 2 and BioCLIP 2 were trained by others on public archives such as Xeno-canto and iNaturalist. Our test files, and the "strangers", may have been among them. Our own training never saw them, but the encoders might have.
-- The list of 1,278 names includes the ten hidden species, as any real species list would. Without them the photo stranger score falls from AUC 0.98 to 0.93. The lion-tailed macaque is still called a Nilgiri langur in about two photos of three.
-- The 88% for recordings follows the species mix of the test set. If every species counts equally it is 77%, because the rarer ones have few recordings to learn from. Running the real files through the finished program gives 80% for sound and 95% for photos on that more even mix (`python tools/check_live.py 0 1`).
-- For sound, a stranger is called unfamiliar about 60% of the time. Most of the rest are "unsure"; 3% get a wrong name.
+- The list of 1,278 names includes the ten hidden species, as any real species list would. Without them the photo stranger score falls from AUC 0.98 to 0.93. The lion-tailed macaque is still called a Nilgiri langur in about four photos of ten.
+- The 88% for recordings follows the species mix of the test set. If every species counts equally it is 77%, because the rarer ones have few recordings to learn from. Running the real files through the finished program gives 80% for sound and 96% for photos on that more even mix (`python tools/check_live.py 0 1`).
+- For sound, a stranger is called unfamiliar about 65% of the time. Most of the rest are "unsure"; 3% get a wrong name.
 - Gaur and the fungoid frog have no usable recordings, and several mammals and frogs have only a few. They depend on photos.
 - Night, blur, blockage and noise in the tests are simulated. Elevation ranges and activity hours were compiled by hand and only nudge the answer.
 - Ghost Population settings were tuned on the same confirmed sites used to test them (five folds), and we designed the injected faults, so expect slightly worse on new data. The brief does not say whether 30 units is a total or per region; we read it as a total.
 - The size rule for groups was chosen on known species. An earlier version had been adjusted after seeing the hidden ones; we removed it.
 - From a supplied list, sound is much weaker than photos for species it was never taught: 37% right among 48 names, against 74%.
-- We found no recordings of tiger, leopard or elephant beyond a handful. The public archive that holds them no longer serves the files.
+- Tiger, leopard and elephant have only 8, 3 and 4 recordings. The public archive that holds them no longer serves the files.
 - Only 17 held-out photos were truly infrared or grey. Both encoders got 16 right, so the night gain is shown on simulated night photos only.
 - Ideas that failed and were removed or left at low weight: doubling the sound training data (slightly worse on the same calibration recordings), impostor species (none of 90 pairs held up), a habitat-change term, a rival-name signal for sound, and the self-supervised denoiser, which we kept at a low setting because calibration chose it but which gave no clear gain on test data.
 

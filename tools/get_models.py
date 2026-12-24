@@ -18,7 +18,7 @@ for n, (u, want) in FILES.items():
     if p.exists() and sha(p) == want: print("ok      ", n); continue
     print("fetching", n); t = p.with_suffix(".part")
     with requests.get(u, stream=True, timeout=60) as r:
-        if r.status_code != 200: print(f"could not fetch {n} (HTTP {r.status_code}). If the repository is private, run: gh release download models-v1 -D models --skip-existing"); bad = 1; continue
+        if r.status_code != 200: print(f"could not fetch {n} (HTTP {r.status_code}). If the repository is private, run: gh release download models-v1 -D models --clobber"); bad = 1; continue
         with open(t, "wb") as f: [f.write(b) for b in r.iter_content(1 << 20)]
     if sha(t) != want: t.unlink(); print("checksum mismatch", n); bad = 1
     else: t.rename(p)
