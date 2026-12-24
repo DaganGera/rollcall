@@ -4,6 +4,10 @@ A teacher calling names knows two kinds of silence: the pupil is absent, or the 
 
 It listens to recordings and looks at camera-trap photos from the Nilgiris, names the species it knows, says so when it meets one it does not, and works out which "disappearances" are real and which are only a failing microphone.
 
+![The dashboard opens on four hills that move with real recordings. The Nilgiri laughingthrush has been silenced, so its hill is flat, and the page explains that the sensor still works](docs/opening.jpg)
+
+Each hill moves with a real recording. Tap one to silence it and the others vouch for the sensor. Silence all four and the sensor is the suspect.
+
 ![Ten species at 120 sites, with the observer correction on](docs/register.png)
 
 ## What we found in the organisers' data

@@ -5,15 +5,20 @@
 <title>Roll Call</title>
 <link rel="icon" href="/web/icon.svg"><link rel="stylesheet" href="/web/style.css">
 </head>
-<body>
+<body class="onhills">
 <header class="mast">
-  <a class="mark" href="#register">Roll Call</a>
-  <nav><a href="#register">Register</a><a href="#bench">Test bench</a><a href="#strangers">Strangers</a><a href="#trends">Trends</a><a href="#silence">Silence</a><a href="#field">Field plan</a><a href="#nilgiris">Nilgiris</a><a href="#before">Earlier work</a></nav>
+  <a class="mark" href="#dawn">Roll Call</a>
+  <nav aria-label="Sections"><a href="#register">Register</a><a href="#bench">Test bench</a><a href="#strangers">Strangers</a><a href="#trends">Trends</a><a href="#silence">Silence</a><a href="#field">Field plan</a><a href="#nilgiris">Nilgiris</a><a href="#before">Earlier work</a><a href="#proof">Accuracy</a></nav>
 </header>
 <main>
+<section id="dawn">
+  <canvas id="hills" aria-hidden="true"></canvas>
+  <div class="title"><h1>Who is really missing?</h1><p>Every morning the Nilgiri hills answer the register. When a voice goes quiet, either the animal has left or the microphone has died.</p></div>
+  <div id="voices" role="group" aria-label="Voices on the hills"></div>
+  <div class="ground"><p aria-live="polite"><b id="sayHead"></b> <span id="sayBody"></span></p><div><button class="line" id="wake" hidden>Bring them back</button><button class="line" id="listen" aria-pressed="false">Hear the hills</button></div></div>
+</section>
 <section id="register">
-  <h1 id="lede">Who is really missing?</h1>
-  <p class="intro" id="ledeNote"></p>
+  <div class="head"><h2 id="lede">What the sensors missed</h2><p class="intro" id="ledeNote"></p></div>
   <div class="controls">
     <div class="seg" role="radiogroup" aria-label="Survey wave" id="waves"></div>
     <button class="observer" id="observer" role="switch" aria-checked="false"><span class="track"><span class="knob"></span></span><span class="obsText"><b>Observer correction</b><i id="obsState">Off: showing what the sensors reported</i></span></button>
@@ -24,25 +29,23 @@
 </section>
 
 <section id="bench">
-  <h2>Give it something to identify</h2>
-  <p class="intro">Add a recording, a photo or both. Then try to break it.</p>
+  <div class="head"><h2>Give it something to identify</h2><p class="intro">Pick a sample it has never met, or add your own recording, photo or both. Then try to break it.</p></div>
+  <div class="samples" id="samples" role="group" aria-label="Samples it has never heard or seen"></div>
   <div class="benchGrid">
     <div class="feed">
       <div class="drop" id="drop"><p>Drop files here, or <label class="link">choose files<input id="file" type="file" multiple accept="audio/*,image/*"></label></p><div id="loaded"></div></div>
-      <h3>Samples it has never heard or seen</h3><div class="samples" id="samples"></div>
       <p id="taught" class="credit"></p>
-      <h3>Where and when</h3>
-      <div class="ctx"><label>Elevation, metres<input id="elev" type="number" min="0" max="2700" placeholder="unknown"></label><label>Hour<input id="hour" type="number" min="0" max="23" placeholder="unknown"></label><label>Habitat<select id="hab"><option value="">unknown</option><option>shola</option><option>forest</option><option>grassland</option><option>scrub</option><option>stream</option><option>garden</option><option>farmland</option></select></label></div>
-      <h3>Answer from your own list</h3><input id="labels" class="wide" placeholder="Any names, for example: hornbill, Bos gaurus, tiger, noise" aria-label="Names to choose from, separated by commas" autocomplete="off">
       <h3>Break it</h3><div class="break" id="breaks"></div>
+      <h3>Where and when</h3>
+      <div class="ctx"><label>Elevation (m)<input id="elev" type="number" min="0" max="2700" placeholder="unknown"></label><label>Hour<input id="hour" type="number" min="0" max="23" placeholder="unknown"></label><label>Habitat<select id="hab"><option value="">unknown</option><option>shola</option><option>forest</option><option>grassland</option><option>scrub</option><option>stream</option><option>garden</option><option>farmland</option></select></label></div>
+      <h3>Answer from your own list</h3><input id="labels" class="wide" placeholder="Any names, for example: hornbill, Bos gaurus, tiger, noise" aria-label="Names to choose from, separated by commas" autocomplete="off">
     </div>
-    <div class="answer" id="answer"><p class="empty">Pick a sample to see the answer, the evidence behind it and what would overturn it.</p></div>
+    <div class="answer" id="answer"><p class="empty">Pick a sample above to see the answer, the evidence behind it and what would overturn it.</p></div>
   </div>
 </section>
 
 <section id="strangers">
-  <h2 id="strangersHead">Unfamiliar observations, grouped</h2>
-  <p class="intro" id="strangersNote"></p>
+  <div class="head"><h2 id="strangersHead">Unfamiliar observations, grouped</h2><p class="intro" id="strangersNote"></p></div>
   <div class="clusterGrid"><svg id="map" role="img" aria-label="Map of unfamiliar observations"></svg><div id="clusterList"></div></div>
 </section>
 
@@ -54,46 +57,42 @@
 </section>
 
 <section id="links">
-  <h2 id="linksHead"></h2>
-  <p class="intro" id="linksNote"></p>
+  <div class="head"><h2 id="linksHead"></h2><p class="intro" id="linksNote"></p></div>
   <ul class="key"><li><i class="dot"></i>Confirmed</li><li><i class="dot ghost"></i>In the raw records only</li><li><i class="dot gone"></i>No clear link</li></ul>
   <svg id="linkMap" role="img" aria-label="Links between ten species and four habitat measures"></svg>
 </section>
 
 <section id="silence">
-  <h2>How long must it be quiet before it is gone?</h2>
-  <p class="intro">Silent visits in a row needed to be 95% sure a species is absent, given how often this system recognises its call. Set how often the animal calls during a visit.</p>
+  <div class="head"><h2>How long must it be quiet before it is gone?</h2><p class="intro">Silent visits in a row needed to be 95% sure a species is absent, given how often this system recognises its call. Set how often the animal calls during a visit.</p></div>
   <div class="controls"><label class="pick" for="calls">It calls on <b id="callsV"></b> of visits</label><input type="range" id="calls" min="5" max="95" step="5" value="30"><label class="pick"><input type="checkbox" id="wet"> Rain, wind or engines</label></div>
   <svg id="sil" role="img" aria-label="Silent visits needed for each species"></svg>
 </section>
 
 <section id="field">
-  <h2 id="fieldHead"></h2>
-  <p class="intro" id="fieldNote"></p>
+  <div class="head"><h2 id="fieldHead"></h2><p class="intro" id="fieldNote"></p></div>
   <div class="fieldGrid"><div id="fieldTable" class="tbl"></div><div><h3>Regions, most urgent first</h3><div id="regions" class="tbl"></div><p id="regionNote" class="credit"></p><h3>Sensors most likely to be faulty</h3><div id="sick" class="tbl"></div></div></div>
 </section>
 
 <section id="nilgiris">
-  <h2>The same trap in the real Nilgiris</h2>
-  <p class="intro" id="nilNote"></p>
+  <div class="head"><h2>The same trap in the real Nilgiris</h2><p class="intro" id="nilNote"></p></div>
   <div class="controls"><div class="seg" role="radiogroup" aria-label="What the map shows" id="nilMode"><button role="radio" aria-checked="true" data-k="seen">Species reported</button><button role="radio" aria-checked="false" data-k="expected">Species at equal effort</button></div><ul class="key" id="nilKey"></ul></div>
   <div class="nilWrap"><svg id="nil" role="img" aria-label="Map of species recorded across the Nilgiris"></svg></div>
 </section>
 
 <section id="before">
-  <h2>What this builds on</h2>
-  <p class="intro" id="beforeNote"></p>
+  <div class="head"><h2>What this builds on</h2><p class="intro" id="beforeNote"></p></div>
   <div id="beforeList"></div>
 </section>
 
 <section id="proof">
-  <h2>How often it is right</h2>
-  <p class="intro">Measured on sites, recordists and photographers that were kept out of training.</p>
+  <div class="head"><h2>How often it is right</h2><p class="intro">Measured on sites, recordists and photographers that were kept out of training.</p></div>
   <div id="proofTable" class="tbl"></div>
 </section>
 </main>
+<footer><canvas id="hillsEnd" aria-hidden="true"></canvas><div class="foot"><p class="big">The dotted hill is the one to look for.</p><p>Roll Call runs offline, on an ordinary laptop. <a href="https://github.com/DaganGera/rollcall" target="_blank" rel="noreferrer">Code and data notes on GitHub</a></p><p class="fine">Hill recordings, shortened: Asian koel, <a href="https://www.gbif.org/occurrence/5897295844">Ram Dayal Vaishnav</a>, CC BY 4.0. Grey junglefowl, <a href="https://www.gbif.org/occurrence/4038148472">Jelle Scharringa</a>, CC BY-NC-SA 4.0. Nilgiri laughingthrush, <a href="https://www.gbif.org/occurrence/4062429301">L. Shyamal</a>, CC BY-NC-SA 3.0. Malabar whistling thrush, <a href="https://www.gbif.org/occurrence/2243758953">Vivek Puliyeri</a>, CC BY-NC-SA 4.0.</p></div></footer>
 <div id="tip" role="status"></div>
 <script src="/web/app.js"></script>
+<script src="/web/hills.js"></script>
 <script src="/web/bench.js"></script>
 <script src="/web/extras.js"></script>
 </body></html>

@@ -22,3 +22,12 @@ Recordings are trimmed to 20 seconds and converted; `hidden.wav` is a mix of two
 - Chital at 2,300 metres: photo by Ina, CC BY-NC 4.0, <https://www.gbif.org/occurrence/5008172411>
 - Rain only: sound by ESC-50 dataset, K. J. Piczak, CC BY-NC 3.0, <https://github.com/karolpiczak/ESC-50>
 - Empty trail camera: photo by Caltech Camera Traps, LILA BC, CDLA-Permissive, <https://lila.science/datasets/caltech-camera-traps>
+
+## Voices on the opening hills (`web/voices`)
+
+Recordings are shortened and joined into 14-second loops. Each keeps its original licence.
+
+- Asian koel: Ram Dayal Vaishnav, CC BY 4.0, <https://www.gbif.org/occurrence/5897295844>
+- Grey junglefowl: Jelle Scharringa, CC BY-NC-SA 4.0, <https://www.gbif.org/occurrence/4038148472>
+- Nilgiri laughingthrush: L. Shyamal, CC BY-NC-SA 3.0, <https://www.gbif.org/occurrence/4062429301>
+- Malabar whistling thrush: Vivek Puliyeri, CC BY-NC-SA 4.0, <https://www.gbif.org/occurrence/2243758953>

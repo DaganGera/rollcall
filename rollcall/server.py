@@ -43,7 +43,7 @@ def sample_list(): p = ROOT / "web/samples/samples.json"; return json.loads(p.re
 
 
 @app.get("/api/samples")
-def samples(): return [{k: v for k, v in s.items() if k not in ("sound", "image")} for s in sample_list()]
+def samples(): return [{**{k: v for k, v in s.items() if k not in ("sound", "image")}, "photo": s.get("image")} for s in sample_list()]
 
 
 def inputs(sound, image, sample):
