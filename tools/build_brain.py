@@ -13,8 +13,8 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 from rollcall.heads import unit, adam_linear, knn_novelty, fit_temperature, conformal_p, benjamini_hochberg
 from rollcall.leftover import fit_cells, listen
-from rollcall.predict import signals, strangeness, K, FM, GM
-from rollcall.species import SPECIES, KNOWN
+from rollcall.predict import signals, strangeness, presence, K, FM, GM
+from rollcall.species import SPECIES, KNOWN, STRANGERS
 ROOT = Path(__file__).parents[1]; RAW = ROOT / "data/raw"; NAMES = ["low top probability", "small margin", "entropy", "nearest neighbour", "8 neighbours", "leftover"]; R = {}
 def auc(a, b): return round(float(roc_auc_score(np.r_[np.ones(len(a)), np.zeros(len(b))], np.r_[a, b])), 4)
 ORDER = np.random.default_rng(5).permutation(K); FOLDS = 6
@@ -24,9 +24,9 @@ def scorer(X, t):
     mu, sd = X.mean(0), X.std(0) + 1e-9; m = LogisticRegression(C=.2, class_weight="balanced", max_iter=3000).fit((X - mu) / sd, t); return dict(nov_mu=mu, nov_sd=sd, nov_w=m.coef_[0], nov_b=m.intercept_[0])
 
 
-def finish(kind, B, F, y, sp, clean, P):
-    st, te, ca = (sp == "stranger") & clean, (sp == "test") & (y >= 0) & clean, (sp == "cal") & (y >= 0) & clean; N = strangeness(F, B); R["single signals, stranger vs known AUC"] = {NAMES[i]: auc(F[st, i], F[te, i]) for i in range(F.shape[1])}; R["combined, stranger vs known AUC"] = auc(N[st], N[te]); B["nov_cal"] = np.sort(N[ca]); p = conformal_p(N, N[ca]); ts = np.where(st | te)[0]; hit = benjamini_hochberg(p[ts], .1); R["strangers flagged at 10% false-discovery target"] = round(float(hit[st[ts]].mean()), 4); R["actual false-discovery rate"] = round(float(te[ts][hit].mean()) if hit.any() else 0, 4)
-    Q = P[st] / P[st].sum(1, keepdims=True); print(json.dumps(R, indent=1)); np.savez_compressed(ROOT / f"models/{kind}_brain.npz", **B); np.savez(RAW / f"{kind}_final.npz", strange=N, F=F); (ROOT / f"outputs/eval_{kind}_strangers.json").write_text(json.dumps(R, indent=1))
+def finish(kind, B, F, y, sp, clean, P, pseudo, real=True):
+    st, te, ca = (sp == "stranger") & clean & real, (sp == "test") & (y >= 0) & clean, (sp == "cal") & (y >= 0) & clean; N = strangeness(F, B); R["single signals, stranger vs known AUC"] = {NAMES[i]: auc(F[st, i], F[te, i]) for i in range(F.shape[1])}; R["combined, stranger vs known AUC"] = auc(N[st], N[te]); B["nov_cal"] = np.sort(N[ca]); p = conformal_p(N, N[ca]); ts = np.where(st | te)[0]; hit = benjamini_hochberg(p[ts], .1); R["strangers flagged at 10% false-discovery target"] = round(float(hit[st[ts]].mean()), 4); R["actual false-discovery rate"] = round(float(te[ts][hit].mean()) if hit.any() else 0, 4)
+    Q = P[st] / P[st].sum(1, keepdims=True); print(json.dumps(R, indent=1)); np.savez_compressed(ROOT / f"models/{kind}_brain.npz", **B); np.savez(RAW / f"{kind}_final.npz", strange=N, F=F, ps_strange=strangeness(pseudo[0], B), ps_top=1 - pseudo[0][:, 0], ps_hidden=pseudo[1]); (ROOT / f"outputs/eval_{kind}_strangers.json").write_text(json.dumps(R, indent=1))
 
 
 def sound():
@@ -39,7 +39,7 @@ def sound():
     with ThreadPoolExecutor(3) as ex: o = list(ex.map(fold, range(FOLDS)))
     B = scorer(np.concatenate([a for a, _ in o]), np.concatenate([b for _, b in o])); B.update({k: s1[k] for k in ("D", "W", "b", "alpha", "ba", "bl", "bs")}, cW=s2["W"], cb=s2["b"], bank=U[T & cln], pmean=c["mean"], pcomp=c["comp"], perch_idx=np.where(ok, z["own_idx"][ki], 0), perch_ok=ok.astype(np.float32))
     S = P[:, :K]; am = np.concatenate([listen(C[i], S[i], B["cW"], B["cb"])["amount"] for i in np.array_split(np.arange(len(S)), 20)]); F = np.concatenate([signals(S[i] / np.maximum(S[i].sum(1, keepdims=True), 1e-6), U[i], B["bank"], [am[i]]) for i in np.array_split(np.arange(len(S)), 20)]); ns, kn = (kind == "noise") & (sp == "cal"), (sp == "cal") & r & np.isin(kind, ["clean", "noisy"])
-    R["animal cut"], R["leftover cut"] = round(float(np.quantile(P[ns, K], .95)), 4), round(float(np.quantile(am[kn], .95)), 4); h = kind == "known+stranger"; R["hidden stranger under a known call: found"] = round(float((am[h] > R["leftover cut"]).mean()), 4); q = (sp == "test") & r & np.isin(kind, ["clean", "noisy"]); R["hidden stranger: false alarms"] = round(float((am[q] > R["leftover cut"]).mean()), 4); finish("sound", B, F, y, sp, cln, S)
+    R["animal cut"], R["leftover cut"] = round(float(np.quantile(P[ns, K], .95)), 4), round(float(np.quantile(am[kn], .95)), 4); h = kind == "known+stranger"; R["hidden stranger under a known call: found"] = round(float((am[h] > R["leftover cut"]).mean()), 4); q = (sp == "test") & r & np.isin(kind, ["clean", "noisy"]); R["hidden stranger: false alarms"] = round(float((am[q] > R["leftover cut"]).mean()), 4); finish("sound", B, F, y, sp, cln, S, [np.concatenate(v) for v in zip(*o)])
 
 
 def image():
@@ -48,7 +48,11 @@ def image():
     def fold(k):
         hid = np.isin(np.arange(K), ORDER[k::FOLDS]); t = tr & ~hid[np.maximum(y, 0)]; keep = np.r_[np.ones(U.shape[1], bool), ~hid] if zs else np.ones(X.shape[1], bool); W, b = adam_linear(X[t][:, keep], Y[t], epochs=10, l2=2e-4); z_ = X[e][:, keep] @ W + b; z_[:, hid] = -30; return signals(softmax(z_, 1), U[e], U[t & (kind == "clean")]), hid[y[e]]
     with ThreadPoolExecutor(3) as ex: o = list(ex.map(fold, range(FOLDS)))
-    B = scorer(np.concatenate([a for a, _ in o]), np.concatenate([b for _, b in o])); Zc = X @ s["W"] + s["b"]; ca = (sp == "cal") & (y >= 0); t = fit_temperature(Zc[ca], y[ca]); P = softmax(Zc / t, 1); R["temperature"] = t; B.update(D=s["D"], W=s["W"], b=s["b"], den=den, zs=zs, T=t, names=own, bank=U[tr & (kind == "clean")], all_names=T_.astype(np.float16), all_labels=np.array(names), all_groups=nm["group"]); F = signals(P, U, B["bank"]); finish("image", B, F, y, sp, kind == "clean", P)
+    B = scorer(np.concatenate([a for a, _ in o]), np.concatenate([b for _, b in o])); Zc = X @ s["W"] + s["b"]; ca = (sp == "cal") & (y >= 0); t = fit_temperature(Zc[ca], y[ca]); P = softmax(Zc / t, 1); R["temperature"] = t; B.update(D=s["D"], W=s["W"], b=s["b"], den=den, zs=zs, T=t, names=own, bank=U[tr & (kind == "clean")], all_names=T_.astype(np.float16), all_labels=np.array(names), all_groups=nm["group"]); F = signals(P, U, B["bank"])
+    import pandas as pd; M = pd.read_csv(RAW / "image_manifest.csv"); code = M.code.to_numpy()[z["idx"]]; d = np.clip(z["det"][:, 0].astype(float), .005, .995); ld = np.log(d / (1 - d)); cam = np.isin(code, ["cct_coyote", "cct_raccoon", "cct_deer"]); emp = code == "empty"; g = np.where(tr, 0, np.where(cam, 1, np.where(emp & (sp == "train"), 2, -1))); u = g >= 0; w = np.array([1., 1., 2.])[g[u]] / np.bincount(g[u])[g[u]]; w = w / w.mean()
+    m = LogisticRegression(C=.3, max_iter=3000).fit(np.hstack([U[u] * 10, ld[u, None]]), g[u] < 2, sample_weight=w); B.update(pW=m.coef_[0][:-1].astype(np.float32), pd=m.coef_[0][-1], pb=m.intercept_[0]); pr = presence(U, d, B); R["present cut"] = round(float(np.quantile(pr[emp & (sp == "cal")], .93)), 4); new = np.isin(code, ["cct_opossum", "cct_bobcat", "cct_skunk", "cct_rabbit"])
+    for k in ("clean", "night", "blur", "blocked"): q = kind == k; e_ = pr[emp & (sp == "test") & q]; R[f"animal present vs empty AUC, {k}"] = dict(known=auc(pr[(sp == "test") & (y >= 0) & q], e_), new_trail_camera_animals=auc(pr[new & q], e_), detector_alone_on_known=auc(d[(sp == "test") & (y >= 0) & q], e_ * 0 + d[emp & (sp == "test") & q]))
+    finish("image", B, F, y, sp, kind == "clean", P, [np.concatenate(v) for v in zip(*o)], np.isin(code, STRANGERS))
 
 
 if __name__ == "__main__": {"sound": sound, "image": image}[sys.argv[1]]()

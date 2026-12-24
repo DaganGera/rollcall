@@ -1,0 +1,34 @@
+{
+ "temperature": 1.004700672182783,
+ "present cut": 0.6492,
+ "animal present vs empty AUC, clean": {
+  "known": 0.9967,
+  "new_trail_camera_animals": 0.8809,
+  "detector_alone_on_known": 0.8646
+ },
+ "animal present vs empty AUC, night": {
+  "known": 0.9865,
+  "new_trail_camera_animals": 0.7791,
+  "detector_alone_on_known": 0.7634
+ },
+ "animal present vs empty AUC, blur": {
+  "known": 0.9939,
+  "new_trail_camera_animals": 0.6516,
+  "detector_alone_on_known": 0.1929
+ },
+ "animal present vs empty AUC, blocked": {
+  "known": 0.9934,
+  "new_trail_camera_animals": 0.7963,
+  "detector_alone_on_known": 0.5861
+ },
+ "single signals, stranger vs known AUC": {
+  "low top probability": 0.8808,
+  "small margin": 0.8781,
+  "entropy": 0.8834,
+  "nearest neighbour": 0.9384,
+  "8 neighbours": 0.9353
+ },
+ "combined, stranger vs known AUC": 0.9258,
+ "strangers flagged at 10% false-discovery target": 0.0835,
+ "actual false-discovery rate": 0.036
+}

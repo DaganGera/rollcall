@@ -48,10 +48,17 @@ def sound_evidence(E, C, L, B):
 
 
 def image_evidence(E, B):
-    U = unit(E); Z = U @ B["names"].T; X = np.hstack([U * 20, Z * 20]) if B["zs"] else (unit(U @ B["D"]) if B["den"] else U) * 20; P = softmax((X @ B["W"] + B["b"]) / float(B["T"]), 1); return dict(species=P, strange=strangeness(signals(P, U, B["bank"]), B))
+    U = unit(E); Z = U @ B["names"].T; X = np.hstack([U * 20, Z * 20]) if B["zs"] else (unit(U @ B["D"]) if B["den"] else U) * 20; P = softmax((X @ B["W"] + B["b"]) / float(B["T"]), 1); return dict(species=P, strange=strangeness(signals(P, U, B["bank"]), B), emb=U)
 
 
-def outcome(species, strange): p = np.asarray(species, float); p = p / max(p.sum(), 1e-9); return np.r_[p * (1 - strange), strange]
+def presence(U, det, B):
+    """Is there an animal at all? The box detector was built for large ground animals and misses frogs and small birds, so it is one clue here, not the gatekeeper."""
+    d = np.clip(np.asarray(det, float), .005, .995); return expit(U @ B["pW"] * 10 + np.log(d / (1 - d)) * B["pd"] + B["pb"])
+
+
+def outcome(species, strange, sharp=1.):
+    """One opinion over every known species plus 'none of them'. sharp corrects over- or under-confidence (fitted on calibration data)."""
+    p = np.clip(np.asarray(species, float), 1e-7, None) ** sharp; p = p / p.sum(); return np.r_[p * (1 - strange), strange]
 
 
 def fuse(outs, eco):
@@ -68,11 +75,11 @@ def pool_sound(E):
     A = E["animal"]; live = A > cuts()["animal"]
     if not live.any(): return dict(found=False, animal=float(A.max()))
     i = np.where(live)[0]; S = E["species"][i]; best = int(i[np.argmax(A[i] * np.maximum(S.max(1), E["strange"][i]))]); top = S.max(0); nov = float(np.average(E["strange"][i], weights=A[i] ** 4)); amt = float(E["amount"][i].max()); worst = int(i[np.argmax(E["amount"][i])]); hid = amt > cuts()["leftover"] and E["left"][worst].sum() >= 4
-    return dict(found=True, animal=float(A.max()), outcome=outcome(S.mean(0) + top, nov), strange=nov, heard=[KNOWN[k] for k in np.argsort(-top) if top[k] > cuts()["also"]][:4], best=worst if hid else best, left_amount=amt, hidden=bool(hid))
+    return dict(found=True, animal=float(A.max()), outcome=outcome(S.mean(0) + top, nov, cuts()["sharp_sound"]), strange=nov, heard=[KNOWN[k] for k in np.argsort(-top) if top[k] > cuts()["also"]][:4], best=worst if hid else best, left_amount=amt, hidden=bool(hid))
 
 
 def pool_image(species, strange, weight):
-    w = np.asarray(weight, float) ** 2; return np.average([outcome(p, s) for p, s in zip(species, strange)], axis=0, weights=w)
+    w = np.asarray(weight, float) ** 2; return np.average([outcome(p, s, cuts()["sharp_photo"]) for p, s in zip(species, strange)], axis=0, weights=w)
 
 
 def _wav(x): b = io.BytesIO(); import soundfile as sf; sf.write(b, x / (np.abs(x).max() + 1e-6) * .8, snd.SR, format="WAV", subtype="PCM_16"); return "data:audio/wav;base64," + base64.b64encode(b.getvalue()).decode()
@@ -98,14 +105,13 @@ def hear(src, media=False):
 def see(src, media=False):
     im, notes, h = img.read(src)
     if im is None: return None, notes
-    boxes, best, other = img.detect(im); out = dict(found=False, animal=best, boxes=[], health=h, **other); B = brain("image"); W, H = im.size
-    if best < cuts()["detector"]: 
-        e = image_evidence(img.embed([im]), B); weak = best >= cuts()["detector_floor"] and e["strange"][0] < .35
-        if not weak: out["note"] = "no animal stood out from the background"
-        else: boxes = [(0, 0, W, H, best)]; notes = notes + ["animal is faint or partly hidden, so the whole frame was used"]; out["found"] = True
-    else: e = image_evidence(img.embed([img.crop(im, b) for b in boxes]), B); out["found"] = True
+    boxes, best, other = img.detect(im); B = brain("image"); W, H = im.size; e = image_evidence(img.embed([img.crop(im, b) for b in boxes] or [im]), B); here = presence(e["emb"], [b[4] for b in boxes] or [best], B); ok = here > cuts()["present"]; out = dict(found=bool(ok.any()), animal=float(here.max()), boxes=[], health=h, **other)
+    if out["found"]:
+        if boxes: boxes = [b for b, k in zip(boxes, ok) if k]; e = {k: v[ok] for k, v in e.items()}
+        else: boxes = [(0, 0, W, H, max(best, .05))]; notes = notes + ["no clear outline, so the whole frame was used"]
     if out["found"]:
         w = np.array([b[4] for b in boxes]); i = int(np.argmax(w)); o = pool_image(e["species"], e["strange"], w); out.update(outcome=o, strange=float(e["strange"][i]), boxes=[(b[0] / W, b[1] / H, b[2] / W, b[3] / H, round(b[4], 3)) for b in boxes], count=len(boxes), seen=sorted({KNOWN[int(p.argmax())] for p, s in zip(e["species"], e["strange"]) if p.max() > .6 and s < .5}))
+        if o[K] > .4 and "all_names" in B: z = unit(e["emb"][[i]]) @ B["all_names"].astype(np.float32).T; out["lead"] = str(B["all_labels"][int(z.argmax())])
     if media: out["preview"] = _jpg(im)
     return out, notes
 
@@ -118,7 +124,10 @@ def decide(p, clash):
 
 
 def predict(sound=None, image=None, elevation=None, hour=None, habitat=None, media=False, name=""):
-    notes, S, I = [], None, None
+    notes, S, I = [], None, None; elevation, hour = num(elevation), num(hour); habitat = str(habitat).strip().lower() or None if habitat else None
+    if elevation is not None and not -50 <= elevation <= 9000: notes.append(f"Elevation {elevation:g} m is impossible and was ignored"); elevation = None
+    if hour is not None and not 0 <= hour <= 24: notes.append(f"Hour {hour:g} is impossible and was ignored"); hour = None
+    if habitat and habitat not in {h for i in INFO.values() for h in i["habitat"]}: notes.append(f"Habitat '{habitat[:40]}' is not one I know and was ignored"); habitat = None
     for src, fn, w in ((sound, hear, "Recording"), (image, see, "Photo")):
         if src is None: continue
         try: r, n = fn(src, media)
@@ -126,7 +135,7 @@ def predict(sound=None, image=None, elevation=None, hour=None, habitat=None, med
         notes += [f"{w}: {x}" for x in n]
         if w == "Photo": I = r
         else: S = r
-    base = dict(name=name, status="unreadable", answer="There is nothing usable in this observation", species=None, scientific=None, probability=0., unfamiliar_probability=0., group=None, family=None, candidates=[], conflict=0., because=[], would_overturn=["A new recording or photo from the same place"], notes=notes, sound=S, image=I, priority=0)
+    base = dict(name=name, status="unreadable", answer="There is nothing usable in this observation", species=None, scientific=None, best_guess=None, probability=0., unfamiliar_probability=0., group=None, family=None, candidates=[], conflict=0., because=[], would_overturn=["A new recording or photo from the same place"], notes=notes, sound=S, image=I, priority=0)
     if S is None and I is None: return base
     outs = [(n, r["outcome"]) for n, r in (("sound", S), ("photo", I)) if r and r["found"]]
     if not outs:
@@ -158,12 +167,12 @@ def predict(sound=None, image=None, elevation=None, hour=None, habitat=None, med
     elif status == "unfamiliar":
         lvl = f"most like the {FAMILY.get(f, f)}" if fam.max() > cuts()["family"] else f"probably {'an' if g == 'amphibian' else 'a'} {g}" if grp.max() > cuts()["group"] else "of uncertain kind"; ans = f"An animal I do not know, {lvl}"; flip.append(f"A confirmed match to {info['common']}, the nearest known species"); flip.append("A specialist's identification, which would add it to the register")
         if S and S["found"] and S.get("guess") and S["guess"] not in {i["sci"] for i in INFO.values() if i["role"] == "known"} and "_" not in S["guess"] and " " in S["guess"]: because.append(f"Outside the known list, the closest name is {S['guess']} (a lead, not an identification)")
-        if I and I["found"] and "all_names" in brain("image") and image is not None:
-            nm = I.get("lead")
-            if nm: because.append(f"Outside the known list, the photo looks closest to {nm} (a lead, not an identification)")
+        if I and I.get("lead"):
+            nm = I["lead"]
+            if nm not in {i["sci"] for i in INFO.values() if i["role"] == "known"}: because.append(f"Outside the known list, the photo looks closest to {nm} (a lead, not an identification)")
     else: a, b = [INFO[KNOWN[i]]["common"] for i in top[:2]]; ans = f"Possibly {a} or {b}, but not clearly either"; flip.append("A second recording or photo; one more look usually settles it")
     odd = min(1., -min(eco[k], 0) / 1.6); hid = float(bool(S and S["found"] and S["hidden"])); pr = 100 * min(1, .6 * p[K] + .2 * clash + .2 * odd + .2 * hid)
-    base.update(status=status, answer=ans, species=code if status == "known" else None, scientific=info["sci"] if status == "known" else None, probability=round(float(s[k] if status == "known" else p[K] if status == "unfamiliar" else s[k]), 4), unfamiliar_probability=round(float(p[K]), 4), group=g if grp.max() > cuts()["group"] else None, family=f if fam.max() > cuts()["family"] else None,
+    base.update(status=status, answer=ans, species=code if status == "known" else None, scientific=info["sci"] if status == "known" else None, best_guess=info["sci"], probability=round(float(s[k] if status == "known" else p[K] if status == "unfamiliar" else s[k]), 4), unfamiliar_probability=round(float(p[K]), 4), group=g if grp.max() > cuts()["group"] else None, family=f if fam.max() > cuts()["family"] else None,
         candidates=[dict(code=KNOWN[i], name=INFO[KNOWN[i]]["common"], scientific=INFO[KNOWN[i]]["sci"], p=round(float(s[i]), 4)) for i in top] + [dict(code="unfamiliar", name="None of the known species", scientific="", p=round(float(p[K]), 4))], conflict=round(clash, 4), because=because, would_overturn=flip, priority=int(round(pr)))
     base["candidates"].sort(key=lambda c: -c["p"]); return base
 
@@ -176,7 +185,7 @@ def plain(o):
     return o
 
 
-FIELDS = ["name", "status", "answer", "species", "scientific", "probability", "unfamiliar_probability", "group", "family", "conflict", "priority"]
+FIELDS = ["name", "status", "answer", "species", "scientific", "best_guess", "probability", "unfamiliar_probability", "group", "family", "conflict", "priority"]
 
 
 def folder(path, meta=None):

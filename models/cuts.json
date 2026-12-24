@@ -2,11 +2,12 @@
  "animal": 0.4559,
  "also": 0.5,
  "leftover": 0.7058,
- "detector": 0.3,
- "detector_floor": 0.08,
- "known": 0.3,
- "unfamiliar": 0.652,
- "clash": 0.75,
+ "known": 0.5,
+ "unfamiliar": 0.774,
+ "clash": 0.741,
  "family": 0.5,
- "group": 0.6
+ "group": 0.6,
+ "sharp_sound": 1.65,
+ "sharp_photo": 1.0,
+ "present": 0.6492
 }
