@@ -190,6 +190,33 @@ def doubt(U, strange, B):
     return s
 
 
+KIND = {"bird": "Bird", "mammal": "Mammal", "amphibian": "Frog or toad"}
+
+
+def label(A, near, each):
+    """What to write on each animal in a photo. A taught species keeps its name; any other gets its closest name when that name wins clearly (right 86 times in 100, tools/eval_leads.py), and otherwise its kind.
+    status and p are untouched: the name is a best match, not an identification."""
+    taught = {i["sci"] for i in INFO.values() if i["role"] == "known"}; near = [(RENAMED.get(n, n), q, kin) for n, q, kin in near]; clear = {n for (n, q, _), a in zip(near, A) if a["status"] != "known" and q > .5 and n not in taught}
+    for a, (n, q, kin), o in zip(A, near, each):
+        if a["status"] == "known": continue
+        g = o[:K] @ GM; g = GROUPS[int(g.argmax())] if g.max() > .6 * max(o[:K].sum(), 1e-9) else None
+        if n in clear: a["label"] = spoken(n)[0].upper() + spoken(n)[1:]; a["match"] = round(float(q), 3) if q > .5 else None; a["closest"] = n
+        else: a["label"] = kin.capitalize() if kin in ("insect", "spider", "reptile") else KIND.get(g, "Animal")
+
+
+def heading(o):
+    """The answer in as few words as it can be said, with the best name first. `answer` keeps the full, careful sentence."""
+    an = lambda n: f"{'an' if n[0].lower() in 'aeiou' else 'a'} {n}"; I = o["image"] if o["image"] and o["image"].get("animals") else None; L = (o.get("lead") or {}).get("name")
+    if o.get("several") and I:
+        names = list(dict.fromkeys(INFO[c]["common"] for c in o["several"] if c in INFO)); more = list(dict.fromkeys(a["label"] for a in I["animals"] if a["status"] != "known" and a.get("closest")))
+        rest = sum(a["status"] == "unfamiliar" and not a.get("closest") for a in I["animals"]) if "unfamiliar" in o["several"] else 0; names += [n for n in more if n not in names] if "unfamiliar" in o["several"] else []
+        names += ["one more animal" if rest == 1 else f"{rest} more animals"] if rest else []; return ", ".join(names[:-1]) + " and " + names[-1] if len(names) > 1 else names[0]
+    if o["status"] == "unfamiliar" and L: return L[0].upper() + L[1:]
+    if o["status"] == "unfamiliar": g = o.get("group"); return f"Most like the {FAMILY.get(o['family'], o['family'])}" if o.get("family") else f"{an(g).capitalize()}, species unclear" if g else "An animal, species unclear"
+    if o["status"] == "ambiguous" and I and not (o["sound"] and o["sound"].get("found")) and len(I["animals"]) == 1 and I["animals"][0].get("closest"): return f"Perhaps {an(I['animals'][0]['label'][0].lower() + I['animals'][0]['label'][1:])}"
+    return o["answer"].replace(", which I was never taught", "")
+
+
 def weigh(reg, E, best, th, frame, W=1., H=1., wit=None):
     """Everything seen in one photo -> what is in it. The live system and tools/evaluate_whole.py both call this, so the test measures what is deployed.
     reg: regions from things.regions; E: their embeddings; best: the wildlife detector's best score; th: everyday things; frame(): the embedding of the whole photo."""
@@ -215,7 +242,8 @@ def weigh(reg, E, best, th, frame, W=1., H=1., wit=None):
     clear = [j for j in keep if each[j].max() >= .5]; keep = clear or keep      # a box that fits nothing well is usually ground, as long as something else is clear
     keep.sort(); reg, w, each, e = [reg[j] for j in keep], w[keep], [each[j] for j in keep], {k: v[keep] for k, v in e.items()}
     for r, o in zip(reg, each):
-        st, k = decide(o, 0.); dog = next((t for t in th if t[6] and t[4] > .5 and things.iou(r, [t]).max() > .5), None); name.append(KNOWN[k] if st == "known" else None); out["animals"].append(dict(name=INFO[KNOWN[k]]["common"] if st == "known" else "Not sure" if st == "ambiguous" else "Unfamiliar", status=st, code=KNOWN[k] if st == "known" else None, p=round(float(o[k] if st != "unfamiliar" else o[K]), 4), looks=dog[5].lower() if dog else None, box=[round(v, 4) for v in nz(r)]))
+        st, k = decide(o, 0.); dog = next((t for t in th if t[6] and t[4] > .5 and things.iou(r, [t]).max() > .5), None); name.append(KNOWN[k] if st == "known" else None); out["animals"].append(dict(name=INFO[KNOWN[k]]["common"] if st == "known" else "Not sure" if st == "ambiguous" else "Unfamiliar", label=INFO[KNOWN[k]]["common"], match=None, status=st, code=KNOWN[k] if st == "known" else None, p=round(float(o[k] if st != "unfamiliar" else o[K]), 4), looks=dog[5].lower() if dog else None, box=[round(v, 4) for v in nz(r)]))
+    label(out["animals"], [things.nearest(u, B) for u in e["emb"]], each)
     # several species in one photo: each keeps its own name, and the main answer is the one seen best
     sure = {c: float(sum(v * o[KNOWN.index(c)] for v, n, o in zip(w, name, each) if n == c)) for c in {n for n in name if n}}; top = max(sure, key=sure.get) if sure else None; sure = {c: v for c, v in sure.items() if c == top or any(n == c and r[4] > .5 for n, r in zip(name, reg))}          # a second species needs a clear outline of its own, or leaves become birds
     odd = [o[K] > .7 for o in each]; main = max(sure, key=sure.get) if len(sure) + any(odd) > 1 and sure else None; out["strangers"] = int(sum(odd)) if main else 0; keep = np.array([n == main for n in name]) if main else np.ones(len(reg), bool); out["several"] = sorted(sure, key=lambda c: -sure[c]) if len(sure) > 1 else []
@@ -247,6 +275,9 @@ def predict(sound=None, image=None, elevation=None, hour=None, habitat=None, med
     """The full answer for one observation, with a field note that has passed the evidence check."""
     o = _predict(sound, image, elevation, hour, habitat, media, name); o["note"] = field_note(o); o["note_by_adaption"] = improved(o)
     if o.get("thing") or o.get("several"): o["note"], o["note_by_adaption"] = rules(o), False       # cases the approved wording was never written for
+    if "unfamiliar" in (o.get("several") or []): o["note"] = rules(dict(o, answer=INFO[o["species"]]["common"]))       # the percentage is for the main animal; the others are listed after it
+    o["heading"] = heading(o)
+    if o["status"] == "known" and o["image"] and len(A := o["image"].get("animals") or []) == 1 and A[0]["status"] != "known" and not A[0].get("closest"): A[0]["label"] = o["heading"]       # one animal, named by sound and photo together
     return o
 
 
@@ -282,7 +313,7 @@ def _predict(sound=None, image=None, elevation=None, hour=None, habitat=None, me
     if S and S["found"] and S["hidden"]: because.append("After removing the recognised species and the background, animal sound is still left over" + (": a second, unrecognised animal may be calling" if status == "known" else ""))
     if S and len(S.get("heard", [])) > 1: because.append("Overlapping voices: " + ", ".join(INFO[c]["common"] for c in S["heard"]))
     if I and I.get("count", 0) > 1:
-        c = {}; [c.update({a["name"]: c.get(a["name"], 0) + 1}) for a in I["animals"]]; because.append(f"{I['count']} animals in the photo: " + ", ".join(f"{n} {k[0].lower() + k[1:] if k in ('Unfamiliar', 'Not sure') else k}" for k, n in c.items()))
+        c = {}; [c.update({a["label"]: c.get(a["label"], 0) + 1}) for a in I["animals"]]; because.append(f"{I['count']} animals in the photo: " + ", ".join(f"{n} {k}" for k, n in c.items()))
     if why[k]: because.append("Unusual for this place or time: " + "; ".join(why[k]))
     elif status == "known" and (elevation is not None or habitat): because.append("Elevation, time and habitat all fit")
     # the evidence that would change the answer, found by actually removing it

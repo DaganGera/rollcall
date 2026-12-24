@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np, pytest
 from PIL import Image
 from rollcall import things
-from rollcall.predict import RENAMED, common_names, lead, predict, spoken
+from rollcall.predict import INFO, KNOWN, RENAMED, common_names, label, lead, predict, spoken
 from test_sound import check
 S = Path(__file__).parents[1] / "web/samples"
 def photo(n): return (S / f"{n}.jpg").read_bytes()
@@ -45,3 +45,15 @@ def test_old_names_lead_to_new_ones(): assert all(v in common_names() for v in R
 
 
 def test_overlap(): assert things.iou((0, 0, 2, 2), [(0, 0, 2, 2), (2, 2, 4, 4), (1, 0, 3, 2)]).round(2).tolist() == [1, 0, .33]
+
+
+def test_every_animal_is_shown_with_a_name_or_a_kind():
+    o = predict(image=photo("friends")); L = [a["label"] for a in o["image"]["animals"]]; assert "Chital" in L and any("langur" in x for x in L) and not {"Unfamiliar", "Not sure"} & set(L); assert o["heading"].startswith("Chital and") and "langur" in o["heading"]
+
+
+def test_the_heading_leads_with_the_best_name_and_the_answer_keeps_the_doubt():
+    o = predict(image=photo("tahr")); assert o["heading"] == "Nilgiri tahr" and o["answer"].startswith("Probably") and o["status"] == "unfamiliar" and o["image"]["animals"][0]["match"] > .5
+
+
+def test_a_weak_match_gets_a_kind_not_a_name():
+    A = [dict(status="unfamiliar")]; label(A, [("Buceros bicornis", .3, "bird")], [np.r_[np.where(np.array([INFO[c]["group"] == "bird" for c in KNOWN]), .02, 0.), .5]]); assert A[0]["label"] == "Bird" and "closest" not in A[0]

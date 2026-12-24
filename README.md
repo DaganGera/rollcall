@@ -50,6 +50,7 @@ Every row is measured on sites, recordists and photographers kept out of trainin
 | Species right from a night photo, animal already found | 77% | 59% (BioCLIP 2 as published) |
 | When it names a species from a recording, it is right | 99.6% | names every clip |
 | Photos of species it was never taught, given a wrong name | 9% | 100% (a plain classifier) |
+| Best name for a species it was never taught, out of 1,278 (1,281 photos, `outputs/eval_leads.json`) | 72% | 0% (a plain classifier) |
 | Later photos of a new species recognised after one example | 94% | 0% (a plain classifier) |
 | The same for recordings | 80% | 0% (a plain classifier) |
 | Photos of species it was never taught, picked from a list of 48 names | 74% | 2% (chance) |

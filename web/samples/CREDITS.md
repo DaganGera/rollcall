@@ -7,16 +7,16 @@ Recordings are trimmed to 20 seconds and converted; `hidden.wav` is a mix of two
 - Grey junglefowl, sound and photo: sound by JISHNU KIZHAKKILLAM, CC BY-NC-SA 4.0, <https://www.gbif.org/occurrence/3994970627>
 - Grey junglefowl, sound and photo: photo by Shiva Shenoy, CC BY 4.0, <https://www.gbif.org/occurrence/4528082715>
 - Gaur, photo: photo by Nicole, CC BY-NC 4.0, <https://www.gbif.org/occurrence/5154664295>
-- Stranger: great hornbill: sound by Michael Hurben, CC BY-NC-SA 4.0, <https://www.gbif.org/occurrence/2243792584>
-- Stranger: great hornbill: photo by Murugesh Nateshan, CC BY-NC 4.0, <https://www.gbif.org/occurrence/3355036190>
+- Great hornbill: sound by Michael Hurben, CC BY-NC-SA 4.0, <https://www.gbif.org/occurrence/2243792584>
+- Great hornbill: photo by Murugesh Nateshan, CC BY-NC 4.0, <https://www.gbif.org/occurrence/3355036190>
 - Another great hornbill: sound by KALYAN SINGH SAJWAN, CC BY-NC-SA 4.0, <https://www.gbif.org/occurrence/2848606564>
 - Another great hornbill: photo by Shree Dave, CC BY-NC 4.0, <https://www.gbif.org/occurrence/5037102085>
-- Stranger: Indian pitta: sound by KALYAN SINGH SAJWAN, CC BY-NC-SA 4.0, <https://www.gbif.org/occurrence/2243723280>
-- Stranger: Indian pitta: photo by Uday Agashe, CC BY-NC 4.0, <https://www.gbif.org/occurrence/4127036725>
-- Stranger: dhole, photo: photo by Yves Bas, CC BY 4.0, <https://www.gbif.org/occurrence/2550115672>
-- Stranger: Nilgiri tahr, photo: photo by Tom Heijnen, CC BY 4.0, <https://www.gbif.org/occurrence/2540834562>
-- Stranger hiding under a barbet: sound by Harsha K Kumar, CC BY-NC-SA 4.0, <https://www.gbif.org/occurrence/2848589957>
-- Stranger hiding under a barbet: sound by KALYAN SINGH SAJWAN, CC BY-NC-SA 4.0, <https://www.gbif.org/occurrence/2243723280>
+- Indian pitta: sound by KALYAN SINGH SAJWAN, CC BY-NC-SA 4.0, <https://www.gbif.org/occurrence/2243723280>
+- Indian pitta: photo by Uday Agashe, CC BY-NC 4.0, <https://www.gbif.org/occurrence/4127036725>
+- Dhole, photo: photo by Yves Bas, CC BY 4.0, <https://www.gbif.org/occurrence/2550115672>
+- Nilgiri tahr, photo: photo by Tom Heijnen, CC BY 4.0, <https://www.gbif.org/occurrence/2540834562>
+- A second bird hiding under a barbet: sound by Harsha K Kumar, CC BY-NC-SA 4.0, <https://www.gbif.org/occurrence/2848589957>
+- A second bird hiding under a barbet: sound by KALYAN SINGH SAJWAN, CC BY-NC-SA 4.0, <https://www.gbif.org/occurrence/2243723280>
 - Sound and photo that disagree: sound by Andrew Mascarenhas, CC BY-NC-SA 4.0, <https://www.gbif.org/occurrence/2432403455>
 - Sound and photo that disagree: photo by Vaibhav Dwivedi, CC BY-NC 4.0, <https://www.gbif.org/occurrence/5069913306>
 - Chital at 2,300 metres: photo by Ina, CC BY-NC 4.0, <https://www.gbif.org/occurrence/5008172411>

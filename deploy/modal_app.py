@@ -1,4 +1,4 @@
-"""The public demo on Modal. Deploy: modal deploy deploy/modal_app.py
+"""The public demo on Modal. Deploy: python tools/get_models.py, then modal deploy deploy/modal_app.py
 
 It is the same app that runs offline, on a CPU, with the models built into the image. It sleeps when nobody is using it."""
 from pathlib import Path
@@ -7,6 +7,8 @@ R = Path(__file__).parents[1] if modal.is_local() else Path("/app")
 SKIP = ("adaption", "pytest", "httpx", "#", "hdbscan")          # only needed for building and testing
 pins = [l.strip() for l in (R / "requirements.txt").read_text().splitlines() if l.strip() and not l.startswith(SKIP)] if modal.is_local() else []
 image = (modal.Image.debian_slim(python_version="3.12").apt_install("ffmpeg").pip_install(*pins)
+         .add_local_file(R / "models/birdnet_v3.onnx", "/app/models/birdnet_v3.onnx", copy=True)            # Zenodo refuses downloads from Modal,
+         .add_local_file(R / "models/megadetector_v6.onnx", "/app/models/megadetector_v6.onnx", copy=True)  # so these two are sent from here and their checksums tested there
          .add_local_file(R / "tools/get_models.py", "/app/tools/get_models.py", copy=True).run_commands("mkdir -p /app/models && python /app/tools/get_models.py")
          .workdir("/app").env({"PYTHONPATH": "/app"}).add_local_file(R / "requirements.txt", "/app/requirements.txt")
          .add_local_dir(R / "models", "/app/models", ignore=["*.onnx", "all_names.npz", "hf/**"])
