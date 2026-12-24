@@ -1,5 +1,5 @@
 """Recording in, evidence out. Every failure becomes a stated reason, never a crash."""
-import io, subprocess, threading
+import io, subprocess, tempfile, threading
 from pathlib import Path
 import numpy as np, soundfile as sf, soxr
 
@@ -25,7 +25,8 @@ def read(src, max_seconds=300):
         with sf.SoundFile(io.BytesIO(raw)) as f: x, sr = f.read(int(max_seconds * f.samplerate), dtype="float32", always_2d=True), f.samplerate
     except Exception:
         try:
-            q = subprocess.run(["ffmpeg", "-v", "quiet", "-i", "pipe:0", "-t", str(max_seconds), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], input=bytes(raw), capture_output=True, timeout=60)
+            with tempfile.NamedTemporaryFile() as f:      # phone formats keep their index at the end, so a pipe will not do
+                f.write(raw); f.flush(); q = subprocess.run(["ffmpeg", "-v", "quiet", "-i", f.name, "-t", str(max_seconds), "-vn", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, timeout=60)
             x, sr = np.frombuffer(q.stdout, np.float32)[:, None], SR
         except Exception: return None, ["file could not be decoded as audio"]
     if x.size == 0: return None, ["file could not be decoded as audio"]

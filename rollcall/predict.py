@@ -1,0 +1,204 @@
+"""One observation in, one honest answer out.
+
+    python -m rollcall.predict file.wav photo.jpg --elevation 1800 --hour 7        one observation as JSON
+    python -m rollcall.predict --folder incoming/ --out answers.csv                 a whole folder, one row per observation
+
+Every input gets one of: known, unfamiliar, ambiguous, noise, unreadable. Bad input never raises.
+"""
+import argparse, base64, csv, io, json, sys, traceback
+from functools import lru_cache
+from pathlib import Path
+import numpy as np
+from scipy.special import expit, softmax
+from . import sound as snd, image as img
+from .heads import unit, knn_novelty, conformal_p
+from .leftover import cell_probs, explain, part
+from .species import KNOWN, INFO, FAMILY, ecology
+
+ROOT = Path(__file__).parents[1]; K = len(KNOWN); SOUND_EXT = {".wav", ".mp3", ".ogg", ".flac", ".m4a", ".aac", ".opus", ".wma", ".aiff", ".aif", ".mp4", ".3gp", ".amr", ".webm"}; IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tif", ".tiff", ".gif", ".jfif"}
+FAMS = sorted({INFO[c]["family"] for c in KNOWN}); GROUPS = ["bird", "mammal", "amphibian"]; FM = np.array([[INFO[c]["family"] == f for f in FAMS] for c in KNOWN], float); GM = np.array([[INFO[c]["group"] == g for g in GROUPS] for c in KNOWN], float)
+
+
+@lru_cache
+def brain(kind):
+    z = np.load(ROOT / f"models/{kind}_brain.npz", allow_pickle=False); return {k: z[k] for k in z.files}
+
+
+@lru_cache
+def cuts(): return json.loads((ROOT / "models/cuts.json").read_text())
+
+
+@lru_cache
+def perch_labels(): return (ROOT / "models/perch_labels.txt").read_text().strip().splitlines()[1:]
+
+
+def signals(P, E, bank, extra=None):
+    """The signals that give a stranger away. Used identically in calibration and in live prediction."""
+    s = np.sort(P, 1); f = [1 - s[:, -1], s[:, -2] - s[:, -1], -(P * np.log(P + 1e-9)).sum(1), knn_novelty(E, bank, 1), knn_novelty(E, bank, 8)]
+    return np.stack(f + (extra or []), 1).astype(np.float64)
+
+
+def strangeness(F, B): return expit(((F - B["nov_mu"]) / B["nov_sd"]) @ B["nov_w"] + B["nov_b"])
+
+
+def sound_evidence(E, C, L, B):
+    """Embeddings, cells and Perch's own species scores -> probabilities per window. Shared by training, tests and live use."""
+    U = unit(E); X = unit(U @ B["D"]) if B["den"] else U; X = X * 20
+    if B["zs"]: X = np.hstack([X, L / 4])
+    p = expit(X @ B["W"] + B["b"]); A, S = p[:, K], p[:, :K]; Q = cell_probs(C, B["cW"], B["cb"]); heard = S > .5; heard[np.arange(len(S)), S.argmax(1)] = True; an, left = explain(C, Q, heard); n = left.sum(1)
+    ln = np.where(n >= 3, knn_novelty(part(C, left), B["cbank"], 5), 0.); N = strangeness(signals(S / np.maximum(S.sum(1, keepdims=True), 1e-6), U, B["bank"], [ln * np.sqrt(n / 64)]), B); return dict(animal=A, species=S, strange=N, left=left, animal_cells=an, left_dist=ln)
+
+
+def image_evidence(E, B):
+    U = unit(E); Z = U @ B["names"].T; X = np.hstack([U * 20, Z * 20]) if B["zs"] else (unit(U @ B["D"]) if B["den"] else U) * 20; P = softmax((X @ B["W"] + B["b"]) / float(B["T"]), 1); return dict(species=P, strange=strangeness(signals(P, U, B["bank"]), B))
+
+
+def outcome(species, strange): p = np.asarray(species, float); p = p / max(p.sum(), 1e-9); return np.r_[p * (1 - strange), strange]
+
+
+def fuse(outs, eco):
+    """Product of evidence over a common prior. A sense that found nothing is left out: silence is not evidence of absence."""
+    prior = np.r_[np.full(K, .5 / K), .5]; lp = np.log(prior)
+    for o in outs: lp = lp + .85 * (np.log(np.clip(o, 1e-5, 1)) - np.log(prior))
+    p = softmax(lp + np.r_[eco, 0.]); clash = 0.
+    if len(outs) == 2: clash = float(1 - np.sqrt(outs[0] * outs[1]).sum())
+    return p, clash
+
+
+def _wav(x): b = io.BytesIO(); import soundfile as sf; sf.write(b, x / (np.abs(x).max() + 1e-6) * .8, snd.SR, format="WAV", subtype="PCM_16"); return "data:audio/wav;base64," + base64.b64encode(b.getvalue()).decode()
+
+
+def _jpg(im): im = im.copy(); im.thumbnail((900, 900)); b = io.BytesIO(); im.save(b, "JPEG", quality=85); return "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode()
+
+
+def hear(src, media=False):
+    x, notes = snd.read(src)
+    if x is None: return None, notes
+    st, w = snd.windows(x); r = snd.perch(w); B = brain("sound"); C = (r["cells"].reshape(len(w), 64, -1) - B["pmean"]) @ B["pcomp"].T; E = sound_evidence(r["emb"], C, r["logits"][:, B["perch_idx"]] * B["perch_ok"], B)
+    A = E["animal"]; live = A > cuts()["animal"]
+    if not live.any(): out = dict(found=False, animal=float(A.max()))
+    else:
+        i = np.where(live)[0]; best = i[np.argmax(A[i] * np.maximum(E["species"][i].max(1), E["strange"][i]))]; S = np.where(live[:, None], E["species"], 0).max(0); nov = float(np.average(E["strange"][i], weights=A[i] ** 4)); also = [KNOWN[k] for k in np.argsort(-S) if S[k] > cuts()["also"]]
+        out = dict(found=True, animal=float(A.max()), outcome=outcome(E["species"][i].mean(0) + S, nov), strange=nov, heard=also[:4], best=int(best), windows=len(w), guess=perch_labels()[int(r["logits"][best].argmax())]); n = int(E["left"][best].sum()); out["left_cells"] = n; out["left_dist"] = float(E["left_dist"][best])
+    j = out.get("best", int(np.argmax(A))); out["start"] = float(st[j])
+    if media:
+        sp = r["spec"][j]; lo, hi = np.percentile(sp, [5, 99.7]); out["spectrogram"] = (np.clip((sp - lo) / (hi - lo + 1e-6), 0, 1) * 255).astype(int)[::2].tolist(); out["audio"] = {"the recording": _wav(w[j])}
+        if out["found"] and out["left_cells"] >= 3 and out["left_dist"] > cuts()["leftover"]: m = E["left"][j].reshape(16, 4); out["leftover"] = dict(cells=m.astype(int).tolist()); out["audio"]["only the unexplained part"] = _wav(snd.keep_cells(w[j], m))
+    return out, notes
+
+
+def see(src, media=False):
+    im, notes, h = img.read(src)
+    if im is None: return None, notes
+    boxes, best, other = img.detect(im); out = dict(found=False, animal=best, boxes=[], health=h, **other); B = brain("image"); W, H = im.size
+    if best < cuts()["detector"]: 
+        e = image_evidence(img.embed([im]), B); weak = best >= cuts()["detector_floor"] and e["strange"][0] < .35
+        if not weak: out["note"] = "no animal stood out from the background"
+        else: boxes = [(0, 0, W, H, best)]; notes = notes + ["animal is faint or partly hidden, so the whole frame was used"]; out["found"] = True
+    else: e = image_evidence(img.embed([img.crop(im, b) for b in boxes]), B); out["found"] = True
+    if out["found"]:
+        w = np.array([b[4] for b in boxes]); i = int(np.argmax(w)); o = np.average([outcome(p, s) for p, s in zip(e["species"], e["strange"])], axis=0, weights=w ** 2); out.update(outcome=o, strange=float(e["strange"][i]), boxes=[(b[0] / W, b[1] / H, b[2] / W, b[3] / H, round(b[4], 3)) for b in boxes], count=len(boxes), seen=sorted({KNOWN[int(p.argmax())] for p, s in zip(e["species"], e["strange"]) if p.max() > .6 and s < .5}))
+    if media: out["preview"] = _jpg(im)
+    return out, notes
+
+
+def decide(p, clash):
+    c = cuts(); s = p[:K]; k = int(s.argmax()); fam = s @ FM; grp = s @ GM
+    if p[K] >= c["unfamiliar"]: return "unfamiliar", k
+    if s[k] >= c["known"] and not (clash > c["clash"] and s[k] < .9): return "known", k
+    return "ambiguous", k
+
+
+def predict(sound=None, image=None, elevation=None, hour=None, habitat=None, media=False, name=""):
+    notes, S, I = [], None, None
+    for src, fn, w in ((sound, hear, "Recording"), (image, see, "Photo")):
+        if src is None: continue
+        try: r, n = fn(src, media)
+        except Exception as e: r, n = None, [f"could not be analysed ({type(e).__name__})"]; traceback.print_exc(file=sys.stderr)
+        notes += [f"{w}: {x}" for x in n]
+        if w == "Photo": I = r
+        else: S = r
+    base = dict(name=name, status="unreadable", answer="There is nothing usable in this observation", species=None, scientific=None, probability=0., unfamiliar_probability=0., group=None, family=None, candidates=[], conflict=0., because=[], would_overturn=["A new recording or photo from the same place"], notes=notes, sound=S, image=I, priority=0)
+    if S is None and I is None: return base
+    outs = [(n, r["outcome"]) for n, r in (("sound", S), ("photo", I)) if r and r["found"]]
+    if not outs:
+        a = max(r["animal"] for r in (S, I) if r); why = [x for x in ("No part of the recording sounds like an animal" if S else "", "No animal stands out in the photo" if I else "") if x]
+        if I and I.get("people"): why.append("A person is in the photo")
+        base.update(status="noise", answer="No animal here, only background", probability=round(1 - a, 4), because=why, would_overturn=["A louder or closer signal; faint animals can still be missed"]); return base
+    eco, why = zip(*[ecology(c, elevation, hour, habitat) for c in KNOWN]); p, clash = fuse([o for _, o in outs], np.array(eco)); status, k = decide(p, clash); code = KNOWN[k]; info = INFO[code]; s = p[:K]; alone, _ = fuse([o for _, o in outs], np.zeros(K)); top = np.argsort(-s)[:4]; fam = s @ FM / max(s.sum(), 1e-9); grp = s @ GM / max(s.sum(), 1e-9); f, g = FAMS[int(fam.argmax())], GROUPS[int(grp.argmax())]
+    votes = {n: (KNOWN[int(o[:K].argmax())], float(o[:K].max()), float(o[K])) for n, o in outs}; because, flip = [], []
+    for n, (c, q, u) in votes.items(): because.append(f"The {n} alone says {INFO[c]['common']} ({q:.0%})" if q > u else f"The {n} alone matches no known species ({u:.0%} unfamiliar)")
+    if len(votes) == 2:
+        a, b = votes.values()
+        if clash > cuts()["clash"]: because.append("Sound and photo disagree, so confidence was cut; they may show two different animals")
+        elif a[0] == b[0]: because.append("Sound and photo agree independently")
+    elif S and I: because.append(f"The {'photo' if S['found'] else 'recording'} shows no animal; that is not counted against the other evidence")
+    if S and S["found"] and S.get("left_cells", 0) >= 3 and S["left_dist"] > cuts()["leftover"]: because.append("After removing known species and background, some animal sound is left over")
+    if S and len(S.get("heard", [])) > 1: because.append("Overlapping voices: " + ", ".join(INFO[c]["common"] for c in S["heard"]))
+    if I and I.get("count", 0) > 1: because.append(f"{I['count']} animals in the photo")
+    if why[k]: because.append("Unusual for this place or time: " + "; ".join(why[k]))
+    elif status == "known" and (elevation is not None or habitat): because.append("Elevation, time and habitat all fit")
+    # the evidence that would change the answer, found by actually removing it
+    if len(outs) == 2:
+        for n, _ in outs:
+            q, c2 = fuse([o for m, o in outs if m != n], np.array(eco)); st, kk = decide(q, 0.)
+            if (st, kk if st == "known" else 0) != (status, k if status == "known" else 0): flip.append(f"Without the {n} the answer becomes: " + (INFO[KNOWN[kk]]["common"] if st == "known" else st))
+        if not flip: flip.append("Nothing in hand: removing either the sound or the photo leaves the answer unchanged")
+    if status == "known":
+        r = KNOWN[int(np.argsort(-s)[1])]; flip.append(f"A clear view or call of {INFO[r]['common']}, the closest alternative ({s[KNOWN.index(r)]:.0%})")
+        ans = info["common"]
+    elif status == "unfamiliar":
+        lvl = f"most like the {FAMILY.get(f, f)}" if fam.max() > cuts()["family"] else f"probably {'an' if g == 'amphibian' else 'a'} {g}" if grp.max() > cuts()["group"] else "of uncertain kind"; ans = f"An animal I do not know, {lvl}"; flip.append(f"A confirmed match to {info['common']}, the nearest known species"); flip.append("A specialist's identification, which would add it to the register")
+        if S and S["found"] and S.get("guess") and S["guess"] not in {i["sci"] for i in INFO.values() if i["role"] == "known"} and "_" not in S["guess"] and " " in S["guess"]: because.append(f"Outside the known list, the closest name is {S['guess']} (a lead, not an identification)")
+        if I and I["found"] and "all_names" in brain("image") and image is not None:
+            nm = I.get("lead")
+            if nm: because.append(f"Outside the known list, the photo looks closest to {nm} (a lead, not an identification)")
+    else: a, b = [INFO[KNOWN[i]]["common"] for i in top[:2]]; ans = f"Possibly {a} or {b}, but not clearly either"; flip.append("A second recording or photo; one more look usually settles it")
+    odd = min(1., -min(eco[k], 0) / 1.6); pr = 100 * (.6 * p[K] + .2 * clash * (status == "ambiguous") + .2 * odd) if status != "known" else 100 * (.35 * odd + .15 * p[K])
+    base.update(status=status, answer=ans, species=code if status == "known" else None, scientific=info["sci"] if status == "known" else None, probability=round(float(s[k] if status == "known" else p[K] if status == "unfamiliar" else s[k]), 4), unfamiliar_probability=round(float(p[K]), 4), group=g if grp.max() > cuts()["group"] else None, family=f if fam.max() > cuts()["family"] else None,
+        candidates=[dict(code=KNOWN[i], name=INFO[KNOWN[i]]["common"], scientific=INFO[KNOWN[i]]["sci"], p=round(float(s[i]), 4)) for i in top] + [dict(code="unfamiliar", name="None of the known species", scientific="", p=round(float(p[K]), 4))], conflict=round(clash, 4), because=because, would_overturn=flip, priority=int(round(pr)))
+    base["candidates"].sort(key=lambda c: -c["p"]); return base
+
+
+def plain(o):
+    if isinstance(o, dict): return {k: plain(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple, set)): return [plain(v) for v in o]
+    if isinstance(o, np.ndarray): return np.round(o, 5).tolist()
+    if isinstance(o, np.generic): return o.item()
+    return o
+
+
+FIELDS = ["name", "status", "answer", "species", "scientific", "probability", "unfamiliar_probability", "group", "family", "conflict", "priority"]
+
+
+def folder(path, meta=None):
+    """Files that share a name stem (dawn_12.wav, dawn_12.jpg) are one observation. A metadata CSV may add elevation, hour, habitat by name."""
+    obs, info = {}, {}
+    for f in sorted(Path(path).rglob("*")):
+        k = "sound" if f.suffix.lower() in SOUND_EXT else "image" if f.suffix.lower() in IMAGE_EXT else None
+        if f.is_file() and k: key = str(f.relative_to(path).with_suffix("")); key = key if k not in obs.get(key, {}) else str(f.relative_to(path)); obs.setdefault(key, {})[k] = f
+    if meta:
+        for r in csv.DictReader(open(meta, encoding="utf-8-sig")):
+            r = {(k or "").strip().lower(): (v or "").strip() for k, v in r.items() if not isinstance(v, list)}; n = next((r[k] for k in ("name", "id", "file", "filename") if r.get(k)), ""); info[str(Path(n).with_suffix("")) if Path(n).suffix.lower() in SOUND_EXT | IMAGE_EXT else n] = {k: num(r.get(k)) for k in ("elevation", "hour")} | {"habitat": r.get("habitat") or None}
+    for n, o in obs.items(): yield plain(predict(**o, **info.get(n, {}), name=n))
+
+
+def num(v):
+    try: v = float(v); return v if np.isfinite(v) else None
+    except (TypeError, ValueError): return None
+
+
+def main():
+    a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); a.add_argument("files", nargs="*"); a.add_argument("--folder"); a.add_argument("--meta"); a.add_argument("--out"); a.add_argument("--elevation", type=float); a.add_argument("--hour", type=float); a.add_argument("--habitat"); a = a.parse_args()
+    if a.folder: rows = list(folder(a.folder, a.meta))
+    else: s = next((f for f in a.files if Path(f).suffix.lower() in SOUND_EXT), None); i = next((f for f in a.files if Path(f).suffix.lower() in IMAGE_EXT), None); rows = [plain(predict(s, i, a.elevation, a.hour, a.habitat, name=Path(s or i or "").stem))]
+    if a.out and a.out.endswith(".csv"):
+        with open(a.out, "w", newline="") as fh: w = csv.DictWriter(fh, FIELDS + ["because"], extrasaction="ignore"); w.writeheader(); [w.writerow({**r, "because": "; ".join(r["because"])}) for r in rows]
+        print(f"{len(rows)} observations written to {a.out}")
+    else:
+        t = json.dumps(rows if a.folder else rows[0], indent=1, ensure_ascii=False)
+        if a.out: Path(a.out).write_text(t)
+        else: print(t)
+
+
+if __name__ == "__main__": main()
