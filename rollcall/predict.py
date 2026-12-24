@@ -13,6 +13,7 @@ from scipy.special import expit, softmax
 from . import sound as snd, image as img, teach
 from .heads import unit, knn_novelty, conformal_p
 from .leftover import listen
+from .notes import note as field_note
 from .species import KNOWN, INFO, FAMILY, ecology
 
 ROOT = Path(__file__).parents[1]; K = len(KNOWN); SOUND_EXT = {".wav", ".mp3", ".ogg", ".flac", ".m4a", ".aac", ".opus", ".wma", ".aiff", ".aif", ".mp4", ".3gp", ".amr", ".webm"}; IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tif", ".tiff", ".gif", ".jfif"}
@@ -142,6 +143,11 @@ def decide(p, clash):
 
 
 def predict(sound=None, image=None, elevation=None, hour=None, habitat=None, media=False, name=""):
+    """The full answer for one observation, with a field note that has passed the evidence check."""
+    o = _predict(sound, image, elevation, hour, habitat, media, name); o["note"] = field_note(o); return o
+
+
+def _predict(sound=None, image=None, elevation=None, hour=None, habitat=None, media=False, name=""):
     notes, S, I = [], None, None; elevation, hour = num(elevation), num(hour); habitat = str(habitat).strip().lower() or None if habitat else None
     if elevation is not None and not -50 <= elevation <= 9000: notes.append(f"Elevation {elevation:g} m is impossible and was ignored"); elevation = None
     if hour is not None and not 0 <= hour <= 24: notes.append(f"Hour {hour:g} is impossible and was ignored"); hour = None
@@ -245,7 +251,7 @@ def main():
     if a.folder: rows = list(folder(a.folder, a.meta))
     else: s = next((f for f in a.files if Path(f).suffix.lower() in SOUND_EXT), None); i = next((f for f in a.files if Path(f).suffix.lower() in IMAGE_EXT), None); rows = [plain(predict(s, i, a.elevation, a.hour, a.habitat, name=Path(s or i or "").stem))]
     if a.out and a.out.endswith(".csv"):
-        with open(a.out, "w", newline="") as fh: w = csv.DictWriter(fh, FIELDS + ["because"], extrasaction="ignore"); w.writeheader(); [w.writerow({**r, "because": "; ".join(r["because"])}) for r in rows]
+        with open(a.out, "w", newline="") as fh: w = csv.DictWriter(fh, FIELDS + ["because", "note"], extrasaction="ignore"); w.writeheader(); [w.writerow({**r, "because": "; ".join(r["because"])}) for r in rows]
         print(f"{len(rows)} observations written to {a.out}")
     else:
         t = json.dumps(rows if a.folder else rows[0], indent=1, ensure_ascii=False)

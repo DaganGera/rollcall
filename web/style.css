@@ -56,3 +56,5 @@ select,input[type=number]{font:inherit;color:inherit;background:var(--paper);bor
 #beforeList article{display:grid;grid-template-columns:minmax(12rem,1fr) 2fr 2fr;gap:.4rem 2.4rem;padding:1.3rem 0;border-top:1px solid var(--haze)}#beforeList h3{margin:0;font-size:1.15rem;text-wrap:balance}#beforeList b{color:var(--slate);font-weight:600;font-size:.92rem}#beforeList p{margin:.2rem 0 0;max-width:52ch}.cites{display:flex;flex-wrap:wrap;gap:.1rem 1rem;font-size:.92rem}.cites a{color:var(--kurinji)}
 @media(max-width:800px){#beforeList article{grid-template-columns:1fr}}
 .wide{width:100%;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--haze);border-radius:8px;padding:.55rem .8rem}
+
+.note{max-width:62ch;font-size:1.08rem;margin:.2rem 0 1.1rem}

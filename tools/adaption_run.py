@@ -57,7 +57,8 @@ SPEC = dict(column_mapping={"prompt": "prompt", "completion": "completion"}, bra
 
 def quote():
     c = client(); L = log()
-    if not L.get("dataset"): x = c.datasets.upload_file(str(D / "drafts.csv"), name="Field notes from evidence"); c.datasets.wait_for_completion(x.dataset_id); L = log(dataset=x.dataset_id)
+    if not L.get("dataset"): x = c.datasets.upload_file(str(D / "drafts.csv"), name="Field notes from evidence"); L = log(dataset=x.dataset_id)
+    c.datasets.wait_for_completion(L["dataset"], timeout=90)
     q = c.datasets.adapt(L["dataset"], estimate=True, **SPEC); print(f"Adapting {N_TRAIN} notes would cost about {q.estimated_credits_consumed} credits and take {q.estimated_minutes} minutes"); log(quoted_credits=q.estimated_credits_consumed)
 
 

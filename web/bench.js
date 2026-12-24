@@ -19,7 +19,7 @@
   const DOT = { known: "dot", unfamiliar: "dot fix", ambiguous: "dot ghost", noise: "dot hollow", unreadable: "dot hollow" }, WORD = { known: "Known species", unfamiliar: "Unfamiliar", ambiguous: "Not sure enough to say", noise: "No animal found", unreadable: "Nothing usable" };
   const li = a => a.length ? `<ul>${a.map(x => `<li>${x}</li>`).join("")}</ul>` : "";
   function draw(r) {
-    const s = r.sound, m = r.image; $("#answer").innerHTML = `<div class="status"><i class="${DOT[r.status]}"></i>${WORD[r.status]}</div><p class="verdict">${r.answer}</p>
+    const s = r.sound, m = r.image; $("#answer").innerHTML = `<div class="status"><i class="${DOT[r.status]}"></i>${WORD[r.status]}</div><p class="verdict">${r.answer}</p>${r.note ? `<p class="note">${r.note.replace(/[<&]/g, "")}</p>` : ""}
     <div class="bars">${r.candidates.slice(0, 4).map(c => `<div class="bar"><span>${c.name}</span><div class="b"><i style="width:${c.p * 100}%"></i></div><span>${pct(c.p)}</span></div>`).join("")}</div>
     ${s?.spectrogram ? `<h3>Sound</h3><div class="specWrap"><canvas id="spec"></canvas></div><ul class="key">${s.leftover?.cells ? `<li><i class="dot ghost"></i>Outlined: animal sound no known species explains</li>` : r.status === "known" ? `<li>No clear animal sound is left unexplained.</li>` : ""}</ul><div class="players">${Object.entries(s.audio || {}).map(([k, v]) => `<button class="chip" data-play="${v}">Play ${k}</button>`).join("")}</div>` : ""}
     ${m?.preview ? `<h3>Photo</h3><div class="photo"><img src="${m.preview}" alt="Submitted photo">${m.boxes.map(b => `<span class="box" style="left:${b[0] * 100}%;top:${b[1] * 100}%;width:${(b[2] - b[0]) * 100}%;height:${(b[3] - b[1]) * 100}%"></span>`).join("")}</div>` : ""}
@@ -30,7 +30,7 @@
   }
   async function send(url, f) { const r = await fetch(url, { method: "POST", body: f }), j = await r.json(); if (!r.ok) throw Error(j.detail || r.status); return j }
   function teachBox(r) {
-    const d = document.createElement("form"); d.className = "teach"; const v = document.querySelector("#answer .verdict"); v.after(d);
+    const d = document.createElement("form"); d.className = "teach"; const v = document.querySelector("#answer .note") || document.querySelector("#answer .verdict"); v.after(d);
     d.innerHTML = r.taught ? `<button class="chip">Forget ${r.answer.replace(/[<&]/g, "")}</button><span></span>` : `<label for="nm">Do you know this animal?</label><input id="nm" maxlength="60" placeholder="Its name" autocomplete="off"><button class="chip">Teach it</button><span role="status"></span>`;
     d.onsubmit = async e => { e.preventDefault(); const f = new FormData(), say = d.querySelector("span"); try { if (r.taught) { f.append("name", r.answer); await send("/api/forget", f) } else { const n = $("#nm").value.trim(); if (!n) { say.textContent = "Type a name first."; return } f.append("name", n); if (sample) f.append("sample", sample); if (files.sound && !breaks.has("nosound")) f.append("sound", files.sound); if (files.image && !breaks.has("noimage")) f.append("image", files.image); say.textContent = "Learning from this example."; await send("/api/teach", f) } known(); go() } catch (x) { say.textContent = x.message } };
   }
