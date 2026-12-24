@@ -34,9 +34,9 @@ def one(a):
     return roc_auc_score(z, p), log_loss(z, p), brier_score_loss(z, p), e, sa
 if __name__ == "__main__":
     t = time.time(); base = dict(); V = {"full": {}, "no roll call": dict(roll_call=False), "no unlabelled": dict(unlabelled=False), "no scores": dict(use_scores=False)}
-    if len(sys.argv) > 1 and sys.argv[1] == "tune": V = {f"hp{h} u{u} ll{l} ls{s}": dict(health_prior=h, u_weight=u, lam_look=l, lam_site=s) for h, u, l, s in [(.85, .5, 2, 2), (.85, .5, 2, 1), (.85, .5, 2, .4), (.75, .5, 2, 1), (.85, 1., 2, 1), (.75, 1., 2, .4)]}
-    K = ["clean", "muted"] if "tune" in sys.argv else ["clean", "muted", "partly muted", "high notes lost", "slow decay", "false alarms", "firmware unlogged", "firmware unknown"]; seeds = (0,) if "quick" in sys.argv or "tune" in sys.argv else (0, 1)
+    if len(sys.argv) > 1 and sys.argv[1] == "tune": V = {f"ls{s} hp{h}": dict(lam_site=s, health_prior=h) for s in (1., 2.) for h in (.75, .85)}
+    K = ["clean"] if "tune" in sys.argv else ["clean", "muted", "partly muted", "high notes lost", "slow decay", "false alarms", "firmware unlogged", "firmware unknown"]; seeds = (0,) if "quick" in sys.argv else (0, 1)
     J = [(k, v, kw, s) for k in K for v, kw in V.items() if k in ("clean", "muted") or v in ("full", "no roll call") for s in seeds]
-    with ProcessPoolExecutor(6) as ex: R = list(ex.map(one, [(k, kw, s) for k, v, kw, s in J]))
+    with ProcessPoolExecutor(10) as ex: R = list(ex.map(one, [(k, kw, s) for k, v, kw, s in J]))
     T = pd.DataFrame([(k, v, *r) for (k, v, _, _), r in zip(J, R)], columns=["condition", "model", "auc", "logloss", "brier", "trend_error", "finds_fault_auc"]).groupby(["condition", "model"], sort=False).mean().round(4); print(T.to_string()); print(round(time.time() - t), "s")
     if "tune" not in sys.argv: T.to_csv(ROOT / "outputs/bench_ghost.csv")
