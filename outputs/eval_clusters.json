@@ -1,0 +1,12 @@
+{
+ "sound": {
+  "observations": 220,
+  "groups": 7,
+  "grouped": 0.836,
+  "purity": 0.856,
+  "adjusted_rand": 0.465,
+  "nmi": 0.586,
+  "groups_marked_artefact": 2,
+  "artefact_groups_that_really_are": 1
+ }
+}

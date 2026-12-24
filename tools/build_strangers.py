@@ -5,7 +5,7 @@ import numpy as np, pandas as pd
 from sklearn.metrics import adjusted_rand_score, normalized_mutual_info_score
 from rollcall.clusters import group, flat, audit
 from rollcall.heads import unit
-from rollcall.predict import brain, cuts, sound_evidence, image_evidence, K, KNOWN, FM, GM, FAMS, GROUPS
+from rollcall.predict import plain, brain, cuts, sound_evidence, image_evidence, K, KNOWN, FM, GM, FAMS, GROUPS
 from rollcall.species import INFO, SPECIES, FAMILY
 ROOT = Path(__file__).parents[1]; RAW = ROOT / "data/raw"; rng = np.random.default_rng(0); points, clusters, R = [], [], {}
 def pretty(c): return INFO[c]["common"] if c in INFO else c.replace("cct_", "").replace("_", " ").capitalize()
@@ -23,4 +23,4 @@ X, S, N, A, code, who = (np.array(v) for v in zip(*rows)); flag = (N > cuts()["u
 if both:
     z = np.load(RAW / "image_emb.npz"); M = pd.read_csv(RAW / "image_manifest.csv"); k = np.where(z["kind"] == "clean")[0]; i = z["idx"][k]; e = image_evidence(z["emb"][k].astype(np.float32), brain("image")); sp, code, who, d = M.split.to_numpy()[i], M.code.to_numpy()[i].astype(str), M.by.astype(str).to_numpy()[i], z["det"][k, 0]; c = np.isin(sp, ["test", "stranger"]) & ((e["strange"] > cuts()["unfamiliar"]) | (d < cuts()["detector"])); em = np.where(c & (code == "empty"))[0]; c[rng.permutation(em)[60:]] = False; run("photo", z["emb"][k][c].astype(np.float32), code[c], who[c], np.clip(d[c] * 1.6, 0, 1), e["species"][c], .53, 1)
 t = sum(v["observations"] for v in R.values()); art = sum(c["artefact"] for c in clusters); note = f"{t} held-out observations that the system would not name, sorted by likeness alone. {len(clusters)} recurring patterns emerged" + (f"; {art} of them turned out to be equipment, weather or empty frames and are greyed out." if art else ".") + (" Sounds are on the left, photos on the right." if both else ""); order = sorted(clusters, key=lambda c: (c["artefact"], -c["size"]))
-(ROOT / "outputs/strangers.json").write_text(json.dumps(dict(note=note, points=points, clusters=clusters, ranked=order))); (ROOT / "outputs/eval_clusters.json").write_text(json.dumps(R, indent=1)); print(json.dumps(R, indent=1)); print(note); [print(c["id"] + 1, c["title"], "|", c["detail"]) for c in order]
+(ROOT / "outputs/strangers.json").write_text(json.dumps(plain(dict(note=note, points=points, clusters=clusters, ranked=order)))); (ROOT / "outputs/eval_clusters.json").write_text(json.dumps(plain(R), indent=1)); print(json.dumps(plain(R), indent=1)); print(note); [print(c["id"] + 1, c["title"], "|", c["detail"]) for c in order]
