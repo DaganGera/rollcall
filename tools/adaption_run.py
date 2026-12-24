@@ -12,6 +12,7 @@ import csv, json, os, sys; from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parents[1]))
 ROOT = Path(__file__).parents[1]; D = ROOT / "data/adaption"; LOG = ROOT / "outputs/adaption.json"; N_TRAIN, N_TEST = 1600, 300
 BLUEPRINT = "You write to forest rangers in the Nilgiris. Plain words, short sentences, two to five of them. Say what the animal probably is and how sure the system is, give the strongest reason, then say what to do next. Every number and species name must be copied from the evidence. Never add facts from elsewhere, never turn doubt into certainty, and never treat silence as proof of absence. No headings, no lists."
+MODEL = "Qwen/Qwen3.5-2B"          # small enough to run on a field laptop
 RUBRIC = "Score 0 to 10. 10: every number and species name in the note appears in the evidence, the doubt in the evidence is kept, and a ranger would know what to do next. Take off 5 for any invented number, species or fact, 5 for stating doubt as certainty, 3 if there is no useful next step, 2 if it is hard to read."
 
 
@@ -93,9 +94,9 @@ def grade():
 def train():
     c = client(); L = log()
     if not L.get("clean_dataset"): x = c.datasets.upload_file(str(D / "clean.csv"), name="Field notes, checked", processing_mode="raw", column_mapping={"prompt": "prompt", "completion": "completion"}); c.datasets.wait_for_completion(x.dataset_id); L = log(clean_dataset=x.dataset_id)
-    h = c.autoscientist.recommend_hyperparams(dataset_id=L["clean_dataset"], model="Qwen/Qwen3.5-4B"); print(h)
+    h = c.autoscientist.recommend_hyperparams(dataset_id=L["clean_dataset"], model=MODEL); print(h)
     if "yes" not in sys.argv: sys.exit("Check the cost of training in the Adaption app, then run: train yes")
-    if not L.get("training"): L = log(training=c.autoscientist.create(dataset_id=L["clean_dataset"], model="Qwen/Qwen3.5-4B", max_iterations=1).id)
+    if not L.get("training"): L = log(training=c.autoscientist.create(dataset_id=L["clean_dataset"], model=MODEL, max_iterations=1).id)
     print("Training started:", L["training"])
 
 

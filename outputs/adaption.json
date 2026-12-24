@@ -3,5 +3,36 @@
  "test_rows": 300,
  "dataset": "4935159a-9b0e-4bc8-a1a5-8b06d12108f6",
  "quoted_credits": 16.0,
- "run": "dataset-525261a5-b6b0-4aff-99ad-0e9c64553ee9-1798089708996"
+ "run": "dataset-525261a5-b6b0-4aff-99ad-0e9c64553ee9-1798089708996",
+ "adapted": 1600,
+ "passed_evidence_check": 1565,
+ "rejected_for": {
+  "claims too much": 20,
+  "states doubt as fact": 5,
+  "urges a visit the evidence does not": 8,
+  "hides that sound and photo disagree": 2
+ },
+ "adaption_quality": {
+  "grade_before": "D",
+  "grade_after": "B",
+  "score_before": 5.0,
+  "score_after": 8.4,
+  "percentile_after": 19.2,
+  "improvement_percent": 68.0
+ },
+ "rubric": "67e0024d-bf75-4959-a068-e9bc2d495d8c",
+ "rubric_result": {
+  "status": "running",
+  "before": null,
+  "after": null,
+  "rows": null
+ },
+ "clean_dataset": "de76b2d5-a2e4-40d1-bbc8-78396f887a8e",
+ "training": "3d33c4bd-87d8-4b01-b1c2-0b213c44ee99",
+ "phrase_book": {
+  "notes": 767,
+  "kinds": 313,
+  "held_out": 300,
+  "held_out_with_adaption_wording": 0.643
+ }
 }

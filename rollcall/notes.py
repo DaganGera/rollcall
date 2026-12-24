@@ -7,6 +7,7 @@ from pathlib import Path
 from .species import INFO
 ASK = "Write a field note for a forest ranger from this evidence. Two to five short sentences: what it probably is and how sure we are, why, and what to do next. Use only what the evidence says."
 STATE = {"known": "known species", "unfamiliar": "unfamiliar animal, not on the known list", "ambiguous": "not sure enough to name", "noise": "no animal found", "unreadable": "nothing usable"}
+REASONS = {r"agree independently|\bagree\b": "agree independently", "disagree|conflict": "disagree", "left over|leftover": "left over", r"overlap|voices": "overlapping", "unusual|usually active": "unusual", r"\bdark\b": "dark", r"\bblur(red|ry)": "blur", "overload|clipped": "overload|clipped", "padded|short clip": "padded", "outline": "outline", "silent": "silent", r"\bfit\b": r"\bfit\b", "two (different )?animals": "two (different )?animals", "animals in the photo": "animals in the photo"}
 DOUBT = re.compile(r"\b(not|no|un\w+|possibly|perhaps|may|might|could|either|probably|doubt|cannot|without)\b", re.I)
 SURE = re.compile(r"(?<!not )(?<!be )(?<!un)\b(confirmed|definitely|certainly|undoubtedly|without doubt|proven|identified as)\b", re.I)
 
@@ -44,6 +45,10 @@ def check(note, ev):
             if s not in e: bad.append(f"species not in the evidence: {s}")
     if "known species" in status and "answer: " in e and (a := re.search(r"answer: (.+)", e)[1].strip()) not in low: bad.append(f"does not name the answer: {a}")
     if "status: known species" not in status and not DOUBT.search(n): bad.append("states doubt as fact")
+    bad += [f"wrong scale: out of {x}" for x in re.findall(r"\bout of (\d+)", n) if x != "100"]
+    bad += [f"reason not in the evidence: {k}" for k, v in REASONS.items() if re.search(k, low) and not re.search(v, e)]
+    if "sound and photo disagree" in e and not re.search(r"disagree|differ|conflict|two animals|while|but|however|although", low): bad.append("hides that sound and photo disagree")
+    if (p := re.search(r"priority for a visit: (\d+)", e)) and int(p[1]) < 50 and re.search(r"visit (it |the site |this site )?(soon|now|immediately|urgently)|go (check|visit)|\burgent(ly)?\b", re.sub(r"no (special |urgent )?visit|not urgent", "", low)): bad.append("urges a visit the evidence does not")
     if (m := SURE.search(n)): bad.append(f"claims too much: {m[0]}")
     return bad
 
@@ -62,19 +67,24 @@ def slots(ev):
     if m := re.search(r"priority for a visit: (\d+)", ev, re.I): S["priority"] = m[1]
     kinds = tuple(re.sub(r"\(.*?\)|says .*|: .*|looks closest.*|closest name.*|\d+", "", w).strip() for w in why.split("; ") if w); p = float(S.get("p1", 0)); top = S.get("name1")
     shape = (F.get("Status", ""), kinds, re.sub(r"\d+(\.\d+)?", "#", F.get("Problems with the input", "")), sum(p >= x for x in (50, 70, 85, 95)), float(S.get("priority", 0)) >= 50, re.sub(r"most like .*|probably .*", "", S["answer"]) if "do not know" in S["answer"] else "", S.get("sound") == top, S.get("photo") == top)
-    return S, "|".join(map(str, shape))
+    loose = (shape[0], "sound" in " ".join(kinds).lower(), "photo" in " ".join(kinds).lower(), *shape[3:])
+    return S, "|".join(map(str, shape)), "~" + "|".join(map(str, loose))
 
 
 def pattern(note, ev):
     """Turn an approved note into a pattern with its names and numbers taken out. None when a part could be read two ways."""
-    S, shape = slots(ev); t = " ".join(note.split()); num = {}
+    S, shape, _ = slots(ev); t = " ".join(note.split()); num = {}
     for k, v in S.items():
         if k[0] == "p" and v.isdigit(): num.setdefault(v, []).append(k)
     for k in ("answer", "sound", "photo", "name1", "name2", "name3"):
         if S.get(k) and S[k] != "None of the known species": t = re.sub(rf"\b{re.escape(S[k])}\b", "{" + k + "}", t, flags=re.I)
     bad = []
     def put(m):
-        ks = num.get(m[0], [])
+        ks = num.get(m[0], []); before = t[max(0, m.start() - 70):m.start()].lower()
+        if re.search(r"out of $", before) and m[0] == "100": return m[0]
+        if len(ks) > 1:                     # the same number twice in the evidence: the nearest word says which is meant
+            at = {k: before.rfind(w) for k, w in (("p_sound", "sound"), ("p_photo", "photo"), ("priority", "priority")) if k in ks}; k = max(at, key=at.get) if at else None
+            ks = [k] if k and at[k] >= 0 else ["p1"] if "p1" in ks else ks
         if len(ks) != 1: bad.append(m[0]); return m[0]
         return "{" + ks[0] + "}"
     t = re.sub(r"(?<![{\w])\d+(?:\.\d+)?", put, t); rest = re.sub(r"\{\w+\}", "", t).lower()
@@ -85,12 +95,17 @@ def pattern(note, ev):
 def _book(): f = Path(__file__).parents[1] / "models/phrases.json"; return json.loads(f.read_text()) if f.exists() else {}
 
 
-def note(o):
-    """A note in the wording Adaption improved, filled in from this evidence and checked against it. If none fits, the plain one."""
-    ev = evidence(o); S, shape = slots(ev)
-    for t in _book().get(shape, []):
+def fill(book, ev):
+    """The first pattern for this kind of case whose filled-in note passes the check, or None."""
+    S, shape, loose = slots(ev)
+    for t in book.get(shape, []) + book.get(loose, []):
+        if any("{" + k + "}" in t and S.get(k) == "None of the known species" for k in ("name1", "name2", "name3")): continue
         try: n = t.format(**S)
         except (KeyError, IndexError, ValueError): continue
-        n = re.sub(r"(^|[.!?] )([a-z])", lambda m: m[1] + m[2].upper(), n)
+        n = re.sub(r"(^|[.!?] )([a-z])", lambda m: m[1] + m[2].upper(), n); n = re.sub(r"\b([Aa])n? (?=[A-Z])", lambda m: m[1] + ("n " if n[m.end()] in "AEIO" else " "), n); n = re.sub(r"(?<=[a-z,] )An (?=animal I)", "an ", n)
         if not check(n, ev): return n
-    return write(o)
+
+
+def note(o):
+    """A note in the wording Adaption improved, filled in from this evidence and checked against it. If none fits, the plain one."""
+    return fill(_book(), evidence(o)) or write(o)
