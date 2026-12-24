@@ -26,7 +26,7 @@ def read(src, max_seconds=300):
     except Exception:
         try:
             with tempfile.NamedTemporaryFile() as f:      # phone formats keep their index at the end, so a pipe will not do
-                f.write(raw); f.flush(); q = subprocess.run(["ffmpeg", "-v", "quiet", "-i", f.name, "-t", str(max_seconds), "-vn", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, timeout=60)
+                f.write(raw); f.flush(); q = subprocess.run(["ffmpeg", "-v", "quiet", "-protocol_whitelist", "file", "-i", f.name, "-t", str(max_seconds), "-vn", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, timeout=60)
             x, sr = np.frombuffer(q.stdout, np.float32)[:, None], SR
         except Exception: return None, ["file could not be decoded as audio"]
     if x.size == 0: return None, ["file could not be decoded as audio"]

@@ -2,11 +2,16 @@
 
 The examples are remembered as embeddings. A later observation gets the taught name if it is closer to them than the known species can explain."""
 import json, re, threading
+from contextvars import ContextVar
 from functools import lru_cache
 from pathlib import Path
 import numpy as np
 from .heads import unit
 ROOT = Path(__file__).parents[1]; STORE = ROOT / "data/taught.npz"; _lock = threading.Lock()
+VISITOR = ContextVar("visitor", default="")   # set on the public site, so one visitor's names never reach another
+
+
+def store(): return STORE.with_name(f"taught_{VISITOR.get()}.npz") if VISITOR.get() else STORE
 
 
 def features(Q, E, bank):
@@ -19,16 +24,17 @@ def rule(): return dict(np.load(ROOT / "models/teach.npz"))
 
 
 def load():
-    if not STORE.exists(): return {}
-    z = np.load(STORE, allow_pickle=False); out = {}
+    p = store()
+    if not p.exists(): return {}
+    z = np.load(p, allow_pickle=False); out = {}
     for n, k, d, e in zip(z["name"], z["kind"], z["dim"], z["emb"]): out.setdefault(str(n), {}).setdefault(str(k), []).append(e[:d])
     return out
 
 
 def save(T):
-    r = [(n, k, len(e), np.pad(e, (0, 1536 - len(e)))) for n, v in T.items() for k, es in v.items() for e in es]; STORE.parent.mkdir(exist_ok=True)
-    if not r: STORE.unlink(missing_ok=True); return
-    a, b, c, d = zip(*r); np.savez(STORE, name=np.array(a), kind=np.array(b), dim=np.array(c), emb=np.array(d, np.float32))
+    r = [(n, k, len(e), np.pad(e, (0, 1536 - len(e)))) for n, v in T.items() for k, es in v.items() for e in es]; p = store(); p.parent.mkdir(exist_ok=True)
+    if not r: p.unlink(missing_ok=True); return
+    a, b, c, d = zip(*r); np.savez(p, name=np.array(a), kind=np.array(b), dim=np.array(c), emb=np.array(d, np.float32))
 
 
 def teach(name, kind, emb):

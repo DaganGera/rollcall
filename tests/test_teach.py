@@ -1,4 +1,5 @@
 import io
+import numpy as np
 import pytest
 from PIL import Image
 from fastapi.testclient import TestClient
@@ -31,3 +32,9 @@ def test_nothing_to_learn_from_an_empty_photo():
 
 
 def test_markup_in_a_name_is_removed(): assert "<" not in C.post("/api/teach", data=dict(name="<b>Hornbill</b>", sample="hornbill")).json()["name"]
+
+
+def test_visitors_do_not_share_names(tmp_path, monkeypatch):
+    monkeypatch.setattr(teach, "STORE", tmp_path / "taught.npz"); e = np.ones(8, np.float32); t = teach.VISITOR.set("a" * 32); teach.teach("Civet", "photo", e); assert "Civet" in teach.load()
+    teach.VISITOR.set("b" * 32); assert teach.load() == {}
+    teach.VISITOR.reset(t); assert teach.load() == {}

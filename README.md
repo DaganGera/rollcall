@@ -4,6 +4,8 @@ A teacher calling names knows two kinds of silence: the pupil is absent, or the 
 
 It listens to recordings and looks at camera-trap photos from the Nilgiris, names the species it knows, says so when it meets one it does not, and works out which "disappearances" are real and which are only a failing microphone.
 
+**[Open the live demo](https://marcbenjames007--rollcall.us-east.modal.run)**. It sleeps when nobody is using it, so the first page can take a few seconds.
+
 ![The dashboard opens on four hills that move with real recordings. The Nilgiri laughingthrush has been silenced, so its hill is flat, and the page explains that the sensor still works](docs/opening.jpg)
 
 Each hill moves with a real recording. Tap one to silence it and the others vouch for the sensor. Silence all four and the sensor is the suspect.
@@ -69,6 +71,8 @@ python -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
 python tools/get_models.py
 python -m rollcall.server                 # dashboard at http://127.0.0.1:8791, API docs at /docs
 ```
+
+The public demo is the same app on [Modal](https://modal.com): `modal deploy deploy/modal_app.py`. There, each visitor's taught names are kept apart from everyone else's and are forgotten when the site sleeps.
 
 Score a folder of test files. Files that share a name (`dawn_12.wav`, `dawn_12.jpg`) are treated as one observation:
 
