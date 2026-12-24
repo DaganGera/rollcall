@@ -13,7 +13,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 from rollcall.heads import unit, adam_linear, knn_novelty, fit_temperature, conformal_p, benjamini_hochberg
 from rollcall.leftover import fit_cells, listen
-from rollcall.predict import signals, strangeness, presence, K, FM, GM
+from rollcall.predict import signals, strangeness, presence, rival, K, FM, GM
 from rollcall.species import SPECIES, KNOWN, STRANGERS
 ROOT = Path(__file__).parents[1]; RAW = ROOT / "data/raw"; NAMES = ["low top probability", "small margin", "entropy", "nearest neighbour", "8 neighbours", "leftover"]; R = {}
 def auc(a, b): return round(float(roc_auc_score(np.r_[np.ones(len(a)), np.zeros(len(b))], np.r_[a, b])), 4)
@@ -44,14 +44,17 @@ def sound():
 
 def image():
     z = np.load(RAW / "image_emb.npz"); s = np.load(RAW / "image_stage1.npz"); nm = np.load(RAW / "image_names.npz"); from rollcall.species import INFO
-    y, sp, U, kind = s["y"], s["sp"], s["U"], z["kind"]; T_ = unit(nm["emb"].astype(np.float32)); names = nm["names"].tolist(); own = T_[[names.index(INFO[c]["sci"]) for c in KNOWN]]; best = str(s["best"]); zs, den = "names" in best, "denoiser" in best; X = np.hstack([U * 20, U @ own.T * 20]) if zs else (unit(U @ s["D"]) if den else U) * 20; tr = (sp == "train") & (y >= 0); Y = np.eye(K, dtype=np.float32)[np.maximum(y, 0)]; e = np.where((sp == "cal") & (y >= 0))[0]
+    y, sp, U, kind = s["y"], s["sp"], s["U"], z["kind"]; T_ = unit(nm["emb"].astype(np.float32)); names = nm["names"].tolist(); ix = np.array([names.index(INFO[c]["sci"]) for c in KNOWN]); own = T_[ix]; NAMES[5] = "rival species name"; hidden_names = np.isin(names, [INFO[c]["sci"] for c in STRANGERS])
+    def listed(j): m = np.zeros(len(names), bool); m[ix[j]] = True; return m
+    best = str(s["best"]); zs, den = "names" in best, "denoiser" in best; X = np.hstack([U * 20, U @ own.T * 20]) if zs else (unit(U @ s["D"]) if den else U) * 20; tr = (sp == "train") & (y >= 0); Y = np.eye(K, dtype=np.float32)[np.maximum(y, 0)]; e = np.where((sp == "cal") & (y >= 0))[0]
     def fold(k):
-        hid = np.isin(np.arange(K), ORDER[k::FOLDS]); t = tr & ~hid[np.maximum(y, 0)]; keep = np.r_[np.ones(U.shape[1], bool), ~hid] if zs else np.ones(X.shape[1], bool); W, b = adam_linear(X[t][:, keep], Y[t], epochs=10, l2=2e-4); z_ = X[e][:, keep] @ W + b; z_[:, hid] = -30; return signals(softmax(z_, 1), U[e], U[t & (kind == "clean")]), hid[y[e]]
+        hid = np.isin(np.arange(K), ORDER[k::FOLDS]); t = tr & ~hid[np.maximum(y, 0)]; keep = np.r_[np.ones(U.shape[1], bool), ~hid] if zs else np.ones(X.shape[1], bool); W, b = adam_linear(X[t][:, keep], Y[t], epochs=10, l2=2e-4); z_ = X[e][:, keep] @ W + b; z_[:, hid] = -30; return signals(softmax(z_, 1), U[e], U[t & (kind == "clean")], [rival(U[e], T_, listed(~hid))]), hid[y[e]]
     with ThreadPoolExecutor(3) as ex: o = list(ex.map(fold, range(FOLDS)))
-    B = scorer(np.concatenate([a for a, _ in o]), np.concatenate([b for _, b in o])); Zc = X @ s["W"] + s["b"]; ca = (sp == "cal") & (y >= 0); t = fit_temperature(Zc[ca], y[ca]); P = softmax(Zc / t, 1); R["temperature"] = t; B.update(D=s["D"], W=s["W"], b=s["b"], den=den, zs=zs, T=t, names=own, bank=U[tr & (kind == "clean")], all_names=T_.astype(np.float16), all_labels=np.array(names), all_groups=nm["group"]); F = signals(P, U, B["bank"])
+    B = scorer(np.concatenate([a for a, _ in o]), np.concatenate([b for _, b in o])); Zc = X @ s["W"] + s["b"]; ca = (sp == "cal") & (y >= 0); t = fit_temperature(Zc[ca], y[ca]); P = softmax(Zc / t, 1); R["temperature"] = t; B.update(D=s["D"], W=s["W"], b=s["b"], den=den, zs=zs, T=t, names=own, bank=U[tr & (kind == "clean")], all_names=T_.astype(np.float16), all_labels=np.array(names), all_groups=nm["group"]); B["listed"] = listed(np.ones(K, bool)); F = signals(P, U, B["bank"], [rival(U, T_, B["listed"])]); F2 = F.copy(); F2[:, 5] = rival(U, T_[~hidden_names], B["listed"][~hidden_names]); N2 = strangeness(F2, B)
     import pandas as pd; M = pd.read_csv(RAW / "image_manifest.csv"); code = M.code.to_numpy()[z["idx"]]; d = np.clip(z["det"][:, 0].astype(float), .005, .995); ld = np.log(d / (1 - d)); cam = np.isin(code, ["cct_coyote", "cct_raccoon", "cct_deer"]); emp = code == "empty"; g = np.where(tr, 0, np.where(cam, 1, np.where(emp & (sp == "train"), 2, -1))); u = g >= 0; w = np.array([1., 1., 2.])[g[u]] / np.bincount(g[u])[g[u]]; w = w / w.mean()
     m = LogisticRegression(C=.3, max_iter=3000).fit(np.hstack([U[u] * 10, ld[u, None]]), g[u] < 2, sample_weight=w); B.update(pW=m.coef_[0][:-1].astype(np.float32), pd=m.coef_[0][-1], pb=m.intercept_[0]); pr = presence(U, d, B); R["present cut"] = round(float(np.quantile(pr[emp & (sp == "cal")], .93)), 4); new = np.isin(code, ["cct_opossum", "cct_bobcat", "cct_skunk", "cct_rabbit"])
     for k in ("clean", "night", "blur", "blocked"): q = kind == k; e_ = pr[emp & (sp == "test") & q]; R[f"animal present vs empty AUC, {k}"] = dict(known=auc(pr[(sp == "test") & (y >= 0) & q], e_), new_trail_camera_animals=auc(pr[new & q], e_), detector_alone_on_known=auc(d[(sp == "test") & (y >= 0) & q], e_ * 0 + d[emp & (sp == "test") & q]))
+    cl = kind == "clean"; R["stranger vs known AUC if the name list lacked the hidden species"] = auc(N2[cl & (sp == "stranger") & np.isin(code, STRANGERS)], N2[cl & (sp == "test") & (y >= 0)])
     finish("image", B, F, y, sp, kind == "clean", P, [np.concatenate(v) for v in zip(*o)], np.isin(code, STRANGERS))
 
 

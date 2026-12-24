@@ -38,6 +38,11 @@ def signals(P, E, bank, extra=None):
     return np.stack(f + (extra or []), 1).astype(np.float64)
 
 
+def rival(U, names, known):
+    """Does the name of some species outside the list fit the photo better than every name on it?"""
+    s = U @ names.T; return s[:, ~known].max(1) - s[:, known].max(1)
+
+
 def strangeness(F, B): return expit(((F - B["nov_mu"]) / B["nov_sd"]) @ B["nov_w"] + B["nov_b"])
 
 
@@ -48,7 +53,7 @@ def sound_evidence(E, C, L, B):
 
 
 def image_evidence(E, B):
-    U = unit(E); Z = U @ B["names"].T; X = np.hstack([U * 20, Z * 20]) if B["zs"] else (unit(U @ B["D"]) if B["den"] else U) * 20; P = softmax((X @ B["W"] + B["b"]) / float(B["T"]), 1); return dict(species=P, strange=strangeness(signals(P, U, B["bank"]), B), emb=U)
+    U = unit(E); Z = U @ B["names"].T; X = np.hstack([U * 20, Z * 20]) if B["zs"] else (unit(U @ B["D"]) if B["den"] else U) * 20; P = softmax((X @ B["W"] + B["b"]) / float(B["T"]), 1); return dict(species=P, strange=strangeness(signals(P, U, B["bank"], [rival(U, B["all_names"].astype(np.float32), B["listed"])]), B), emb=U)
 
 
 def presence(U, det, B):

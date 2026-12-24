@@ -1,34 +1,36 @@
 {
  "temperature": 1.004700672182783,
- "present cut": 0.6492,
+ "present cut": 0.6544,
  "animal present vs empty AUC, clean": {
-  "known": 0.9967,
-  "new_trail_camera_animals": 0.8809,
+  "known": 0.9968,
+  "new_trail_camera_animals": 0.881,
   "detector_alone_on_known": 0.8646
  },
  "animal present vs empty AUC, night": {
-  "known": 0.9865,
+  "known": 0.9864,
   "new_trail_camera_animals": 0.7791,
   "detector_alone_on_known": 0.7634
  },
  "animal present vs empty AUC, blur": {
   "known": 0.9939,
-  "new_trail_camera_animals": 0.6516,
+  "new_trail_camera_animals": 0.6515,
   "detector_alone_on_known": 0.1929
  },
  "animal present vs empty AUC, blocked": {
   "known": 0.9934,
-  "new_trail_camera_animals": 0.7963,
+  "new_trail_camera_animals": 0.7965,
   "detector_alone_on_known": 0.5861
  },
+ "stranger vs known AUC if the name list lacked the hidden species": 0.9341,
  "single signals, stranger vs known AUC": {
   "low top probability": 0.8808,
   "small margin": 0.8781,
   "entropy": 0.8834,
   "nearest neighbour": 0.9384,
-  "8 neighbours": 0.9353
+  "8 neighbours": 0.9353,
+  "rival species name": 0.981
  },
- "combined, stranger vs known AUC": 0.9258,
- "strangers flagged at 10% false-discovery target": 0.0835,
- "actual false-discovery rate": 0.036
+ "combined, stranger vs known AUC": 0.9808,
+ "strangers flagged at 10% false-discovery target": 0.8673,
+ "actual false-discovery rate": 0.0439
 }
