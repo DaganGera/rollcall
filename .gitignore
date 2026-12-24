@@ -13,3 +13,5 @@ data/taught.npz
 data/raw2/
 models/all_names.npz
 data/raw_first/
+data/adaption/
+.env
