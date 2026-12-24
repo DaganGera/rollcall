@@ -57,3 +57,8 @@ def test_the_heading_leads_with_the_best_name_and_the_answer_keeps_the_doubt():
 
 def test_a_weak_match_gets_a_kind_not_a_name():
     A = [dict(status="unfamiliar")]; label(A, [("Buceros bicornis", .3, "bird")], [np.r_[np.where(np.array([INFO[c]["group"] == "bird" for c in KNOWN]), .02, 0.), .5]]); assert A[0]["label"] == "Bird" and "closest" not in A[0]
+
+
+def test_a_less_clear_animal_takes_the_name_of_the_clear_one_beside_it():
+    A = [dict(status="unfamiliar") for _ in range(3)]; o = np.full(len(KNOWN) + 1, .01); near = [("Semnopithecus entellus", .8, "mammal"), ("Macaca radiata", .3, "mammal"), ("Macaca radiata", .3, "mammal")]
+    label(A, near, [o] * 3, [[], ["Macaca radiata", "Semnopithecus entellus"], ["Macaca radiata"]]); assert A[0]["label"] == A[1]["label"] and "langur" in A[1]["label"] and A[1]["match"] is None and "langur" not in A[2]["label"]

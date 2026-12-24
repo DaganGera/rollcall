@@ -193,12 +193,14 @@ def doubt(U, strange, B):
 KIND = {"bird": "Bird", "mammal": "Mammal", "amphibian": "Frog or toad"}
 
 
-def label(A, near, each):
+def label(A, near, each, runners=None):
     """What to write on each animal in a photo. A taught species keeps its name; any other gets its closest name when that name wins clearly (right 86 times in 100, tools/eval_leads.py), and otherwise its kind.
+    An animal that is less clear takes the name of a clear one beside it when that name is among its own first five (runners): troops and herds stay together.
     status and p are untouched: the name is a best match, not an identification."""
     taught = {i["sci"] for i in INFO.values() if i["role"] == "known"}; near = [(RENAMED.get(n, n), q, kin) for n, q, kin in near]; clear = {n for (n, q, _), a in zip(near, A) if a["status"] != "known" and q > .5 and n not in taught}
-    for a, (n, q, kin), o in zip(A, near, each):
+    for a, (n, q, kin), o, more in zip(A, near, each, runners or [[]] * len(A)):
         if a["status"] == "known": continue
+        if q <= .5 and n not in clear: n = next((m for m in (RENAMED.get(m, m) for m in more) if m in clear), n)
         g = o[:K] @ GM; g = GROUPS[int(g.argmax())] if g.max() > .6 * max(o[:K].sum(), 1e-9) else None
         if n in clear: a["label"] = spoken(n)[0].upper() + spoken(n)[1:]; a["match"] = round(float(q), 3) if q > .5 else None; a["closest"] = n
         else: a["label"] = kin.capitalize() if kin in ("insect", "spider", "reptile") else KIND.get(g, "Animal")
@@ -213,7 +215,9 @@ def heading(o):
         names += ["one more animal" if rest == 1 else f"{rest} more animals"] if rest else []; return ", ".join(names[:-1]) + " and " + names[-1] if len(names) > 1 else names[0]
     if o["status"] == "unfamiliar" and L: return L[0].upper() + L[1:]
     if o["status"] == "unfamiliar": g = o.get("group"); return f"Most like the {FAMILY.get(o['family'], o['family'])}" if o.get("family") else f"{an(g).capitalize()}, species unclear" if g else "An animal, species unclear"
-    if o["status"] == "ambiguous" and I and not (o["sound"] and o["sound"].get("found")) and len(I["animals"]) == 1 and I["animals"][0].get("closest"): return f"Perhaps {an(I['animals'][0]['label'][0].lower() + I['animals'][0]['label'][1:])}"
+    if o["status"] == "ambiguous" and I and not (o["sound"] and o["sound"].get("found")) and not any(a["status"] == "known" for a in I["animals"]):
+        c = max((a for a in I["animals"] if a.get("match")), key=lambda a: a["match"], default=None)
+        if c: return f"Perhaps {an(spoken(c['closest']))}"
     return o["answer"].replace(", which I was never taught", "")
 
 
@@ -243,7 +247,7 @@ def weigh(reg, E, best, th, frame, W=1., H=1., wit=None):
     keep.sort(); reg, w, each, e = [reg[j] for j in keep], w[keep], [each[j] for j in keep], {k: v[keep] for k, v in e.items()}
     for r, o in zip(reg, each):
         st, k = decide(o, 0.); dog = next((t for t in th if t[6] and t[4] > .5 and things.iou(r, [t]).max() > .5), None); name.append(KNOWN[k] if st == "known" else None); out["animals"].append(dict(name=INFO[KNOWN[k]]["common"] if st == "known" else "Not sure" if st == "ambiguous" else "Unfamiliar", label=INFO[KNOWN[k]]["common"], match=None, status=st, code=KNOWN[k] if st == "known" else None, p=round(float(o[k] if st != "unfamiliar" else o[K]), 4), looks=dog[5].lower() if dog else None, box=[round(v, 4) for v in nz(r)]))
-    label(out["animals"], [things.nearest(u, B) for u in e["emb"]], each)
+    label(out["animals"], [things.nearest(u, B) for u in e["emb"]], each, [things.ranked(u, B) for u in e["emb"]])
     # several species in one photo: each keeps its own name, and the main answer is the one seen best
     sure = {c: float(sum(v * o[KNOWN.index(c)] for v, n, o in zip(w, name, each) if n == c)) for c in {n for n in name if n}}; top = max(sure, key=sure.get) if sure else None; sure = {c: v for c, v in sure.items() if c == top or any(n == c and r[4] > .5 for n, r in zip(name, reg))}          # a second species needs a clear outline of its own, or leaves become birds
     odd = [o[K] > .7 for o in each]; main = max(sure, key=sure.get) if len(sure) + any(odd) > 1 and sure else None; out["strangers"] = int(sum(odd)) if main else 0; keep = np.array([n == main for n in name]) if main else np.ones(len(reg), bool); out["several"] = sorted(sure, key=lambda c: -sure[c]) if len(sure) > 1 else []

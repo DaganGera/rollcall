@@ -48,6 +48,11 @@ def nearest(u, B):
     o = other_life(); a, _ = _split(); s = np.r_[u @ B["all_names"].astype(np.float32).T, u @ o["emb"][a].T]; i = int(s.argmax()); q = np.exp((s - s.max()) * 100); return str(np.r_[B["all_labels"].astype(str), o["names"][a]][i]), round(float(1 / q.sum()), 3), str(np.r_[B["all_groups"].astype(str), o["group"][a]][i])
 
 
+def ranked(u, B, k=5):
+    """The k best vertebrate names for one view, best first."""
+    s = u @ B["all_names"].astype(np.float32).T; return [str(n) for n in B["all_labels"][np.argsort(-s)[:k]]]
+
+
 def growing(u, B):
     """Is a photo without an animal a plant or a fungus? (kind, scientific name, how clearly that name wins), or (None, None, 0)."""
     o = other_life(); _, p = _split(); s = o["emb"][p] @ u; an, pl = (float(v[0]) / 20 + .2 for v in kinds(u[None], B)); i = int(s.argmax())
