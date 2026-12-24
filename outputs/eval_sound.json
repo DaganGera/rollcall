@@ -1,0 +1,96 @@
+{
+ "windows": 16358.0,
+ "recordings": 1836.0,
+ "recordings per split": {
+  "train": 869,
+  "cal": 400,
+  "test": 344,
+  "stranger": 223
+ },
+ "chosen on calibration split": "head + Perch blend, denoise 0.3",
+ "recognition": {
+  "perch zero-shot (baseline)": {
+   "window": 0.7941,
+   "window_noisy": 0.7677,
+   "noisy_minus5dB": 0.7219,
+   "recording": 0.8372,
+   "recording_balanced": 0.6282,
+   "overlap_both_found": 0.5286,
+   "overlap_map": 0.7284
+  },
+  "head, denoise 0.0": {
+   "window": 0.8517,
+   "window_noisy": 0.8188,
+   "noisy_minus5dB": 0.8079,
+   "recording": 0.8866,
+   "recording_balanced": 0.7588,
+   "overlap_both_found": 0.6075,
+   "overlap_map": 0.6731
+  },
+  "head + Perch blend, denoise 0.0": {
+   "window": 0.8583,
+   "window_noisy": 0.8237,
+   "noisy_minus5dB": 0.8079,
+   "recording": 0.8895,
+   "recording_balanced": 0.7719,
+   "overlap_both_found": 0.6187,
+   "overlap_map": 0.7142
+  },
+  "head, denoise 0.3": {
+   "window": 0.8501,
+   "window_noisy": 0.8221,
+   "noisy_minus5dB": 0.7947,
+   "recording": 0.8895,
+   "recording_balanced": 0.7872,
+   "overlap_both_found": 0.6082,
+   "overlap_map": 0.6686
+  },
+  "head + Perch blend, denoise 0.3": {
+   "window": 0.855,
+   "window_noisy": 0.8237,
+   "noisy_minus5dB": 0.7947,
+   "recording": 0.8866,
+   "recording_balanced": 0.7707,
+   "overlap_both_found": 0.618,
+   "overlap_map": 0.7107
+  },
+  "head, denoise 0.6": {
+   "window": 0.8484,
+   "window_noisy": 0.8138,
+   "noisy_minus5dB": 0.7748,
+   "recording": 0.8837,
+   "recording_balanced": 0.7878,
+   "overlap_both_found": 0.6049,
+   "overlap_map": 0.6668
+  },
+  "head + Perch blend, denoise 0.6": {
+   "window": 0.8567,
+   "window_noisy": 0.8221,
+   "noisy_minus5dB": 0.7815,
+   "recording": 0.8866,
+   "recording_balanced": 0.7707,
+   "overlap_both_found": 0.6101,
+   "overlap_map": 0.7067
+  },
+  "head, denoise 1.0": {
+   "window": 0.8484,
+   "window_noisy": 0.8138,
+   "noisy_minus5dB": 0.7748,
+   "recording": 0.8808,
+   "recording_balanced": 0.7865,
+   "overlap_both_found": 0.6016,
+   "overlap_map": 0.6596
+  },
+  "head + Perch blend, denoise 1.0": {
+   "window": 0.855,
+   "window_noisy": 0.8254,
+   "noisy_minus5dB": 0.7815,
+   "recording": 0.8837,
+   "recording_balanced": 0.7551,
+   "overlap_both_found": 0.6082,
+   "overlap_map": 0.7037
+  }
+ },
+ "animal vs environmental noise AUC": 0.9982,
+ "animal in noise vs noise AUC": 0.9889
+}

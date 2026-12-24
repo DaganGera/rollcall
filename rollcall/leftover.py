@@ -30,6 +30,16 @@ def part(C, mask):
     s = mask.sum(1, keepdims=True); return unit((C * mask[..., None]).sum(1) / np.maximum(s, 1))
 
 
-def explain(C, P, heard, bg_cut=.5, own_cut=.35):
+def explain(C, P, heard, bg_cut=.3, own_cut=.5):
     """heard: n x K booleans, the species already recognised. Returns masks of animal cells and of unexplained animal cells."""
     K = P.shape[2] - 1; animal = P[..., K] < bg_cut; mine = (P[..., :K] * heard[:, None, :]).sum(2) / np.maximum(1 - P[..., K], 1e-6); return animal, animal & (mine < own_cut)
+
+
+def unexplained(P, heard):
+    """How much of the clip is animal sound that the recognised species do not account for (0 to 1)."""
+    K = P.shape[2] - 1; an = 1 - P[..., K]; mine = (P[..., :K] * heard[:, None, :]).sum(2) / np.maximum(an, 1e-6); return (an * (1 - mine)).mean(1)
+
+
+def listen(C, S, W, b):
+    """Everything leftover listening has to say about clips C, given species probabilities S."""
+    Q = cell_probs(C, W, b); heard = S > .5; heard[np.arange(len(S)), S.argmax(1)] = True; an, left = explain(C, Q, heard); return dict(amount=unexplained(Q, heard), animal=an, left=left)

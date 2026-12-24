@@ -1,0 +1,17 @@
+{
+ "animal cut": 0.4559,
+ "leftover cut": 0.7058,
+ "hidden stranger under a known call: found": 0.1969,
+ "hidden stranger: false alarms": 0.0544,
+ "single signals, stranger vs known AUC": {
+  "low top probability": 0.844,
+  "small margin": 0.8088,
+  "entropy": 0.8515,
+  "nearest neighbour": 0.8967,
+  "8 neighbours": 0.8947,
+  "leftover": 0.7102
+ },
+ "combined, stranger vs known AUC": 0.8992,
+ "strangers flagged at 10% false-discovery target": 0.0,
+ "actual false-discovery rate": 0
+}

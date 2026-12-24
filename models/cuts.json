@@ -1,0 +1,12 @@
+{
+ "animal": 0.4559,
+ "also": 0.5,
+ "leftover": 0.7058,
+ "detector": 0.3,
+ "detector_floor": 0.08,
+ "known": 0.3,
+ "unfamiliar": 0.652,
+ "clash": 0.75,
+ "family": 0.5,
+ "group": 0.6
+}

@@ -1,0 +1,34 @@
+{
+ "1 - top probability": {
+  "stranger_alone_vs_known": 0.8764,
+  "hidden_stranger_vs_known_in_noise": 0.5558,
+  "hidden_stranger_vs_two_knowns": 0.6465
+ },
+ "distance, whole clip": {
+  "stranger_alone_vs_known": 0.8866,
+  "hidden_stranger_vs_known_in_noise": 0.5632,
+  "hidden_stranger_vs_two_knowns": 0.6496
+ },
+ "distance, animal part only": {
+  "stranger_alone_vs_known": 0.8639,
+  "hidden_stranger_vs_known_in_noise": 0.6935,
+  "hidden_stranger_vs_two_knowns": 0.6388
+ },
+ "leftover: distance": {
+  "stranger_alone_vs_known": 0.4009,
+  "hidden_stranger_vs_known_in_noise": 0.5051,
+  "hidden_stranger_vs_two_knowns": 0.4389
+ },
+ "leftover: share of clip": {
+  "stranger_alone_vs_known": 0.7381,
+  "hidden_stranger_vs_known_in_noise": 0.8052,
+  "hidden_stranger_vs_two_knowns": 0.6887
+ },
+ "leftover: distance x share": {
+  "stranger_alone_vs_known": 0.5729,
+  "hidden_stranger_vs_known_in_noise": 0.706,
+  "hidden_stranger_vs_two_knowns": 0.5705
+ },
+ "similarity of the leftover to the hidden animal alone": 0.6835,
+ "similarity of the whole clip to the hidden animal alone": 0.5432
+}

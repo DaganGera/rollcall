@@ -12,7 +12,7 @@ import numpy as np
 from scipy.special import expit, softmax
 from . import sound as snd, image as img
 from .heads import unit, knn_novelty, conformal_p
-from .leftover import cell_probs, explain, part
+from .leftover import listen
 from .species import KNOWN, INFO, FAMILY, ecology
 
 ROOT = Path(__file__).parents[1]; K = len(KNOWN); SOUND_EXT = {".wav", ".mp3", ".ogg", ".flac", ".m4a", ".aac", ".opus", ".wma", ".aiff", ".aif", ".mp4", ".3gp", ".amr", ".webm"}; IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tif", ".tiff", ".gif", ".jfif"}
@@ -43,10 +43,8 @@ def strangeness(F, B): return expit(((F - B["nov_mu"]) / B["nov_sd"]) @ B["nov_w
 
 def sound_evidence(E, C, L, B):
     """Embeddings, cells and Perch's own species scores -> probabilities per window. Shared by training, tests and live use."""
-    U = unit(E); X = unit(U @ B["D"]) if B["den"] else U; X = X * 20
-    if B["zs"]: X = np.hstack([X, L / 4])
-    p = expit(X @ B["W"] + B["b"]); A, S = p[:, K], p[:, :K]; Q = cell_probs(C, B["cW"], B["cb"]); heard = S > .5; heard[np.arange(len(S)), S.argmax(1)] = True; an, left = explain(C, Q, heard); n = left.sum(1)
-    ln = np.where(n >= 3, knn_novelty(part(C, left), B["cbank"], 5), 0.); N = strangeness(signals(S / np.maximum(S.sum(1, keepdims=True), 1e-6), U, B["bank"], [ln * np.sqrt(n / 64)]), B); return dict(animal=A, species=S, strange=N, left=left, animal_cells=an, left_dist=ln)
+    U = unit(E); X = unit(U + float(B["alpha"]) * (unit(U @ B["D"]) - U)) * 20; Z = X @ B["W"] + B["b"]; S = expit(Z[:, :K] * B["ba"] + L * B["bl"] + B["bs"]); A = expit(Z[:, K]); O = listen(C, S, B["cW"], B["cb"])
+    N = strangeness(signals(S / np.maximum(S.sum(1, keepdims=True), 1e-6), U, B["bank"], [O["amount"]]), B); return dict(animal=A, species=S, strange=N, left=O["left"], amount=O["amount"])
 
 
 def image_evidence(E, B):
@@ -65,6 +63,18 @@ def fuse(outs, eco):
     return p, clash
 
 
+def pool_sound(E):
+    """Windows of one recording -> one opinion. Windows without an animal have no vote."""
+    A = E["animal"]; live = A > cuts()["animal"]
+    if not live.any(): return dict(found=False, animal=float(A.max()))
+    i = np.where(live)[0]; S = E["species"][i]; best = int(i[np.argmax(A[i] * np.maximum(S.max(1), E["strange"][i]))]); top = S.max(0); nov = float(np.average(E["strange"][i], weights=A[i] ** 4)); amt = float(E["amount"][i].max()); worst = int(i[np.argmax(E["amount"][i])]); hid = amt > cuts()["leftover"] and E["left"][worst].sum() >= 4
+    return dict(found=True, animal=float(A.max()), outcome=outcome(S.mean(0) + top, nov), strange=nov, heard=[KNOWN[k] for k in np.argsort(-top) if top[k] > cuts()["also"]][:4], best=worst if hid else best, left_amount=amt, hidden=bool(hid))
+
+
+def pool_image(species, strange, weight):
+    w = np.asarray(weight, float) ** 2; return np.average([outcome(p, s) for p, s in zip(species, strange)], axis=0, weights=w)
+
+
 def _wav(x): b = io.BytesIO(); import soundfile as sf; sf.write(b, x / (np.abs(x).max() + 1e-6) * .8, snd.SR, format="WAV", subtype="PCM_16"); return "data:audio/wav;base64," + base64.b64encode(b.getvalue()).decode()
 
 
@@ -75,15 +85,13 @@ def hear(src, media=False):
     x, notes = snd.read(src)
     if x is None: return None, notes
     st, w = snd.windows(x); r = snd.perch(w); B = brain("sound"); C = (r["cells"].reshape(len(w), 64, -1) - B["pmean"]) @ B["pcomp"].T; E = sound_evidence(r["emb"], C, r["logits"][:, B["perch_idx"]] * B["perch_ok"], B)
-    A = E["animal"]; live = A > cuts()["animal"]
-    if not live.any(): out = dict(found=False, animal=float(A.max()))
-    else:
-        i = np.where(live)[0]; best = i[np.argmax(A[i] * np.maximum(E["species"][i].max(1), E["strange"][i]))]; S = np.where(live[:, None], E["species"], 0).max(0); nov = float(np.average(E["strange"][i], weights=A[i] ** 4)); also = [KNOWN[k] for k in np.argsort(-S) if S[k] > cuts()["also"]]
-        out = dict(found=True, animal=float(A.max()), outcome=outcome(E["species"][i].mean(0) + S, nov), strange=nov, heard=also[:4], best=int(best), windows=len(w), guess=perch_labels()[int(r["logits"][best].argmax())]); n = int(E["left"][best].sum()); out["left_cells"] = n; out["left_dist"] = float(E["left_dist"][best])
+    out = pool_sound(E)
+    if out["found"]: out["guess"] = perch_labels()[int(r["logits"][out["best"]].argmax())]; out["windows"] = len(w)
+    A = E["animal"]
     j = out.get("best", int(np.argmax(A))); out["start"] = float(st[j])
     if media:
         sp = r["spec"][j]; lo, hi = np.percentile(sp, [5, 99.7]); out["spectrogram"] = (np.clip((sp - lo) / (hi - lo + 1e-6), 0, 1) * 255).astype(int)[::2].tolist(); out["audio"] = {"the recording": _wav(w[j])}
-        if out["found"] and out["left_cells"] >= 3 and out["left_dist"] > cuts()["leftover"]: m = E["left"][j].reshape(16, 4); out["leftover"] = dict(cells=m.astype(int).tolist()); out["audio"]["only the unexplained part"] = _wav(snd.keep_cells(w[j], m))
+        if out["found"] and out["hidden"]: m = E["left"][j].reshape(16, 4); out["leftover"] = dict(cells=m.astype(int).tolist()); out["audio"]["only the unexplained part"] = _wav(snd.keep_cells(w[j], m))
     return out, notes
 
 
@@ -97,7 +105,7 @@ def see(src, media=False):
         else: boxes = [(0, 0, W, H, best)]; notes = notes + ["animal is faint or partly hidden, so the whole frame was used"]; out["found"] = True
     else: e = image_evidence(img.embed([img.crop(im, b) for b in boxes]), B); out["found"] = True
     if out["found"]:
-        w = np.array([b[4] for b in boxes]); i = int(np.argmax(w)); o = np.average([outcome(p, s) for p, s in zip(e["species"], e["strange"])], axis=0, weights=w ** 2); out.update(outcome=o, strange=float(e["strange"][i]), boxes=[(b[0] / W, b[1] / H, b[2] / W, b[3] / H, round(b[4], 3)) for b in boxes], count=len(boxes), seen=sorted({KNOWN[int(p.argmax())] for p, s in zip(e["species"], e["strange"]) if p.max() > .6 and s < .5}))
+        w = np.array([b[4] for b in boxes]); i = int(np.argmax(w)); o = pool_image(e["species"], e["strange"], w); out.update(outcome=o, strange=float(e["strange"][i]), boxes=[(b[0] / W, b[1] / H, b[2] / W, b[3] / H, round(b[4], 3)) for b in boxes], count=len(boxes), seen=sorted({KNOWN[int(p.argmax())] for p, s in zip(e["species"], e["strange"]) if p.max() > .6 and s < .5}))
     if media: out["preview"] = _jpg(im)
     return out, notes
 
@@ -133,7 +141,7 @@ def predict(sound=None, image=None, elevation=None, hour=None, habitat=None, med
         if clash > cuts()["clash"]: because.append("Sound and photo disagree, so confidence was cut; they may show two different animals")
         elif a[0] == b[0]: because.append("Sound and photo agree independently")
     elif S and I: because.append(f"The {'photo' if S['found'] else 'recording'} shows no animal; that is not counted against the other evidence")
-    if S and S["found"] and S.get("left_cells", 0) >= 3 and S["left_dist"] > cuts()["leftover"]: because.append("After removing known species and background, some animal sound is left over")
+    if S and S["found"] and S["hidden"]: because.append("After removing the recognised species and the background, animal sound is still left over" + (": a second, unrecognised animal may be calling" if status == "known" else ""))
     if S and len(S.get("heard", [])) > 1: because.append("Overlapping voices: " + ", ".join(INFO[c]["common"] for c in S["heard"]))
     if I and I.get("count", 0) > 1: because.append(f"{I['count']} animals in the photo")
     if why[k]: because.append("Unusual for this place or time: " + "; ".join(why[k]))
@@ -154,7 +162,7 @@ def predict(sound=None, image=None, elevation=None, hour=None, habitat=None, med
             nm = I.get("lead")
             if nm: because.append(f"Outside the known list, the photo looks closest to {nm} (a lead, not an identification)")
     else: a, b = [INFO[KNOWN[i]]["common"] for i in top[:2]]; ans = f"Possibly {a} or {b}, but not clearly either"; flip.append("A second recording or photo; one more look usually settles it")
-    odd = min(1., -min(eco[k], 0) / 1.6); pr = 100 * (.6 * p[K] + .2 * clash * (status == "ambiguous") + .2 * odd) if status != "known" else 100 * (.35 * odd + .15 * p[K])
+    odd = min(1., -min(eco[k], 0) / 1.6); hid = float(bool(S and S["found"] and S["hidden"])); pr = 100 * min(1, .6 * p[K] + .2 * clash + .2 * odd + .2 * hid)
     base.update(status=status, answer=ans, species=code if status == "known" else None, scientific=info["sci"] if status == "known" else None, probability=round(float(s[k] if status == "known" else p[K] if status == "unfamiliar" else s[k]), 4), unfamiliar_probability=round(float(p[K]), 4), group=g if grp.max() > cuts()["group"] else None, family=f if fam.max() > cuts()["family"] else None,
         candidates=[dict(code=KNOWN[i], name=INFO[KNOWN[i]]["common"], scientific=INFO[KNOWN[i]]["sci"], p=round(float(s[i]), 4)) for i in top] + [dict(code="unfamiliar", name="None of the known species", scientific="", p=round(float(p[K]), 4))], conflict=round(clash, 4), because=because, would_overturn=flip, priority=int(round(pr)))
     base["candidates"].sort(key=lambda c: -c["p"]); return base
