@@ -87,6 +87,17 @@ def pool_image(species, strange, weight):
     w = np.asarray(weight, float) ** 2; return np.average([outcome(p, s, cuts()["sharp_photo"]) for p, s in zip(species, strange)], axis=0, weights=w)
 
 
+def jury(x, st, A, k=2):
+    """The windows that decide the verdict: the k liveliest that do not overlap, as in calibration. A quieter window may sit only if it is clearly an animal.
+    Pooling every overlapping window instead waters the answer down."""
+    if len(st) == 1: return np.array([0])
+    z = np.pad(x, (0, max(0, snd.WIN - len(x)))); order = np.argsort(-snd.liveliness(z, (st * snd.SR).round().astype(int))); pick = []
+    for i in order:
+        if len(pick) < k and all(abs(st[i] - st[j]) >= 5 for j in pick): pick.append(i)
+    if (A[pick] > cuts()["animal"]).any(): return np.array(pick)
+    sure = np.where(A > .9)[0]; return sure[np.argsort(-A[sure])[:1]] if len(sure) else np.array(pick)
+
+
 def _wav(x): b = io.BytesIO(); import soundfile as sf; sf.write(b, x / (np.abs(x).max() + 1e-6) * .8, snd.SR, format="WAV", subtype="PCM_16"); return "data:audio/wav;base64," + base64.b64encode(b.getvalue()).decode()
 
 
@@ -97,10 +108,10 @@ def hear(src, media=False):
     x, notes = snd.read(src)
     if x is None: return None, notes
     st, w = snd.windows(x); r = snd.perch(w); B = brain("sound"); C = (r["cells"].reshape(len(w), 64, -1) - B["pmean"]) @ B["pcomp"].T; E = sound_evidence(r["emb"], C, r["logits"][:, B["perch_idx"]] * B["perch_ok"], B)
-    out = pool_sound(E)
-    if out["found"]: out["guess"] = perch_labels()[int(r["logits"][out["best"]].argmax())]; out["windows"] = len(w)
+    pick = jury(x, st, E["animal"]); out = pool_sound({k: v[pick] for k, v in E.items()})
+    if out["found"]: out["best"] = int(pick[out["best"]]); loud = E["species"][E["animal"] > cuts()["animal"]].max(0); out["heard"] = [KNOWN[k] for k in np.argsort(-loud) if loud[k] > cuts()["also"]][:4]; out["guess"] = perch_labels()[int(r["logits"][out["best"]].argmax())]; out["windows"] = len(w)
     A = E["animal"]
-    j = out.get("best", int(np.argmax(A))); out["start"] = float(st[j])
+    j = int(out.get("best", np.argmax(A))); out["start"] = float(st[j])
     if media:
         sp = r["spec"][j]; lo, hi = np.percentile(sp, [5, 99.7]); out["spectrogram"] = (np.clip((sp - lo) / (hi - lo + 1e-6), 0, 1) * 255).astype(int)[::2].tolist(); out["audio"] = {"the recording": _wav(w[j])}
         if out["found"] and out["hidden"]: m = E["left"][j].reshape(16, 4); out["leftover"] = dict(cells=m.astype(int).tolist()); out["audio"]["only the unexplained part"] = _wav(snd.keep_cells(w[j], m))

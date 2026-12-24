@@ -54,3 +54,7 @@ def test_media_is_playable(): o = plain(predict(sound=first("asian_koel"), media
 
 
 def test_nothing_sent(): assert check(predict())["status"] == "unreadable"
+
+
+def test_quiet_animal_late_in_a_long_recording_is_found():
+    x, _ = snd.read(first("asian_koel")); q = np.concatenate([stress.rainfall(32000 * 25) * .02, x[:32000 * 10]]); o = check(predict(sound=stress.wav(q))); assert o["status"] != "noise"

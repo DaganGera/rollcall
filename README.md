@@ -101,6 +101,7 @@ Tests: `pytest -n 3`.
 
 - Perch 2 and BioCLIP 2 were trained by others on public archives such as Xeno-canto and iNaturalist. Our test files, and the "strangers", may have been among them. Our own training never saw them, but the encoders might have.
 - The list of 1,278 names includes the ten hidden species, as any real species list would. Without them the photo stranger score falls from AUC 0.98 to 0.93. The lion-tailed macaque is still called a Nilgiri langur in about two photos of three.
+- The 88% for recordings follows the species mix of the test set. If every species counts equally it is 77%, because the rarer ones have few recordings to learn from. Running the real files through the finished program gives 80% for sound and 95% for photos on that more even mix (`python tools/check_live.py 0 1`).
 - For sound, a stranger is called unfamiliar about 60% of the time. Most of the rest are "unsure"; 3% get a wrong name.
 - Gaur and the fungoid frog have no usable recordings, and several mammals and frogs have only a few. They depend on photos.
 - Night, blur, blockage and noise in the tests are simulated. Elevation ranges and activity hours were compiled by hand and only nudge the answer.

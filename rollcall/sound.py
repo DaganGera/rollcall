@@ -46,12 +46,15 @@ def read(src, max_seconds=300):
 def norm(x): return x / (np.abs(x).max() + 1e-6) * .25
 
 
+def liveliness(x, st): d = np.abs(np.diff(x, prepend=0)); return np.array([np.percentile(d[s:s + WIN].reshape(-1, 800).max(1), 90) for s in st])
+
+
 def windows(x, limit=12):
     """Five-second windows, half overlapping; the liveliest are kept if there are too many."""
     if len(x) < WIN: x = np.pad(x, (0, WIN - len(x)))
     st = np.arange(0, len(x) - WIN + 1, WIN // 2)
     if len(st) > limit:
-        d = np.abs(np.diff(x, prepend=0)); e = np.array([np.percentile(d[s:s + WIN].reshape(-1, 800).max(1), 90) for s in st]); st = np.sort(st[np.argsort(-e)[:limit]])
+        st = np.sort(st[np.argsort(-liveliness(x, st))[:limit]])
     return st / SR, np.stack([norm(x[s:s + WIN]) for s in st])
 
 
