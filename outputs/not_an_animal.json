@@ -1,0 +1,20 @@
+{
+ "note": "Five-fold test. Whole kinds of object, and whole photos, were kept out of the fit they were tested on.",
+ "before": {
+  "everyday objects called an animal": "79.8% of 99",
+  "bottles called an animal": "40.0% of 5",
+  "people called an animal": "100.0% of 11",
+  "empty frames called an animal": "15.4% of 13",
+  "wildlife photos where the animal is found": "96.1% of 203",
+  "other animal photos where the animal is found": "93.0% of 71"
+ },
+ "after": {
+  "everyday objects called an animal": "2.0% of 99",
+  "bottles called an animal": "0.0% of 5",
+  "people called an animal": "9.1% of 11",
+  "empty frames called an animal": "30.8% of 13",
+  "wildlife photos where the animal is found": "97.0% of 203",
+  "other animal photos where the animal is found": "95.8% of 71"
+ },
+ "cut": 0.4
+}

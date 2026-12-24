@@ -13,7 +13,7 @@ import numpy as np
 from scipy.special import softmax
 from . import sound as snd, image as img, words
 from .heads import unit
-from .predict import predict, plain, folder, perch_labels, brain, ROOT, KNOWN, SOUND_EXT, IMAGE_EXT
+from .predict import predict, plain, folder, perch_labels, brain, ROOT, KNOWN, SOUND_EXT, IMAGE_EXT, RENAMED
 from .species import INFO
 NOTHING = {"noise", "background", "empty", "none", "no animal", "nothing", "blank", "environment", "environmental noise", "silence", "ambient"}; STRANGE = {"unknown", "unfamiliar", "other", "novel", "unidentified", "new species", "unknown species", "ood"}
 
@@ -41,7 +41,10 @@ def names():
     last = {k: [i for i in v if i in near] or v for k, v in last.items()}                                                                                                  # a loose word means the local ones, if there are any
     for w, v in LOOSE.items(): last[w] = [by[tidy(s)] for s in v if tidy(s) in by]
     for w, g in CLASS.items(): last[w] = [i for i, x in near.items() if x == g]
-    return sci, com, unit(z["emb"].astype(np.float32)), by, last
+    E = unit(z["emb"].astype(np.float32))
+    for old, new in RENAMED.items():          # one animal, two scientific names: keep the new one, with what the encoder learned under the old one
+        if tidy(old) in by and tidy(new) in by: i, j = by[tidy(old)], by[tidy(new)]; E[j] = E[i]; E[i] = 0; by[tidy(old)] = j
+    return sci, com, E, by, last
 
 
 @lru_cache
@@ -100,6 +103,11 @@ class Labels:
         for names_, m in (("nothing", no), ("strange", new * (1 - no))):
             i = [k for k, x in enumerate(self.kind) if x == names_]
             if i: p = p * (1 - m); p[i] = m / len(i)
+        # a listed everyday thing ("bottle", "person") that the general detector saw, in a photo with no animal
+        if I and o["status"] == "noise":
+            for t in I.get("things", []):
+                i = [k for k, l in enumerate(self.labels) if tidy(l) in (t["name"], {"person": "human"}.get(t["name"])) and self.kind[k] != "strange"]
+                if i and (o.get("thing") == t["name"] or p[i[0]] < t["p"] * .5): m = t["p"] if o.get("thing") == t["name"] else t["p"] * .5; p = p * (1 - m); p[i[0]] += m
         return p / p.sum(), used
 
     def learn(self, folder, most=40):

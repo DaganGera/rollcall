@@ -6,13 +6,17 @@ It listens to recordings and looks at camera-trap photos from the Nilgiris, name
 
 **[Open the live demo](https://marcbenjames007--rollcall.us-east.modal.run)**. It sleeps when nobody is using it, so the first page can take a few seconds.
 
-![The dashboard opens on four hills that move with real recordings. The Nilgiri laughingthrush has been silenced, so its hill is flat, and the page explains that the sensor still works](docs/opening.jpg)
+![The page opens above the real Nilgiri plateau at dawn. Four animals are calling, and the page explains that the sensor still works](docs/opening.jpg)
 
-Each hill moves with a real recording. Tap one to silence it and the others vouch for the sensor. Silence all four and the sensor is the suspect.
+The page is one flight over the real Nilgiri hills, from dawn to night. Four real recordings are calling. Silence one and the others vouch for the sensor. Silence all four and the sensor is the suspect.
+
+![A photo with a chital and two langurs. The chital is named and the langurs, which it was never taught, are marked as unfamiliar](docs/table.jpg)
+
+Give it a photo with several animals and each one gets its own name, or an honest "unfamiliar". Give it a bottle and it says so.
 
 ![Ten species at 120 sites, showing where each one most likely still lives](docs/register.png)
 
-**Play it:** the dashboard opens with a guessing game built from real confirmed sites. An animal has gone silent. Has it left, or was it only missed? Roll Call is right on 64 of the 75 cases, and it never saw the answer for the site it is judging. Believing every silence is right on 47.
+**Play it:** the dashboard has a guessing game built from real confirmed sites. An animal has gone silent. Has it left, or was it only missed? Roll Call is right on 64 of the 75 cases, and it never saw the answer for the site it is judging. Believing every silence is right on 47.
 
 ![The guessing game: ten species, four surveys and one silence to judge](docs/game.png)
 
@@ -151,6 +155,8 @@ Check: `python tools/build_map.py`.
 
 Ten species, among them the great hornbill, Nilgiri tahr and dhole, were never taught to it. Six signals can give a stranger away: low confidence, a narrow margin, entropy, distance to the nearest example, distance to the eight nearest, and either the leftover (sound) or a better-fitting name from 1,278 other species (photo). The scorer that combines them learned from *pseudo-strangers*, groups of known species hidden from it in turn. The real ten were only used for testing.
 
+**It still offers a name.** The photo is compared with 1,278 species that could occur in India, and the sound with 14,597. On photos of the ten species it never met, the first name is right 72% of the time and one of the first five 88%. It only says the name aloud when the match is strong; then it is right 86% of the time by photo and 81% by sound. The answer still counts as unfamiliar. Two of the ten are beyond it: the Nilgiri sholakili (0%) and the star-eyed bush frog (19%), which it takes for close relatives. Check: `python tools/eval_leads.py`.
+
 Unfamiliar observations are then grouped by likeness. Each group is checked for the dull explanations first: background noise, empty frames, or one recorder that made nearly all of it.
 
 ## When things go wrong
@@ -161,7 +167,9 @@ Unfamiliar observations are then grouped by likeness. Each group is checked for 
 | Rain, wind, engines, white noise, mains hum | "No animal here", never a species |
 | Night, blurred, blocked, sideways or cut-off photo | Read, with lower confidence |
 | Covered lens, corrupt or empty file | "Nothing usable"; the other sense still answers |
-| Two species calling at once | Both listed |
+| Two species calling at once, or several in one photo | Each one named separately, with a count |
+| A bottle, a toy, a chair, a person | "Not an animal: this looks like a bottle" |
+| A rare animal it was never taught | "Probably a Nilgiri tahr, which I was never taught", but only when the match is strong |
 | Sound and photo disagree | Reported as perhaps two animals, with confidence cut |
 | Impossible elevation, hour or habitat | Ignored, and said so |
 | A species far outside its range | Flagged for a visit, but the evidence is not overruled |
@@ -209,6 +217,10 @@ python tools/build_proof.py && python tools/build_results.py && python tools/bui
 | BioCLIP 2, 8-bit | Photo encoder, top layers retrained without labels (night school), and text encoder | MIT |
 | eBird taxonomy and iNaturalist | Common names of species | Names only |
 | MegaDetector v6 (YOLOv9-c) | Finding animals in photos | See its Zenodo record 15398270; YOLOv9 code is GPL/AGPL family |
-| Commissioner | Typeface | SIL Open Font Licence |
+| D-FINE-S, trained on Objects365 | Naming everyday things, finding every animal in a group | Apache-2.0 |
+| COCO 2017 validation photos | Fitting and testing the "is it an animal?" check | Annotations CC BY 4.0; photos under their Flickr licences |
+| [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) | Real heights of the Nilgiris on the opening page | Public data; sources listed on its page |
+| three.js, Lenis | Drawing the hills, smooth scrolling | MIT |
+| Imbue, Instrument Sans | Typefaces | SIL Open Font Licence |
 
 The collected media is not redistributed here. The few demo files are credited in [web/samples/CREDITS.md](web/samples/CREDITS.md). Because most of the training media is non-commercial, treat the trained heads as non-commercial too.

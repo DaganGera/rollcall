@@ -1,0 +1,26 @@
+{
+ "note": "The closest name out of every name, for photos of species it was never taught. The cut (.5) was set on photos of taught species.",
+ "photos": 1281,
+ "first_name_right": 0.72,
+ "one_of_five": 0.882,
+ "names_it": 0.757,
+ "right_when_it_names": 0.856,
+ "by_species": {
+  "Dhole": 0.81,
+  "Glandular bush frog": 0.66,
+  "Great hornbill": 0.83,
+  "Indian pitta": 0.88,
+  "Lion-tailed macaque": 0.88,
+  "Malabar trogon": 0.93,
+  "Nilgiri sholakili": 0.0,
+  "Nilgiri tahr": 0.73,
+  "Ornate narrow-mouthed frog": 0.55,
+  "Star-eyed bush frog": 0.19
+ },
+ "sound": {
+  "clips": 416,
+  "first_name_right": 0.56,
+  "names_it": 0.495,
+  "right_when_it_names": 0.806
+ }
+}

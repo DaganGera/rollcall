@@ -31,3 +31,6 @@ Recordings are shortened and joined into 14-second loops. Each keeps its origina
 - Grey junglefowl: Jelle Scharringa, CC BY-NC-SA 4.0, <https://www.gbif.org/occurrence/4038148472>
 - Nilgiri laughingthrush: L. Shyamal, CC BY-NC-SA 3.0, <https://www.gbif.org/occurrence/4062429301>
 - Malabar whistling thrush: Vivek Puliyeri, CC BY-NC-SA 4.0, <https://www.gbif.org/occurrence/2243758953>
+- Chital and langurs: Ranjan Jyoti Dutta, CC BY-SA 4.0, <https://commons.wikimedia.org/wiki/File:LIVING_TOGETHER-_The_Spotted_Deer_%26_The_Langurs_at_Ranthambore_National_Park,_Rajasthan.jpg>, made smaller
+- Herd of chital: EstherAbi3, CC BY-SA 4.0, <https://commons.wikimedia.org/wiki/File:A_herd_of_the_spotted_deer.jpg>, made smaller
+- Bottle on a table: Bahnfrend, CC BY-SA 4.0, <https://commons.wikimedia.org/wiki/File:PERinaise_Classic_Burger_%2B_Reg_PERi-PERi_Chips_%2B_Drink,_Nando%27s_Karawara,_2026_(01).jpg>, made smaller

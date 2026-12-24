@@ -23,7 +23,7 @@ def evidence(o):
 def write(o):
     """The note written by fixed rules: the fallback, and the first draft of the training data."""
     s, w = o["status"], o["because"]; a = o["answer"].rstrip("."); one = lambda x: x[0].upper() + x[1:].rstrip(".") + "."
-    head = {"known": f"This is most likely {a} ({o['probability']:.0%}).", "unfamiliar": f"{a}. It is {o['unfamiliar_probability']:.0%} likely to be none of the known species.", "ambiguous": f"{a}.", "noise": "No animal was found here, only background.", "unreadable": "Nothing in this observation can be used."}[s]
+    head = {"known": f"This is most likely {a} ({o['probability']:.0%}).", "unfamiliar": f"{a}. It is {o['unfamiliar_probability']:.0%} likely to be none of the known species.", "ambiguous": f"{a}.", "noise": "No animal was found here, only background." if a.startswith("No animal") else f"{a}. No animal was found here.", "unreadable": "Nothing in this observation can be used."}[s]
     urgent = "Visit soon" if o["priority"] >= 50 else "No special visit is needed"
     act = {"known": f"{urgent}.", "unfamiliar": f"{urgent}, and keep the file for a specialist.", "ambiguous": f"{urgent}, but record again at the same place before counting it.", "noise": "Do not count this as an absence, because faint animals can be missed.", "unreadable": "Check the equipment and record again."}[s]
     return " ".join([head, *[one(x) for x in w[:2]], *([one(o["notes"][0])] if o["notes"] else []), act])
@@ -45,6 +45,7 @@ def check(note, ev):
             if s not in e: bad.append(f"species not in the evidence: {s}")
     if "known species" in status and "answer: " in e and (a := re.search(r"answer: (.+)", e)[1].strip()) not in low: bad.append(f"does not name the answer: {a}")
     if "status: known species" not in status and not DOUBT.search(n): bad.append("states doubt as fact")
+    if re.search(r"\b(the|this) recording|the sound\b", low) and not re.search(r"recording|sound", e.split("what would change it")[0]): bad.append("mentions a recording that was not given")
     bad += [f"wrong scale: out of {x}" for x in re.findall(r"\bout of (\d+)", n) if x != "100"]
     bad += [f"reason not in the evidence: {k}" for k, v in REASONS.items() if re.search(k, low) and not re.search(v, e)]
     if "sound and photo disagree" in e and not re.search(r"disagree|differ|conflict|two animals|while|but|however|although", low): bad.append("hides that sound and photo disagree")
@@ -66,7 +67,7 @@ def slots(ev):
         elif m := re.search(rf"The {k} alone matches no known species \((\d+)% unfamiliar\)", why): S[f"p_{k}"] = m[1]
     if m := re.search(r"priority for a visit: (\d+)", ev, re.I): S["priority"] = m[1]
     kinds = tuple(re.sub(r"\(.*?\)|says .*|: .*|looks closest.*|closest name.*|\d+", "", w).strip() for w in why.split("; ") if w); p = float(S.get("p1", 0)); top = S.get("name1")
-    shape = (F.get("Status", ""), kinds, re.sub(r"\d+(\.\d+)?", "#", F.get("Problems with the input", "")), sum(p >= x for x in (50, 70, 85, 95)), float(S.get("priority", 0)) >= 50, re.sub(r"most like .*|probably .*", "", S["answer"]) if "do not know" in S["answer"] else "", S.get("sound") == top, S.get("photo") == top)
+    shape = (F.get("Status", ""), kinds, re.sub(r"\d+(\.\d+)?", "#", F.get("Problems with the input", "")), sum(p >= x for x in (50, 70, 85, 95)), float(S.get("priority", 0)) >= 50, "An animal I do not know, " if re.search("do not know|never taught", S["answer"]) else "", S.get("sound") == top, S.get("photo") == top)
     loose = (shape[0], "sound" in " ".join(kinds).lower(), "photo" in " ".join(kinds).lower(), *shape[3:])
     return S, "|".join(map(str, shape)), "~" + "|".join(map(str, loose))
 

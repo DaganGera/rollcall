@@ -1,5 +1,54 @@
 [
  {
+  "id": "hornbill",
+  "label": "Stranger: great hornbill",
+  "elevation": 900,
+  "hour": 9,
+  "habitat": "forest",
+  "sound": "hornbill.ogg",
+  "image": "hornbill.jpg",
+  "credits": [
+   [
+    "Sound",
+    "Michael Hurben",
+    "CC BY-NC-SA 4.0",
+    "https://www.gbif.org/occurrence/2243792584"
+   ],
+   [
+    "Photo",
+    "Murugesh Nateshan",
+    "CC BY-NC 4.0",
+    "https://www.gbif.org/occurrence/3355036190"
+   ]
+  ]
+ },
+ {
+  "id": "friends",
+  "label": "Several animals in one photo",
+  "image": "friends.jpg",
+  "credits": [
+   [
+    "Photo",
+    "Ranjan Jyoti Dutta",
+    "CC BY-SA 4.0",
+    "https://commons.wikimedia.org/wiki/File:LIVING_TOGETHER-_The_Spotted_Deer_%26_The_Langurs_at_Ranthambore_National_Park,_Rajasthan.jpg"
+   ]
+  ]
+ },
+ {
+  "id": "bottle",
+  "label": "A bottle, not an animal",
+  "image": "bottle.jpg",
+  "credits": [
+   [
+    "Photo",
+    "Bahnfrend",
+    "CC BY-SA 4.0",
+    "https://commons.wikimedia.org/wiki/File:PERinaise_Classic_Burger_%2B_Reg_PERi-PERi_Chips_%2B_Drink,_Nando%27s_Karawara,_2026_(01).jpg"
+   ]
+  ]
+ },
+ {
   "id": "koel",
   "label": "Asian koel, sound and photo",
   "elevation": 600,
@@ -58,29 +107,6 @@
     "Nicole",
     "CC BY-NC 4.0",
     "https://www.gbif.org/occurrence/5154664295"
-   ]
-  ]
- },
- {
-  "id": "hornbill",
-  "label": "Stranger: great hornbill",
-  "elevation": 900,
-  "hour": 9,
-  "habitat": "forest",
-  "sound": "hornbill.ogg",
-  "image": "hornbill.jpg",
-  "credits": [
-   [
-    "Sound",
-    "Michael Hurben",
-    "CC BY-NC-SA 4.0",
-    "https://www.gbif.org/occurrence/2243792584"
-   ],
-   [
-    "Photo",
-    "Murugesh Nateshan",
-    "CC BY-NC 4.0",
-    "https://www.gbif.org/occurrence/3355036190"
    ]
   ]
  },
@@ -243,6 +269,19 @@
     "Caltech Camera Traps, LILA BC",
     "CDLA-Permissive",
     "https://lila.science/datasets/caltech-camera-traps"
+   ]
+  ]
+ },
+ {
+  "id": "herd",
+  "label": "A herd in Mudumalai",
+  "image": "herd.jpg",
+  "credits": [
+   [
+    "Photo",
+    "EstherAbi3",
+    "CC BY-SA 4.0",
+    "https://commons.wikimedia.org/wiki/File:A_herd_of_the_spotted_deer.jpg"
    ]
   ]
  }
