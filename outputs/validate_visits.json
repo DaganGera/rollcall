@@ -1,0 +1,83 @@
+{
+ "assumed": {
+  "finds_an_animal_that_is_there": 0.85,
+  "correct_when_absent": 0.98
+ },
+ "tested on whole sites it had no labels for": {
+  "sites": 60,
+  "presence_labels": 2400,
+  "accuracy": 0.919,
+  "accuracy_95": [
+   0.906,
+   0.93
+  ],
+  "brier": 0.0574,
+  "log_loss": 0.1909,
+  "auc": 0.9775,
+  "losses_called": 76,
+  "loss_precision": 0.868,
+  "loss_precision_95": [
+   0.783,
+   0.943
+  ],
+  "loss_recall": 0.653
+ },
+ "tested on whole regions it had no labels for": {
+  "sites": 60,
+  "presence_labels": 2400,
+  "accuracy": 0.922,
+  "accuracy_95": [
+   0.91,
+   0.935
+  ],
+  "brier": 0.058,
+  "log_loss": 0.1927,
+  "auc": 0.9771,
+  "losses_called": 74,
+  "loss_precision": 0.865,
+  "loss_precision_95": [
+   0.785,
+   0.945
+  ],
+  "loss_recall": 0.634
+ },
+ "raw records": {
+  "losses_called": 121,
+  "loss_precision": 0.388,
+  "loss_recall": 0.465
+ },
+ "weighted mistakes corrected by 30 units": {
+  "visits really find 60% and misreport 2%": {
+   "rounds": 150,
+   "expected learning (now)": 27.1,
+   "doubt alone (before)": 15.1,
+   "largest raw declines": 9.8,
+   "random": 17.1,
+   "share_of_rounds_at_least_as_good_as_before": 0.947
+  },
+  "visits really find 85% and misreport 2%": {
+   "rounds": 150,
+   "expected learning (now)": 53.3,
+   "doubt alone (before)": 42.9,
+   "largest raw declines": 35.0,
+   "random": 36.9,
+   "share_of_rounds_at_least_as_good_as_before": 0.927
+  },
+  "visits really find 95% and misreport 2%": {
+   "rounds": 150,
+   "expected learning (now)": 63.9,
+   "doubt alone (before)": 54.3,
+   "largest raw declines": 45.4,
+   "random": 45.5,
+   "share_of_rounds_at_least_as_good_as_before": 0.933
+  },
+  "visits really find 85% and misreport 10%": {
+   "rounds": 150,
+   "expected learning (now)": 39.7,
+   "doubt alone (before)": 29.8,
+   "largest raw declines": 23.6,
+   "random": 24.8,
+   "share_of_rounds_at_least_as_good_as_before": 0.913
+  }
+ }
+}

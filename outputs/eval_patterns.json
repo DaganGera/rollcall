@@ -1,0 +1,18 @@
+{
+ "photo": {
+  "level": 0.75,
+  "calibration_agreement": 0.906,
+  "never_taught_agreement": 0.828,
+  "never_taught_files_with_their_own_kind": 0.905,
+  "never_taught_files_grouped": 0.942,
+  "closest_different_files": 1.0
+ },
+ "sound": {
+  "level": 0.9,
+  "calibration_agreement": 0.746,
+  "never_taught_agreement": 0.864,
+  "never_taught_files_with_their_own_kind": 0.959,
+  "never_taught_files_grouped": 0.906,
+  "closest_different_files": 1.0
+ }
+}

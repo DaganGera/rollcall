@@ -2,7 +2,7 @@
  "sites": 120,
  "blind": 60,
  "units_spent": 30,
- "sites_chosen": 18,
+ "sites_chosen": 16,
  "verdicts_blind": {
   "stable, present": 179,
   "stable, absent": 99,

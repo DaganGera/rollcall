@@ -5,7 +5,9 @@ import numpy as np, pandas as pd
 from fastapi import Body, FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
 from . import stress, teach, anylist
+from .field import Mission
 from .notes import check as note_check
 from .predict import predict, plain, num, SOUND_EXT, IMAGE_EXT
 ROOT = Path(__file__).parents[1]; OUT = ROOT / "outputs"
@@ -42,6 +44,25 @@ SOUND_BREAKS, IMAGE_BREAKS, LIMIT = {"rain", "mute", "short", "clip"}, {"night",
 
 
 def sample_list(): p = ROOT / "web/samples/samples.json"; return json.loads(p.read_text()) if p.exists() else []
+
+
+class Visit(BaseModel): site: str; seen: list[str] = []; not_seen: list[str] = []; usable: bool = True
+
+
+@app.post("/api/visits")
+def visits(done: list[Visit]):
+    """A practice run of the field work: what these visits would change, and the best plan for what is left. Nothing is stored. The real log is `python -m rollcall.field`."""
+    if len(done) > 30: raise HTTPException(422, "At most 30 visits")
+    try:
+        M = Mission()
+        for v in done: M.review(M.result(v.site, "practice", v.seen, v.not_seen, v.usable), "practice reviewer")
+        s = M.state()
+        if s["left"] < 0: raise ValueError("Those visits cost more than the 30 units")
+        t = M.table()
+        try: plan, note = M.plan(), ""
+        except ValueError as e: plan, note = [], str(e)
+    except ValueError as e: raise HTTPException(422, str(e))
+    looked = {(v.site, x) for v in done for x in v.seen + v.not_seen}; t = t[[k in looked for k in zip(t.site_id, t.species_id)]]; return dict(left=s["left"], spent=s["spent"], visited=sorted(s["visited"]), changes=t.to_dict("records"), plan=plan, note=note)
 
 
 @app.get("/api/samples")
@@ -97,12 +118,13 @@ def one(sound: UploadFile | None = File(None), image: UploadFile | None = File(N
 
 @app.post("/api/batch")
 def batch(files: list[UploadFile] = File(...), labels: str = Form("")):
-    """Many files at once. Files sharing a name stem are treated as one observation."""
+    """Many files at once. Files sharing a name stem are treated as one observation. Unfamiliar ones that seem to be the same animal share a pattern number, and copies name their original."""
     obs = {}
     for f in files:
         p = PurePath(f.filename or "file"); k = "sound" if p.suffix.lower() in SOUND_EXT else "image" if p.suffix.lower() in IMAGE_EXT else None
         if k: obs.setdefault(p.stem if k not in obs.get(p.stem, {}) else p.name, {})[k] = f.file.read(LIMIT)
-    return JSONResponse([plain({k: v for k, v in r.items() if k not in ("sound", "image")}) | anylist.answer(r, labels) for r in (predict(**o, name=n) for n, o in obs.items())])
+    from .predict import arranged
+    raw = [predict(**o, name=n) for n, o in obs.items()]; rows, _ = arranged(raw); return JSONResponse([{k: v for k, v in r.items() if k not in ("sound", "image")} | anylist.answer(o, labels) for r, o in zip(rows, raw)])
 
 
 @app.get("/api/strangers")

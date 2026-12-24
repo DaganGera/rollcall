@@ -614,5 +614,30 @@
   "year": 2025,
   "venue": "arXiv",
   "doi": "https://doi.org/10.48550/arxiv.2508.04665"
+ },
+ "canessa": {
+  "title": "When do we need more data? A primer on calculating the value of information for applied ecologists",
+  "authors": [
+   "Stefano Canessa",
+   "Gurutzeta Guillera-Arroita",
+   "José J. Lahoz-Monfort",
+   "Darren M. Southwell",
+   "Doug P. Armstrong",
+   "Iadine Chadès",
+   "Robert C. Lacy",
+   "Sarah J. Converse"
+  ],
+  "year": 2015,
+  "venue": "Methods in Ecology and Evolution",
+  "doi": "https://doi.org/10.1111/2041-210x.12423"
+ },
+ "howard": {
+  "title": "Information Value Theory",
+  "authors": [
+   "Ronald A. Howard"
+  ],
+  "year": 1966,
+  "venue": "IEEE Transactions on Systems Science and Cybernetics",
+  "doi": "https://doi.org/10.1109/tssc.1966.300074"
  }
 }

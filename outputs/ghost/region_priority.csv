@@ -1,4 +1,4 @@
 region,sites,blind_sites,expected_losses_per_site,weighted_loss_per_site,doubt_per_site,value_of_a_visit,sites_in_plan,losing_most,priority
-NORTH,40,20,1.985,4.696,0.379,5.419,8,SP07; SP01; SP03,94
-CENTRAL,40,20,2.336,5.703,0.312,4.684,5,SP07; SP01; SP03,90
-SOUTH,40,20,1.664,3.988,0.27,3.667,5,SP07; SP01; SP03,70
+NORTH,40,20,1.985,4.696,0.379,2.902,5,SP07; SP01; SP03,94
+CENTRAL,40,20,2.336,5.703,0.312,2.577,7,SP07; SP01; SP03,90
+SOUTH,40,20,1.664,3.988,0.27,1.904,4,SP07; SP01; SP03,69

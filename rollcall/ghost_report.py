@@ -7,6 +7,7 @@ from scipy.optimize import milp, LinearConstraint
 from scipy.special import expit
 from .ghost_data import load, WAVES, WEATHER
 from .ghost_model import RollCall, PATHS, look_features
+from .field import worth
 
 SURE = .65
 
@@ -77,7 +78,7 @@ def choose_sites(value, cost, region, budget=30, per_region=2):
 
 
 def visit_value(D, Q3, lost):
-    """Expected number of wrong calls a visit would correct today, weighted by conservation importance."""
+    """The earlier planner, kept for comparison: how much doubt a site holds, as if one visit would settle all of it."""
     g = D["grid"].iloc[::4]; wt = g.conservation_weight.fillna(1).to_numpy(); n = len(D["species"]); v = wt * (np.minimum(Q3, 1 - Q3) + np.minimum(lost, 1 - lost)); return v.reshape(-1, n).sum(1), v.reshape(-1, n)
 
 
@@ -88,7 +89,7 @@ def _boot(a):
 def run(folder, out=None, boots=12, workers=6, budget=30, per_region=2):
     D = load(folder); g = D["grid"]; M = RollCall().fit(D); lab = g.z.notna().to_numpy(); n = len(D["species"])
     with ProcessPoolExecutor(workers) as ex: B = list(ex.map(_boot, [(str(folder), i) for i in range(boots)])) if boots else []
-    qs = np.array([M.q] + [b[0] for b in B]); q = qs.mean(0); lo, hi = np.quantile(qs, [.05, .95], axis=0); V, Q = verdict_table(D, M, q, np.mean([M.path] + [b[1] for b in B], axis=0))
+    qs = np.array([M.q] + [b[0] for b in B]); q = qs.mean(0); lo, hi = np.quantile(qs, [.05, .95], axis=0); path = np.mean([M.path] + [b[1] for b in B], axis=0); V, Q = verdict_table(D, M, q, path)
     occ = g[["site_id", "region", "species_id", "wave"]].assign(split=np.where(lab, "CAL", "BLIND"), probability=q.round(4), low=lo.round(4), high=hi.round(4), occupied=(q > .5).astype(int), detected_raw=g.raw.astype(int)); V["split"] = np.where(lab[::4], "CAL", "BLIND")
     rng = np.random.default_rng(0); reg = g.region.to_numpy()[::4]; spc = g.species_id.to_numpy()[::4]; QS = np.where(lab, g.z.fillna(0).to_numpy(), qs).reshape(len(qs), -1, 4); raw = g.raw.to_numpy().reshape(-1, 4); tr = []
     R, curves = replay(D, M)
@@ -101,7 +102,7 @@ def run(folder, out=None, boots=12, workers=6, budget=30, per_region=2):
     T = pd.DataFrame(tr).merge(R[["region", "species_id", "from_ecology", "from_effort_and_weather", "from_firmware"]], on=["region", "species_id"])
     hs = M.health.reshape(len(M.health_grid), -1, 8); E = np.einsum("h,hij->ij", M.health_grid[:, 0], hs); F = np.einsum("h,hij->ij", M.health_grid[:, 1], hs)
     H = pd.DataFrame([dict(site_id=s, wave=WAVES[k // 2], sensor=("audio", "camera")[k % 2], p_faulty=round(1 - hs[0, i, k], 4), hearing=round(E[i, k], 3), false_alarm_factor=round(F[i, k], 3)) for i, s in enumerate(D["sites"].site_id) for k in range(8)]).sort_values("p_faulty", ascending=False)
-    value, each = visit_value(D, Q[:, 3], V.p_lost.to_numpy()); si = D["sites"]; blind = ~lab.reshape(len(si), -1).any(1); pool = np.where(blind)[0] if blind.any() else np.arange(len(si)); pick = pool[choose_sites(value[pool], si.audit_cost.fillna(si.audit_cost.max()).to_numpy()[pool], si.region.to_numpy()[pool], budget, per_region)]
+    each = (V.conservation_weight.fillna(1).to_numpy(float) * worth(path)).reshape(-1, n); value = each.sum(1); si = D["sites"]; blind = ~lab.reshape(len(si), -1).any(1); pool = np.where(blind)[0] if blind.any() else np.arange(len(si)); pick = pool[choose_sites(value[pool], si.audit_cost.fillna(si.audit_cost.max()).to_numpy()[pool], si.region.to_numpy()[pool], budget, per_region)]
     w8 = V.conservation_weight.to_numpy(float).reshape(len(si), n); PL = V.p_lost.to_numpy().reshape(len(si), n); un = 4 * Q[:, 3].reshape(len(si), n) * (1 - Q[:, 3].reshape(len(si), n)); P_ = []
     for r in sorted(set(si.region)):
         k = (si.region == r).to_numpy(); kb = k & blind if (k & blind).any() else k; loss = (w8 * PL)[k].sum(0) / k.sum(); worst = np.argsort(-loss)[:3]; P_.append(dict(region=r, sites=int(k.sum()), blind_sites=int((k & blind).sum()), expected_losses_per_site=round(float(PL[k].sum(1).mean()), 3), weighted_loss_per_site=round(float(loss.sum()), 3), doubt_per_site=round(float((w8 * un)[kb].sum(1).mean() / w8[kb].sum(1).mean()), 3), value_of_a_visit=round(float(value[kb].mean()), 3), sites_in_plan=int(k[pick].sum()), losing_most="; ".join(D["species"].species_id[j] for j in worst)))
@@ -113,7 +114,7 @@ def run(folder, out=None, boots=12, workers=6, budget=30, per_region=2):
     if out:
         o = Path(out); o.mkdir(parents=True, exist_ok=True)
         for t, f in ((occ, "occupancy_probabilities"), (V, "site_species_verdicts"), (T, "trend_verdicts"), (H, "sensor_roll_call"), (F_, "field_plan"), (P_, "region_priority"), (R, "counterfactual_replay")): t.to_csv(o / f"{f}.csv", index=False)
-        (o / "summary.json").write_text(json.dumps(rep, indent=1))
+        (o / "summary.json").write_text(json.dumps(rep, indent=1)); np.savez_compressed(o / "histories.npz", sites=si.site_id.to_numpy().astype(str), species=D["species"].species_id.to_numpy().astype(str), path=path.astype(np.float32), weight=V.conservation_weight.fillna(1).to_numpy(np.float32), blind=blind)
     return dict(occupancy=occ, verdicts=V, trends=T, sensors=H, field=F_, regions=P_, replay=R, summary=rep, model=M, data=D)
 
 

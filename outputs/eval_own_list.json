@@ -1,0 +1,36 @@
+{
+ "photo": {
+  "clean, never taught": {
+   "files": 412,
+   "right": 0.837,
+   "right_if_species_count_equally": 0.749
+  },
+  "clean, taught": {
+   "files": 331,
+   "right": 0.967,
+   "right_if_species_count_equally": 0.962
+  },
+  "night, never taught": {
+   "files": 435,
+   "right": 0.605,
+   "right_if_species_count_equally": 0.544
+  },
+  "night, taught": {
+   "files": 322,
+   "right": 0.761,
+   "right_if_species_count_equally": 0.731
+  }
+ },
+ "sound": {
+  "clean, never taught": {
+   "files": 223,
+   "right": 0.807,
+   "right_if_species_count_equally": 0.391
+  },
+  "clean, taught": {
+   "files": 344,
+   "right": 0.869,
+   "right_if_species_count_equally": 0.705
+  }
+ }
+}

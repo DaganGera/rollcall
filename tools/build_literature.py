@@ -8,9 +8,10 @@ si, so, b, e = J("eval_image_strangers.json"), J("eval_sound_strangers.json"), N
 import pandas as pd; bench = pd.read_csv(O / "bench_ghost.csv").set_index(["condition", "model"])["logloss"]; f = lambda x: f"{x:.3f}"
 night = " This was still being tested when this page was written, and the numbers elsewhere in this repository do not use it."
 if (O / "eval_night.json").exists(): n = J("eval_night.json"); night = f" On our held-out photos, naming species straight from text on simulated night frames went from {n['night']['before']:.0%} to {n['night']['after']:.0%}, and on clean photos from {n['clean']['before']:.1%} to {n['clean']['after']:.1%}."
+v_ = J("validate_visits.json"); w_ = v_["weighted mistakes corrected by 30 units"]["visits really find 85% and misreport 2%"]; vv = dict(sites=v_["tested on whole sites it had no labels for"]["sites"], new=w_["expected learning (now)"], old=w_["doubt alone (before)"], raw=w_["largest raw declines"])
 T = f"""# Literature survey
 
-What earlier work solved, where it stops, what we took from it and what we added. Every reference was checked against OpenAlex or DataCite on 24 December 2026, and the numbers are from our own held-out tests, so each comparison is an experiment and not an opinion.
+What earlier work solved, where it stops, what we took from it and what we added. Every reference was checked against OpenAlex, DataCite or Crossref on 24 December 2026, and the numbers are from our own held-out tests, so each comparison is an experiment and not an opinion.
 
 ## The gap in one paragraph
 
@@ -83,11 +84,18 @@ We ran the main ideas on our ten hidden species (area under the curve; 0.5 is ch
 
 **The same bias in the real Nilgiris.** In {sum(x['records'] for x in mp['cells']):,} public records, the number of species reported per map cell follows the number of records closely (rank correlation {mp['link_seen_effort']}). With effort made equal, the link vanishes ({mp['link_expected_effort']}).
 
-## 9. The Nilgiris and the Western Ghats
+## 9. Where to look next
+
+{c('howard')} gave the rule: information is worth the mistakes it is expected to prevent, and nothing if it could not change a decision. {c('canessa')} brought it to applied ecology.
+
+**What we took.** The expected value of sample information, which allows for a visit that misses an animal.
+**What we added.** It is worked out over our 16 possible histories of each species at each site, so a visit today counts for what it says about a loss in the past, and the plan is made again after every reviewed result. In simulated visits to {vv['sites']} confirmed sites with hidden labels, 30 units corrected {vv['new']:.0f} weighted mistakes. Planning by doubt alone corrected {vv['old']:.0f}, and visiting the largest raw declines {vv['raw']:.0f}.
+
+## 10. The Nilgiris and the Western Ghats
 
 {c('ramesh')} recorded restored and natural forest in the Western Ghats and found that birds told the sites apart where total sound did not, which argues for naming species over summing noise. {c('arasumani')} measured how plantations replaced two-thirds of the montane grassland in the nearby Palani Hills, the kind of change that makes real local losses likely. {c('ross')} asks for recorders to answer basic ecological questions and not only to raise alerts.
 
-## 10. Honest confidence
+## 11. Honest confidence
 
 {c('guo')} showed that modern networks are overconfident and that a single temperature repairs much of it. {c('bh')} controls the share of false discoveries when many tests are made at once. We fit one sharpness value per sense on calibration recordists, and test habitat links with false-discovery control.
 

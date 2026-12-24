@@ -9,7 +9,7 @@ import rollcall.predict as PR
 from rollcall.predict import K, FM, GM, FAMS, GROUPS, fuse, decide, pool_sound, sound_evidence, image_evidence, pool_image, brain
 from rollcall.species import SPECIES, KNOWN, INFO
 ROOT = Path(__file__).parents[1]; RAW = ROOT / "data/raw"; KI = {c: i for i, c in enumerate(KNOWN)}; rng = np.random.default_rng(0)
-C0 = dict(animal=.5, also=.5, leftover=.6, known=.6, unfamiliar=.5, clash=.75, family=.5, group=.6, sharp_sound=1., sharp_photo=1.)
+C0 = dict(animal=.5, also=.5, leftover=.6, known=.6, unfamiliar=.5, clash=.75, family=.5, group=.6, sharp_sound=1., sharp_photo=1., rival=.5)          # rival: tools/tune_rival.py
 def cuts_from_files():
     c = dict(C0); r = json.loads((ROOT / "outputs/eval_sound_strangers.json").read_text()); c["animal"], c["leftover"] = r["animal cut"], r["leftover cut"]; f = ROOT / "outputs/eval_image_strangers.json"; c["present"] = json.loads(f.read_text())["present cut"] if f.exists() else .5; return c
 def sounds():
@@ -23,8 +23,23 @@ def sounds():
 def images():
     z = np.load(RAW / "image_emb.npz"); M = pd.read_csv(RAW / "image_manifest.csv"); e = image_evidence(z["emb"].astype(np.float32), brain("image")); here = PR.presence(e["emb"], z["det"][:, 0], brain("image")); out = []
     for n, (i, k, d) in enumerate(zip(z["idx"], z["kind"], z["det"][:, 0])):
-        out.append(dict(what=str(k), split=M.split[i], code=M.code[i], role=M.role[i], r=dict(found=bool(here[n] > PR.cuts()["present"]), animal=float(here[n]), outcome=pool_image(e["species"][[n]], e["strange"][[n]], [1.]))))
+        out.append(dict(id=str(M.gbif[i]), what=str(k), split=M.split[i], code=M.code[i], role=M.role[i], r=dict(found=bool(here[n] > PR.cuts()["present"]), animal=float(here[n]), outcome=pool_image(e["species"][[n]], e["strange"][[n]], [1.]))))
     return out
+def finished(I):
+    """Swap in what the finished photo pipeline said about each test photo, from outline to answer (tools/evaluate_whole.py). Blurred and blocked photos keep the shorter route: animal already outlined."""
+    fs = sorted((RAW / "whole").glob("answers_*.npz"))
+    if not fs: return I
+    A = {}; [A.update({(i, d): dict(found=bool(f), animal=float(a), outcome=o) for i, d, f, o, a in zip(z["id"], z["damage"], z["found"], z["outcome"], z["animal"])}) for z in map(np.load, fs)]; out = []; lost = 0
+    for x in I:
+        if x["split"] in ("test", "stranger") and x["what"] in ("clean", "night"):
+            r = A.get((x["id"], x["what"]))
+            if r is None:
+                if x["split"] == "stranger" and x["what"] == "night": out.append(x)          # never sent through; only the confidence check uses them
+                else: lost += 1
+                continue
+            x = dict(x, r=r)
+        out.append(x)
+    print("finished pipeline used for", len(A), "photos; not available for", lost); return out
 def judge(*rs):
     o = [r["outcome"] for r in rs if r["found"]]
     if not o: return "noise", None, None
@@ -52,6 +67,7 @@ if __name__ == "__main__":
     cal = [x for x in S + I if x["split"] == "cal" and x["code"] in KI and x["r"]["found"]]; P = np.array([fuse([x["r"]["outcome"]], np.zeros(K))[0] for x in cal]); y = np.array([KI[x["code"]] for x in cal]); u = np.round(float(np.quantile(P[:, K], .92)), 3); s = P[:, :K].max(1); ok = P[:, :K].argmax(1) == y; kn = next((t for t in np.arange(.3, .9, .02) if ok[s >= t].mean() >= .9), .8); c["unfamiliar"], c["known"] = float(np.clip(u, .5, .8)), round(float(max(kn, .5, naming)), 2); (ROOT / "models/cuts.json").write_text(json.dumps(c, indent=1)); PR.cuts.cache_clear(); print("cuts", c); pick = lambda L, w, sp, f=lambda x: True: [x for x in L if x["what"] == w and x["split"] == sp and f(x)]
     if I:   # disagreement: the level that fewer than 1 in 20 same-species calibration pairs reach
         pr, *_ = pairs(S, I, "clean", "clean", "cal", KNOWN, 800); cl = [fuse([r["outcome"] for r in x["r"]], np.zeros(K))[1] for x in pr if all(r["found"] for r in x["r"])]; c["clash"] = round(float(np.quantile(cl, .95)), 3); print("clash cut", c["clash"]); (ROOT / "models/cuts.json").write_text(json.dumps(c, indent=1)); PR.cuts.cache_clear()
+    I = finished(I)
     for n, L, w, sp in [("sound: known species", S, "clean", "test"), ("sound: known species in rain, wind, engines", S, "noisy", "test"), ("sound: strangers", S, "clean", "stranger"), ("sound: no animal", S, "noise", "test")]: R[n] = table(pick(L, w, sp), n)
     if I:
         for w in ("clean", "night", "blur", "blocked"): R[f"photo: known species, {w}"] = table(pick(I, w, "test", lambda x: x["role"] == "known"), f"photo: known species, {w}")

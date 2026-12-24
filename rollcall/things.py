@@ -4,6 +4,7 @@ import json
 from functools import lru_cache
 import numpy as np
 from PIL import Image
+from .heads import unit
 from .sound import session, MODELS
 
 
@@ -22,6 +23,36 @@ def spot(im, floor=.08):
         cx, cy, w, h = b[0][i]; q = (max(0., (cx - w / 2) * W), max(0., (cy - h / 2) * H), min(W, (cx + w / 2) * W), min(H, (cy + h / 2) * H))
         if not out or iou(q, [x[:4] for x in out]).max() < .7: out.append((*map(float, q), float(c[i]), L[k[i]], bool(A[k[i]])))
     return out
+
+
+LEAFY = {"flower", "tree", "vase", "leaf", "grass", "vegetable", "cabbage", "potted plant"}
+
+
+@lru_cache
+def other_life():
+    """Names of insects, spiders, plants and fungi recorded in India (tools/encode_extra.py), as the photo encoder reads them."""
+    z = np.load(MODELS / "other_life.npz"); return dict(names=z["names"].astype(str), common=z["common"].astype(str), group=z["group"].astype(str), emb=unit(z["emb"].astype(np.float32)))
+
+
+@lru_cache
+def _split(): o = other_life(); a = np.isin(o["group"], ["insect", "spider"]); return a, ~a
+
+
+def kinds(U, B):
+    """How close a view comes to the nearest animal name, and to the nearest plant or fungus name."""
+    o = other_life(); a, p = _split(); return ((np.maximum((U @ B["all_names"].astype(np.float32).T).max(1), (U @ o["emb"][a].T).max(1)) - .2) * 20, ((U @ o["emb"][p].T).max(1) - .2) * 20)
+
+
+def nearest(u, B):
+    """The best animal name for one view, vertebrate or not: (scientific name, how clearly it wins, kind of animal)."""
+    o = other_life(); a, _ = _split(); s = np.r_[u @ B["all_names"].astype(np.float32).T, u @ o["emb"][a].T]; i = int(s.argmax()); q = np.exp((s - s.max()) * 100); return str(np.r_[B["all_labels"].astype(str), o["names"][a]][i]), round(float(1 / q.sum()), 3), str(np.r_[B["all_groups"].astype(str), o["group"][a]][i])
+
+
+def growing(u, B):
+    """Is a photo without an animal a plant or a fungus? (kind, scientific name, how clearly that name wins), or (None, None, 0)."""
+    o = other_life(); _, p = _split(); s = o["emb"][p] @ u; an, pl = (float(v[0]) / 20 + .2 for v in kinds(u[None], B)); i = int(s.argmax())
+    if pl < float(fit().get("plant_cut", .26)) or pl < an: return None, None, 0.
+    q = np.exp((s - s.max()) * 100); return str(o["group"][p][i]), str(o["names"][p][i]), float(1 / q.sum())
 
 
 SURE = .6      # no outline in 110 photos of objects and people reached this as a known species, and 2% of those in empty frames did (tools/train_things.py)
@@ -56,7 +87,7 @@ def fit(): z = np.load(MODELS / "things_fit.npz"); return {k: z[k] for k in z.fi
 
 def features(emb, old, md, wit, sure):
     """The clues, in the order the check was fitted on. Shared by tools/train_things.py and the live system."""
-    lg = lambda p: np.log(np.clip(p, .005, .995) / (1 - np.clip(p, .005, .995))); return np.hstack([emb * 10, np.asarray(old)[:, None] * .5, lg(np.asarray(md, float))[:, None] * .5, lg(np.asarray(wit, float).reshape(-1, 3)) * .7, np.asarray(sure, float).reshape(-1, 3)])
+    lg = lambda p: np.log(np.clip(p, .005, .995) / (1 - np.clip(p, .005, .995))); return np.hstack([emb * 10, np.asarray(old)[:, None] * .5, lg(np.asarray(md, float))[:, None] * .5, lg(np.asarray(wit, float).reshape(-1, 3)) * .7, np.asarray(sure, float).reshape(len(emb), -1)])
 
 
 def animal(emb, old, md, wit, sure): F = fit(); return 1 / (1 + np.exp(-(features(emb, old, md, wit, sure) @ F["w"] + F["b"])))

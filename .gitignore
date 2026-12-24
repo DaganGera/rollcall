@@ -16,3 +16,4 @@ data/raw_first/
 data/adaption/
 .env
 submission/
+field_log.sqlite*

@@ -1,6 +1,6 @@
 # Literature survey
 
-What earlier work solved, where it stops, what we took from it and what we added. Every reference was checked against OpenAlex or DataCite on 24 December 2026, and the numbers are from our own held-out tests, so each comparison is an experiment and not an opinion.
+What earlier work solved, where it stops, what we took from it and what we added. Every reference was checked against OpenAlex, DataCite or Crossref on 24 December 2026, and the numbers are from our own held-out tests, so each comparison is an experiment and not an opinion.
 
 ## The gap in one paragraph
 
@@ -80,11 +80,18 @@ We ran the main ideas on our ten hidden species (area under the curve; 0.5 is ch
 
 **The same bias in the real Nilgiris.** In 516,160 public records, the number of species reported per map cell follows the number of records closely (rank correlation 0.79). With effort made equal, the link vanishes (0.01).
 
-## 9. The Nilgiris and the Western Ghats
+## 9. Where to look next
+
+[Howard, 1966](#howard) gave the rule: information is worth the mistakes it is expected to prevent, and nothing if it could not change a decision. [Canessa et al., 2015](#canessa) brought it to applied ecology.
+
+**What we took.** The expected value of sample information, which allows for a visit that misses an animal.
+**What we added.** It is worked out over our 16 possible histories of each species at each site, so a visit today counts for what it says about a loss in the past, and the plan is made again after every reviewed result. In simulated visits to 60 confirmed sites with hidden labels, 30 units corrected 53 weighted mistakes. Planning by doubt alone corrected 43, and visiting the largest raw declines 35.
+
+## 10. The Nilgiris and the Western Ghats
 
 [Ramesh et al., 2023](#ramesh) recorded restored and natural forest in the Western Ghats and found that birds told the sites apart where total sound did not, which argues for naming species over summing noise. [Arasumani et al., 2018](#arasumani) measured how plantations replaced two-thirds of the montane grassland in the nearby Palani Hills, the kind of change that makes real local losses likely. [Ross et al., 2023](#ross) asks for recorders to answer basic ecological questions and not only to raise alerts.
 
-## 10. Honest confidence
+## 11. Honest confidence
 
 [Guo et al., 2017](#guo) showed that modern networks are overconfident and that a single temperature repairs much of it. [Benjamini and Hochberg, 1995](#bh) controls the share of false discoveries when many tests are made at once. We fit one sharpness value per sense on calibration recordists, and test habitat links with false-discovery control.
 
@@ -110,6 +117,7 @@ We ran the main ideas on our ten hidden species (area under the curve; 0.5 is ch
 - <a id="bh"></a>Yoav Benjamini, Yosef Hochberg (1995). Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing. *Journal of the Royal Statistical Society Series B (Statistical Methodology)*. <https://doi.org/10.1111/j.2517-6161.1995.tb02031.x>
 - <a id="whale"></a>Andrea Burns, Lauren Harrell, Bart van Merriënboer et al. (2025). Perch 2.0 transfers 'whale' to underwater tasks. *arXiv*. <https://doi.org/10.48550/arxiv.2512.03219>
 - <a id="hdbscan"></a>Ricardo J. G. B. Campello, Davoud Moulavi, Jörg Sander (2013). Density-Based Clustering Based on Hierarchical Density Estimates. *Lecture Notes in Computer Science*. <https://doi.org/10.1007/978-3-642-37456-2_14>
+- <a id="canessa"></a>Stefano Canessa, Gurutzeta Guillera-Arroita, José J. Lahoz-Monfort et al. (2015). When do we need more data? A primer on calculating the value of information for applied ecologists. *Methods in Ecology and Evolution*. <https://doi.org/10.1111/2041-210x.12423>
 - <a id="dino"></a>Mathilde Caron, Hugo Touvron, Ishan Misra et al. (2021). Emerging Properties in Self-Supervised Vision Transformers. *IEEE/CVF International Conference on Computer Vision (ICCV)*. <https://doi.org/10.1109/iccv48922.2021.00951>
 - <a id="chambert"></a>Thierry Chambert, J. Hardin Waddle, David A W Miller et al. (2017). A new framework for analysing automated acoustic species detection data: Occupancy estimation and optimization of recordings post‐processing. *Methods in Ecology and Evolution*. <https://doi.org/10.1111/2041-210x.12910>
 - <a id="denton"></a>Tom Denton, Scott Wisdom, John R. Hershey (2022). Improving Bird Classification with Unsupervised Sound Separation. *IEEE International Conference on Acoustics Speech and Signal Processing*. <https://doi.org/10.1109/icassp43922.2022.9747202>
@@ -121,6 +129,7 @@ We ran the main ideas on our ten hidden species (area under the curve; 0.5 is ch
 - <a id="msp"></a>Dan Hendrycks, Kevin Gimpel (2016). A Baseline for Detecting Misclassified and Out-of-Distribution Examples in Neural Networks. *arXiv*. <https://doi.org/10.48550/arxiv.1610.02136>
 - <a id="pw"></a>Andres Hernandez, Zhongqi Miao, Luisa Vargas et al. (2024). Pytorch-Wildlife: A Collaborative Deep Learning Framework for Conservation. *arXiv*. <https://doi.org/10.48550/arxiv.2405.12930>
 - <a id="hill"></a>Mark O. Hill (2011). Local frequency as a key to interpreting species occurrence data when recording effort is not known. *Methods in Ecology and Evolution*. <https://doi.org/10.1111/j.2041-210x.2011.00146.x>
+- <a id="howard"></a>Ronald A. Howard (1966). Information Value Theory. *IEEE Transactions on Systems Science and Cybernetics*. <https://doi.org/10.1109/tssc.1966.300074>
 - <a id="hurlbert"></a>Stuart H. Hurlbert (1971). The Nonconcept of Species Diversity: A Critique and Alternative Parameters. *Ecology*. <https://doi.org/10.2307/1934145>
 - <a id="isaac"></a>Nick J. B. Isaac, Arco J. Van Strien, Tom A. August et al. (2014). Statistics for citizen science: extracting signals of change from noisy ecological data. *Methods in Ecology and Evolution*. <https://doi.org/10.1111/2041-210x.12254>
 - <a id="neglabel"></a>Xue Jiang, Feng Liu, Zhen Fang et al. (2024). Negative Label Guided OOD Detection with Pretrained Vision-Language Models. *International Conference on Learning Representations*. <https://doi.org/10.48550/arxiv.2403.20078>

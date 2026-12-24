@@ -10,23 +10,23 @@ Written by `tools/build_results.py` from the files in `outputs/`. Test recordist
 | sound: known species in rain, wind, engines | 344 | 66.6% | 10.5% | 21.8% | 1.2% | 86.6% | 100.0% |
 | sound: strangers | 223 | 2.7% | 64.6% | 32.7% | 0.0% |  |  |
 | sound: no animal | 176 | 0.0% | 4.0% | 2.8% | 93.2% |  |  |
-| photo: known species, clean | 964 | 91.4% | 1.6% | 6.7% | 0.3% | 96.2% | 99.7% |
-| photo: known species, night | 964 | 60.4% | 12.4% | 25.6% | 1.6% | 76.9% | 96.4% |
+| photo: known species, clean | 964 | 88.2% | 0.9% | 9.5% | 1.3% | 96.1% | 99.3% |
+| photo: known species, night | 964 | 62.2% | 8.3% | 23.7% | 5.8% | 78.5% | 96.2% |
 | photo: known species, blur | 964 | 76.3% | 8.4% | 14.9% | 0.3% | 88.4% | 98.1% |
 | photo: known species, blocked | 964 | 72.7% | 10.6% | 15.1% | 1.6% | 86.3% | 98.7% |
-| photo: strangers | 1281 | 10.7% | 73.6% | 14.8% | 0.9% |  |  |
-| photo: foreign animals on trail cameras | 420 | 12.1% | 48.1% | 16.4% | 23.3% |  |  |
-| photo: empty trail-camera frames | 130 | 0.0% | 5.4% | 6.2% | 88.5% |  |  |
-| both, clean: fused | 1200 | 90.4% | 5.0% | 4.6% | 0.0% | 97.5% | 99.8% |
+| photo: strangers | 1281 | 8.7% | 70.0% | 20.3% | 1.0% |  |  |
+| photo: foreign animals on trail cameras | 420 | 17.6% | 38.3% | 13.6% | 30.5% |  |  |
+| photo: empty trail-camera frames | 130 | 4.6% | 1.5% | 3.1% | 90.8% |  |  |
+| both, clean: fused | 1200 | 90.4% | 5.1% | 4.5% | 0.0% | 97.5% | 99.8% |
 | both, clean: sound alone | 1200 | 53.3% | 18.2% | 28.5% | 0.0% | 76.4% | 99.7% |
-| both, clean: photo alone | 1200 | 89.7% | 2.7% | 7.5% | 0.1% | 96.1% | 99.9% |
-| both, rain and night photo: fused | 1200 | 79.8% | 9.8% | 10.4% | 0.0% | 89.0% | 97.6% |
+| both, clean: photo alone | 1200 | 86.7% | 1.8% | 10.8% | 0.7% | 97.1% | 99.4% |
+| both, rain and night photo: fused | 1200 | 79.0% | 10.3% | 10.5% | 0.2% | 88.7% | 98.3% |
 | both, rain and night photo: sound alone | 1200 | 49.2% | 24.3% | 24.0% | 2.5% | 71.3% | 100.0% |
-| both, rain and night photo: photo alone | 1200 | 58.3% | 13.8% | 26.4% | 1.5% | 76.5% | 95.6% |
-| both: strangers | 600 | 8.0% | 84.2% | 7.8% | 0.0% |  |  |
-| sound and photo of different species | 600 | 17.2% | 21.5% | 61.3% | 0.0% |  |  |
+| both, rain and night photo: photo alone | 1200 | 60.6% | 8.7% | 26.7% | 4.1% | 76.7% | 93.9% |
+| both: strangers | 600 | 8.7% | 81.7% | 9.7% | 0.0% |  |  |
+| sound and photo of different species | 600 | 17.8% | 23.3% | 58.8% | 0.0% |  |  |
 
-Confidence error when half of all animals are strangers: 0.039 (0 is perfect).
+Confidence error when half of all animals are strangers: 0.037 (0 is perfect).
 
 ## Sound recognition, by window and recording
 
@@ -222,3 +222,67 @@ When the photo's species is not on the list: 79.2% are flagged, and so are 2.7% 
  }
 }
 ```
+
+## Photos of anything at all
+
+Whole photos through the finished program, by `tools/evaluate_whole.py`. Half of the everyday, insect, spider, reptile, plant and fungus photos taught the animal check; these are the other half, by other photographers or of other objects.
+
+| Photo of | n | Names a Nilgiri species | Unfamiliar animal | Unsure | No animal | Says plant or fungus | Kind right when unfamiliar |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| coco: animal, clean | 244 | 19.3% | 54.9% | 21.3% | 4.5% |  |  |
+| coco: object, clean | 275 | 0.4% | 2.2% | 0.7% | 96.7% |  |  |
+| coco: person, clean | 60 | 0.0% | 1.7% | 0.0% | 98.3% |  |  |
+| empty: empty, clean | 130 | 4.6% | 1.5% | 3.1% | 90.8% |  |  |
+| empty: empty, night | 130 | 1.5% | 2.3% | 3.1% | 93.1% |  |  |
+| extra: fungus, clean | 62 | 0.0% | 4.8% | 1.6% | 93.5% | 11.3% |  |
+| extra: insect, clean | 180 | 1.1% | 83.9% | 12.8% | 2.2% |  | 99.3% |
+| extra: plant, clean | 247 | 0.8% | 3.6% | 2.0% | 93.5% | 65.6% |  |
+| extra: reptile, clean | 147 | 4.8% | 92.5% | 2.7% | 0.0% |  | 97.1% |
+| extra: spider, clean | 81 | 0.0% | 90.1% | 8.6% | 1.2% |  | 91.8% |
+| foreign: wild, clean | 420 | 17.6% | 38.3% | 13.6% | 30.5% |  |  |
+| known: wild, clean | 964 | 88.2% | 1.0% | 9.3% | 1.5% |  |  |
+| known: wild, night | 964 | 62.2% | 8.4% | 23.7% | 5.7% |  |  |
+| stranger: wild, clean | 1281 | 8.6% | 69.6% | 20.8% | 1.1% |  |  |
+
+## Answering from a supplied list, as the finished program does it
+
+The same 48 names, through `rollcall/anylist.py` itself.
+
+|  | Files | Right | Right if every species counts equally |
+| --- | --- | --- | --- |
+| photo, clean, never taught | 412 | 83.7% | 74.9% |
+| photo, clean, taught | 331 | 96.7% | 96.2% |
+| photo, night, never taught | 435 | 60.5% | 54.4% |
+| photo, night, taught | 322 | 76.1% | 73.1% |
+| sound, clean, never taught | 223 | 80.7% | 39.1% |
+| sound, clean, taught | 344 | 86.9% | 70.5% |
+
+## Grouping unfamiliar files in a new folder
+
+Ten species it was never taught. The likeness needed was chosen on other species.
+
+|  | Files grouped with their own kind | Files put in some group | Agreement with the true species (adjusted Rand index) |
+| --- | --- | --- | --- |
+| photo | 90.5% | 94.2% | 0.828 |
+| sound | 95.9% | 90.6% | 0.864 |
+
+## Choosing field visits
+
+Simulated visits to 45 of the 60 confirmed sites at a time, 150 rounds, labels hidden from the model. The planner always assumes that a visit finds 85% of the animals there and wrongly reports 2% of the others. The figures are mistakes corrected by 30 units, weighted by conservation importance.
+
+| What visits are really like | expected learning (now) | doubt alone (before) | largest raw declines | random |
+| --- | --- | --- | --- | --- |
+| visits really find 60% and misreport 2% | 27.1 | 15.1 | 9.8 | 17.1 |
+| visits really find 85% and misreport 2% | 53.3 | 42.9 | 35.0 | 36.9 |
+| visits really find 95% and misreport 2% | 63.9 | 54.3 | 45.4 | 45.5 |
+| visits really find 85% and misreport 10% | 39.7 | 29.8 | 23.6 | 24.8 |
+
+## The Ghost Population on sites and regions it had no labels for
+
+|  | Labels | Presence right | 95% range | Brier score | Log loss | Losses called | Of those, real | 95% range | Real losses found |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| tested on whole sites it had no labels for | 2400 | 91.9% | 90.6% to 93.0% | 0.0574 | 0.1909 | 76 | 86.8% | 78.3% to 94.3% | 65.3% |
+| tested on whole regions it had no labels for | 2400 | 92.2% | 91.0% to 93.5% | 0.058 | 0.1927 | 74 | 86.5% | 78.5% to 94.5% | 63.4% |
+| raw records |  |  |  |  |  | 121 | 38.8% |  | 46.5% |
+
+The model reads the unlabelled detections of every site, including the held-out ones. Only the labels are hidden.

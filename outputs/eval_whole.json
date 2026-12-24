@@ -1,0 +1,127 @@
+{
+ "coco: animal, clean": {
+  "photos": 244,
+  "known": 0.193,
+  "unfamiliar": 0.549,
+  "ambiguous": 0.213,
+  "noise": 0.045
+ },
+ "coco: object, clean": {
+  "photos": 275,
+  "known": 0.004,
+  "unfamiliar": 0.022,
+  "ambiguous": 0.007,
+  "noise": 0.967
+ },
+ "coco: person, clean": {
+  "photos": 60,
+  "known": 0.0,
+  "unfamiliar": 0.017,
+  "ambiguous": 0.0,
+  "noise": 0.983
+ },
+ "empty: empty, clean": {
+  "photos": 130,
+  "known": 0.046,
+  "unfamiliar": 0.015,
+  "ambiguous": 0.031,
+  "noise": 0.908
+ },
+ "empty: empty, night": {
+  "photos": 130,
+  "known": 0.015,
+  "unfamiliar": 0.023,
+  "ambiguous": 0.031,
+  "noise": 0.931
+ },
+ "extra: fungus, clean": {
+  "photos": 62,
+  "known": 0.0,
+  "unfamiliar": 0.048,
+  "ambiguous": 0.016,
+  "noise": 0.935,
+  "called_a_plant_or_fungus": 0.113,
+  "offers_a_name": 0.113,
+  "right_when_it_offers": 0.714
+ },
+ "extra: insect, clean": {
+  "photos": 180,
+  "known": 0.011,
+  "unfamiliar": 0.839,
+  "ambiguous": 0.128,
+  "noise": 0.022,
+  "given_a_wrong_name": 0.011,
+  "offers_a_name": 0.717,
+  "right_when_it_offers": 0.884,
+  "kind_right_when_unfamiliar": 0.993
+ },
+ "extra: plant, clean": {
+  "photos": 247,
+  "known": 0.008,
+  "unfamiliar": 0.036,
+  "ambiguous": 0.02,
+  "noise": 0.935,
+  "called_a_plant_or_fungus": 0.656,
+  "offers_a_name": 0.555,
+  "right_when_it_offers": 0.847
+ },
+ "extra: reptile, clean": {
+  "photos": 147,
+  "known": 0.048,
+  "unfamiliar": 0.925,
+  "ambiguous": 0.027,
+  "noise": 0.0,
+  "given_a_wrong_name": 0.048,
+  "offers_a_name": 0.653,
+  "right_when_it_offers": 0.635,
+  "kind_right_when_unfamiliar": 0.971
+ },
+ "extra: spider, clean": {
+  "photos": 81,
+  "known": 0.0,
+  "unfamiliar": 0.901,
+  "ambiguous": 0.086,
+  "noise": 0.012,
+  "given_a_wrong_name": 0.0,
+  "offers_a_name": 0.679,
+  "right_when_it_offers": 0.545,
+  "kind_right_when_unfamiliar": 0.918
+ },
+ "foreign: wild, clean": {
+  "photos": 420,
+  "known": 0.176,
+  "unfamiliar": 0.383,
+  "ambiguous": 0.136,
+  "noise": 0.305
+ },
+ "known: wild, clean": {
+  "photos": 964,
+  "known": 0.882,
+  "unfamiliar": 0.01,
+  "ambiguous": 0.093,
+  "noise": 0.015,
+  "top_species_right": 0.961,
+  "top_right_if_species_count_equally": 0.96,
+  "right_when_it_names_one": 0.993
+ },
+ "known: wild, night": {
+  "photos": 964,
+  "known": 0.622,
+  "unfamiliar": 0.084,
+  "ambiguous": 0.237,
+  "noise": 0.057,
+  "top_species_right": 0.788,
+  "top_right_if_species_count_equally": 0.768,
+  "right_when_it_names_one": 0.965
+ },
+ "stranger: wild, clean": {
+  "photos": 1281,
+  "known": 0.086,
+  "unfamiliar": 0.696,
+  "ambiguous": 0.208,
+  "noise": 0.011,
+  "given_a_wrong_name": 0.086,
+  "offers_a_name": 0.561,
+  "right_when_it_offers": 0.875
+ }
+}
