@@ -7,7 +7,7 @@ fetch("/api/extras").then(r => r.json()).then(({ game, adaption, adaption_cases 
 function play(g) {
   const N = 5, board = $("#board"); let set, at, score, theirs; const kinds = i => KIND[(G?.species[i] || {}).guild] || "";
   const deal = () => { const pool = [...g.rounds]; set = Array.from({ length: N }, () => pool.splice(Math.floor(Math.random() * pool.length), 1)[0]); at = 0; score = []; theirs = []; ask() };
-  const tally = () => $("#tally").innerHTML = [["You", score], ["Roll Call", theirs]].map(([n, s]) => `<div><span>${n}</span>${Array.from({ length: N }, (_, i) => `<i class="${s[i] === undefined ? "" : s[i] ? "yes" : "no"}"></i>`).join("")}</div>`).join("");
+  const tally = () => $("#tally").innerHTML = [["You", score], ["Varugai", theirs]].map(([n, s]) => `<div><span>${n}</span>${Array.from({ length: N }, (_, i) => `<i class="${s[i] === undefined ? "" : s[i] ? "yes" : "no"}"></i>`).join("")}</div>`).join("");
   function draw(r, shown) {
     const W = 760, L = 232, rh = 46, top = 74, X = t => L + 62 + t * 128; board.innerHTML = ""; board.setAttribute("viewBox", `0 0 ${W} ${top + rh * 10 + 8}`);
     board.append(el("rect", { x: 0, y: top + rh * r.row + 1, width: W, height: rh - 2, rx: 23, fill: "var(--fog)" })); ["First survey", "Second", "Third", "Latest"].forEach((w, t) => board.append(el("text", { x: X(t), y: 22, "text-anchor": "middle", "font-size": 18, class: "strong", text: w }), el("text", { x: X(t), y: 46, "text-anchor": "middle", "font-size": 16, text: `${Math.round(r.hours[t])} h listening` })));
@@ -21,10 +21,10 @@ function play(g) {
   }
   function tell(said) {
     const r = set[at], sys = r.there < .5, sp = `SP${String(r.row + 1).padStart(2, "0")}`; score[at] = said === r.gone; theirs[at] = sys === r.gone; draw(r, true); tally(); const sure = Math.round((sys ? 1 - r.there : r.there) * 100);
-    $("#askHead").textContent = `${score[at] ? "You are right." : "Not this time."} ${sp} ${r.gone ? "had left" : "was still there"}.`; $("#askBody").textContent = `Roll Call was ${sure}% sure that it ${sys ? "had left" : "was still there"}, without ever seeing the answer for this site. ${theirs[at] ? "It was right." : "It was wrong."}`;
+    $("#askHead").textContent = `${score[at] ? "You are right." : "Not this time."} ${sp} ${r.gone ? "had left" : "was still there"}.`; $("#askBody").textContent = `Varugai was ${sure}% sure that it ${sys ? "had left" : "was still there"}, without ever seeing the answer for this site. ${theirs[at] ? "It was right." : "It was wrong."}`;
     $("#askDo").innerHTML = `<button class="act" data-next="1">${at < N - 1 ? "Next one" : "See the score"}</button>`; $("#askDo button").focus({ preventScroll: true });
   }
-  function end() { const s = a => a.filter(Boolean).length; $("#askHead").textContent = `You got ${s(score)} of ${N}. Roll Call got ${s(theirs)}.`; $("#askBody").textContent = `Across all ${g.cases} silences like these with a confirmed answer, Roll Call is right ${g.system_right} times. Believing every silence is right ${g.truly_gone} times.`; $("#askDo").innerHTML = `<button class="act" data-again="1">Play five more</button>` }
+  function end() { const s = a => a.filter(Boolean).length; $("#askHead").textContent = `You got ${s(score)} of ${N}. Varugai got ${s(theirs)}.`; $("#askBody").textContent = `Across all ${g.cases} silences like these with a confirmed answer, Varugai is right ${g.system_right} times. Believing every silence is right ${g.truly_gone} times.`; $("#askDo").innerHTML = `<button class="act" data-again="1">Play five more</button>` }
   $("#askDo").onclick = e => { const d = e.target.dataset; if (d.say) tell(d.say === "1"); else if (d.next) ++at < N ? ask() : end(); else if (d.again) deal() };
   document.addEventListener("ghost", () => { if (set && score.length <= at) ask() }); deal();
 }
@@ -72,6 +72,6 @@ function proof(rows) {
   box.innerHTML = big.map((r, i) => `<figure><svg viewBox="0 0 220 220" role="img"></svg><figcaption><b></b><span>${PROOF[r[0]][0]}${PROOF[r[0]][2] ? "" : " (lower is better)"}</span></figcaption></figure>`).join(""); const F = [...box.children].map(f => { const s = f.querySelector("svg"); return { s, b: f.querySelector("b"), dots: Array.from({ length: 100 }, (_, k) => { const c = el("circle", { cx: 11 + (k % 10) * 22, cy: 11 + Math.floor(k / 10) * 22, r: 8, style: `transition-delay:${k * 5}ms` }); s.append(c); return c }) } });
   const show = () => { F.forEach(({ s, b, dots }, i) => { const r = big[i], [t, , good] = PROOF[r[0]], v = parseFloat(mine ? r[1] : r[2]); b.textContent = Math.round(v) + "%"; s.setAttribute("aria-label", `${t}: ${v} of 100`); dots.forEach((c, k) => { const on = k < Math.round(v); c.setAttribute("r", on ? 8 : 3); c.setAttribute("fill", on ? (good ? "var(--kurinji)" : "var(--ember)") : "var(--haze)") }) }); document.querySelectorAll("#who button").forEach(b => b.setAttribute("aria-checked", (b.dataset.m === "1") === mine)) };
   $("#who").onclick = e => { if (e.target.dataset.m) { mine = e.target.dataset.m === "1"; show() } }; mine = false; show(); new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); setTimeout(() => { mine = true; show() }, 1100) } }, { threshold: .3 }).observe(box);
-  table($("#proofTable"), [["What we tested"], ["Roll Call", "n"], ["Without it", "n"]], rows.filter(r => PROOF[r[0]]).map(r => [PROOF[r[0]][0], r[1], r[2].replace("Perch 2 as published", "published model").replace("BioCLIP 2 as published", "published model").replace(/a plain classifier/g, "ordinary classifier")]));
+  table($("#proofTable"), [["What we tested"], ["Varugai", "n"], ["Without it", "n"]], rows.filter(r => PROOF[r[0]]).map(r => [PROOF[r[0]][0], r[1], r[2].replace("Perch 2 as published", "published model").replace("BioCLIP 2 as published", "published model").replace(/a plain classifier/g, "ordinary classifier")]));
 }
 document.addEventListener("ghost", e => { peaks(e.detail); proof(e.detail.proof) });

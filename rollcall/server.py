@@ -11,7 +11,7 @@ from .field import Mission
 from .notes import check as note_check
 from .predict import predict, plain, num, SOUND_EXT, IMAGE_EXT
 ROOT = Path(__file__).parents[1]; OUT = ROOT / "outputs"
-app = FastAPI(title="Roll Call", docs_url="/docs")
+app = FastAPI(title="Varugai", docs_url="/docs")
 app.mount("/web", StaticFiles(directory=ROOT / "web"), name="web")
 
 
@@ -33,11 +33,11 @@ def proof():
 
 @app.get("/api/ghost")
 def ghost():
-    o = OUT / "ghost"; q = pd.read_csv(o / "occupancy_probabilities.csv"); v = pd.read_csv(o / "site_species_verdicts.csv"); s = pd.read_csv(o / "sensor_roll_call.csv"); summ = json.loads((o / "summary.json").read_text())
+    o = OUT / "ghost"; q = pd.read_csv(o / "occupancy_probabilities.csv"); v = pd.read_csv(o / "site_species_verdicts.csv"); summ = json.loads((o / "summary.json").read_text())
     n = len(summ["species"]); sites = q.iloc[::4 * n][["site_id", "region"]].reset_index(drop=True); order = sites.sort_values(["region", "site_id"], key=lambda c: c.map({"NORTH": 0, "CENTRAL": 1, "SOUTH": 2}).fillna(c) if c.name == "region" else c).index.to_numpy()
     high = pd.read_csv(ROOT / "data/ghost/sites.csv").set_index("site_id").elevation_m.pipe(pd.to_numeric, errors="coerce").pipe(lambda s: s.fillna(s.median())).to_dict()
     cells = np.concatenate([np.arange(n) + i * n for i in order]); Q, R = q.probability.to_numpy().reshape(-1, 4), q.detected_raw.to_numpy().reshape(-1, 4)
-    return JSONResponse(dict(species=[dict(id=a, guild=b) for a, b in zip(summ["species"], summ["guild"])], sites=[dict(id=sites.site_id[i], region=sites.region[i], elevation=float(high.get(sites.site_id[i], 0))) for i in order], q=Q[cells].round(3).tolist(), raw=R[cells].tolist(), verdict=v.verdict.to_numpy()[cells].tolist(), trends=pd.read_csv(o / "trend_verdicts.csv").to_dict("records"), field=pd.read_csv(o / "field_plan.csv").to_dict("records"), regions=pd.read_csv(o / "region_priority.csv").to_dict("records"), sensors=s.head(8).to_dict("records"), proof=proof()))
+    return JSONResponse(dict(species=[dict(id=a, guild=b) for a, b in zip(summ["species"], summ["guild"])], sites=[dict(id=sites.site_id[i], region=sites.region[i], elevation=float(high.get(sites.site_id[i], 0))) for i in order], q=Q[cells].round(3).tolist(), raw=R[cells].tolist(), verdict=v.verdict.to_numpy()[cells].tolist(), trends=pd.read_csv(o / "trend_verdicts.csv").to_dict("records"), field=pd.read_csv(o / "field_plan.csv").fillna({"equipment": ""}).to_dict("records"), regions=pd.read_csv(o / "region_priority.csv").to_dict("records"), sensors=pd.read_csv(o / "equipment_to_check.csv").to_dict("records"), proof=proof()))
 
 
 SOUND_BREAKS, IMAGE_BREAKS, LIMIT = {"rain", "mute", "short", "clip"}, {"night", "blur", "block"}, 60_000_000

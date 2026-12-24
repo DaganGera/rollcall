@@ -4,7 +4,7 @@ What earlier work solved, where it stops, what we took from it and what we added
 
 ## The gap in one paragraph
 
-Wildlife recognition and occupancy statistics grew up apart. Recognition papers report accuracy on clips and photos and stop there. Occupancy papers mostly begin after detection, with the detector's output as their input. In between sits the question this mission asks: when a species falls silent, is it the forest or the sensor? Answering it needs a recogniser that knows its own hit rate, a detector that admits what it has never seen, and a trend model that can suspect the equipment. Roll Call joins the three.
+Wildlife recognition and occupancy statistics grew up apart. Recognition papers report accuracy on clips and photos and stop there. Occupancy papers mostly begin after detection, with the detector's output as their input. In between sits the question this mission asks: when a species falls silent, is it the forest or the sensor? Answering it needs a recogniser that knows its own hit rate, a detector that admits what it has never seen, and a trend model that can suspect the equipment. Varugai joins the three.
 
 ## 1. Recognising wildlife from sound
 

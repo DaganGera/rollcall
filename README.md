@@ -1,6 +1,8 @@
-# Roll Call
+# வருகை · Varugai
 
-A teacher calling names knows two kinds of silence: the pupil is absent, or the pupil is there and did not answer. Forest sensors do not know the difference. Roll Call does.
+**வருகை** (*va-ru-gai*) is the Tamil word a school uses for attendance: who is here today. The project began as Roll Call, and the code package, the repository and the demo address keep that name.
+
+A teacher calling names knows two kinds of silence: the pupil is absent, or the pupil is there and did not answer. Forest sensors do not know the difference. Varugai does.
 
 It listens to recordings and looks at camera-trap photos from the Nilgiris, names the species it knows, says so when it meets one it does not, and works out which "disappearances" are real and which are only a failing microphone.
 
@@ -16,7 +18,7 @@ Give it a photo with several animals and each one gets its own name, or an hones
 
 ![Ten species at 120 sites, showing where each one most likely still lives](docs/register.png)
 
-**Play it:** the dashboard has a guessing game built from real confirmed sites. An animal has gone silent. Has it left, or was it only missed? Roll Call is right on 64 of the 75 cases, and it never saw the answer for the site it is judging. Believing every silence is right on 47.
+**Play it:** the dashboard has a guessing game built from real confirmed sites. An animal has gone silent. Has it left, or was it only missed? Varugai is right on 64 of the 75 cases, and it never saw the answer for the site it is judging. Believing every silence is right on 47.
 
 ![The guessing game: ten species, four surveys and one silence to judge](docs/game.png)
 
@@ -26,7 +28,8 @@ Give it a photo with several animals and each one gets its own name, or an hones
 - **SP02 and SP08 only look as if they are declining, and SP09 only looks as if it is growing.** Shorter recordings and new firmware explain most of it.
 - **Raw records suggest five links between species and habitat. Confirmed sites support one.**
 - **North is the most urgent region, closely followed by Central.** North holds the most unresolved doubt, Central the most expected losses. SP07, SP01 and SP03 are being lost most in all three.
-- The field plan spends all 30 units on 16 blind sites, with at least two in every region. It is worked out again after every visit.
+- The field plan spends all 30 units on 17 blind sites, with at least two in every region. It is worked out again after every visit.
+- **Nine microphones and cameras probably need repair.** `equipment_to_check.csv` says which and why, and the field plan says where a visit can deal with one. The idea of a repair list came from team CODESTRIKES.
 
 ## How often it is right
 
@@ -36,11 +39,11 @@ Every row is measured on sites, recordists and photographers kept out of trainin
 
 | Question | This system | Simple alternative |
 | --- | --- | --- |
-| When it says a species was lost, it was | 86% | 39% (raw records) |
-| Average error in a species trend, in points | 4.4 | 11.7 (raw records) |
+| When it says a species was lost, it was | 89% | 39% (raw records) |
+| Average error in a species trend, in points | 3.7 | 11.7 (raw records) |
 | 90% trend intervals that contain the truth | 90% | none given |
 | Species present or absent, correct | 92% | none measured |
-| Error score with silently muted sensors (log loss, lower is better) | 0.235 | 0.284 (same model, no roll call) |
+| Error score with silently muted sensors (log loss, lower is better) | 0.231 | 0.272 (same model, no roll call) |
 | Species right from sound and photo together | 98% | 97% (photo alone), 76% (sound alone) |
 | The same in heavy noise and night vision | 89% | 77% (photo alone), 71% (sound alone) |
 | Species right from a recording | 88% | 84% (Perch 2 as published) |
@@ -54,6 +57,8 @@ Every row is measured on sites, recordists and photographers kept out of trainin
 | Background noise given a species name | 0% | 100% (a plain classifier) |
 
 <!-- end -->
+
+**On the newest field sightings, species nobody chose** ([last table](docs/RESULTS.md#new-sightings-from-the-field)): right on 72% of 229 photos and wrong on 4%; right on 61% and 79% of two sets of recordings and wrong on 9% and 4%; silent, or too broad, on the rest. It named no animal in 60 photos of plants. It named none of the frog calls.
 
 ## Literature survey
 
@@ -85,7 +90,7 @@ python -m rollcall.predict --folder test_data --meta context.csv --out predictio
 python -m rollcall.predict call.wav photo.jpg --elevation 1900 --hour 6
 ```
 
-`context.csv` is optional: `name, elevation, hour, habitat`. Unfamiliar files that seem to show the same animal share a number in the `pattern` column, a second copy of a file is named in `duplicate_of`, and `predictions_patterns.json` describes each group. Whenever an animal is found the output holds a `best_guess`, even if the status is `unfamiliar` or `ambiguous`, so it can be scored as a plain classifier too. The API takes the same inputs at `POST /api/predict` and `POST /api/batch`.
+`context.csv` is optional: `name, elevation, hour, habitat`. Unfamiliar files that seem to show the same animal share a number in the `pattern` column, a second copy of a file is named in `duplicate_of`, and `predictions_patterns.json` describes each group. `shortlist` holds every answer still likely enough to matter (in tests it held the right one for 91% of clean recordings and 99% of clean photos, with about two names on it), and `predictions_calls.csv` says who calls when. For a long recording only its twelve liveliest five-second windows are judged. Whenever an animal is found the output holds a `best_guess`, even if the status is `unfamiliar` or `ambiguous`, so it can be scored as a plain classifier too. The API takes the same inputs at `POST /api/predict` and `POST /api/batch`.
 
 Answer in your own words. Give any list of names, common or scientific, and it picks from the list, offline. It works even for species it was never trained on, because the photo encoder reads the name and the sound encoder knows 14,597 species. `noise` and `unknown` are understood too. With `--train`, it learns from a folder of labelled examples first:
 
@@ -102,7 +107,7 @@ python -m rollcall.ghost_report data/ghost outputs/ghost
 
 ## The seven ideas
 
-**1. Roll call.** If one species goes quiet at a site, perhaps it left. If every species goes quiet on the same microphone in the same survey, the microphone is ill. The model gives each sensor a hidden health state, judged for each species only from the *other* species there, so a species can never vouch for itself. All 16 possible histories of presence are weighed, not just the likeliest. *With microphones muted at random, removing this one idea raises the error score from about 0.24 to 0.29.*
+**1. Roll call.** If one species goes quiet at a site, perhaps it left. If every species goes quiet on the same microphone in the same survey, the microphone is ill. The model gives each sensor a hidden health state, judged for each species only from the *other* species there, so a species can never vouch for itself. All 16 possible histories of presence are weighed, not just the likeliest. *With microphones muted at random, removing this one idea raises the error score from 0.23 to 0.27.* A second, plainer model also hears the answers that never arrived and how strong each "no" was, and looks at how the forest changed since the last survey. The two opinions are averaged. Those ideas came from reading two other Ooty Hacks entries, Protectech and Cranial Remission; the code is ours.
 Code: `rollcall/ghost_model.py`. Check: `python tools/bench_ghost.py`.
 
 **2. Replaying history.** To learn why a count changed, we replay every survey as if the recording time, weather and firmware had never changed, and share the difference fairly between the causes (Shapley values).
@@ -130,7 +135,7 @@ python -m rollcall.field result SITE-114 --seen SP04 --not-seen SP07 --by ravi #
 python -m rollcall.field review R-0001 --by meena                              # now it does, and the plan changes
 ```
 
-![The field plan on the dashboard: sixteen flagged sites on three hills, and a practice visit asking what was seen](docs/field.png)
+![The field plan on the dashboard: seventeen flagged sites on three hills, and a practice visit asking what was seen](docs/field.png)
 
 Results go into a local file that is only ever added to. A second person has to approve each one, an unusable visit costs effort but changes no odds, a retraction is a new entry rather than a deletion, and the same entry sent twice counts once. On the dashboard, under *Where to go*, you can practise a visit without saving anything.
 
@@ -169,7 +174,11 @@ Check: `python tools/build_map.py`.
 
 Ten species, among them the great hornbill, Nilgiri tahr and dhole, were never taught to it. Six signals can give a stranger away: low confidence, a narrow margin, entropy, distance to the nearest example, distance to the eight nearest, and either the leftover (sound) or a better-fitting name from 1,278 other species (photo). The scorer that combines them learned from *pseudo-strangers*, groups of known species hidden from it in turn. The real ten were only used for testing.
 
-**It still offers a name.** The photo is compared with 1,278 species that could occur in India, and the sound with 14,597. On photos of the ten species it never met, the first name is right 72% of the time and one of the first five 88%. It only says the name aloud when the match is strong; then it is right 86% of the time by photo and 81% by sound. The answer still counts as unfamiliar. Two of the ten are beyond it: the Nilgiri sholakili (0%) and the star-eyed bush frog (19%), which it takes for close relatives. Check: `python tools/eval_leads.py`.
+**It still offers a name.** Photos are compared only with the 1,278 species that could occur in India, and sounds with the 900 that live in or near these hills, so a call from the hills is never answered with an American bird. On photos of the ten species it never met, the first name is right 72% of the time and one of the first five 88%. It only says the name aloud when the match is strong; then it is right 86% of the time by photo.
+
+For calls, a second listener joins in: BirdNET+, trained by another group. A small model weighs both listeners with how widespread each species is (`rollcall/second_ear.py`). On 142 recordings from southern and central India, all newer than BirdNET+'s training data, the finished program names 92% and is right in 92% of those (`outputs/eval_second_ear.json`; the limit for saying a name was chosen with these in view, so this is slightly flattering). It costs one right name in 118 recordings of taught species. Using BirdNET+ was the idea of team Cranial Remission. It knows few frogs, and those mostly stay unnamed.
+
+If such a species fits a call clearly better than the one on our list, the listed name is withheld (`tools/tune_rival_sound.py`). The answer still counts as unfamiliar. Two of the ten are beyond it: the Nilgiri sholakili (0%) and the star-eyed bush frog (19%), which it takes for close relatives. Check: `python tools/eval_leads.py`.
 
 Unfamiliar observations are then grouped by likeness. Each group is checked for the dull explanations first: background noise, empty frames, or one recorder that made nearly all of it.
 
@@ -194,7 +203,7 @@ Tests: `pytest -n 3`.
 
 ## What to know before trusting it
 
-- Perch 2 and BioCLIP 2 were trained by others on public archives such as Xeno-canto and iNaturalist. Our test files, and the "strangers", may have been among them. Our own training never saw them, but the encoders might have.
+- Perch 2 and BioCLIP 2 were trained by others on public archives such as Xeno-canto and iNaturalist. Our test files, and the "strangers", may have been among them. Our own training never saw them, but the encoders might have. BirdNET+ learned from iNaturalist up to 12 January 2026, so the second listener is only judged on recordings added after that.
 - The list of 1,278 names includes the ten hidden species, as any real species list would. Without them the photo stranger score falls from AUC 0.98 to 0.93. About one lion-tailed macaque in eight is still called a Nilgiri langur.
 - The 88% for recordings follows the species mix of the test set. If every species counts equally it is 77%, because the rarer ones have few recordings to learn from. Running the real files through the finished program gives 80% for sound and 96% for photos on that more even mix (`python tools/check_live.py 0 1`).
 - Three of the ten hidden species look so much like a close relative that they make up half of the wrong names: the lion-tailed macaque, the Nilgiri sholakili and the star-eyed bush frog.
@@ -234,6 +243,7 @@ python tools/build_proof.py && python tools/build_results.py && python tools/bui
 | ESC-50 | Rain, wind, engines | CC BY-NC 3.0 |
 | Caltech Camera Traps (LILA): 1,120 frames | Empty frames and foreign animals | CDLA-Permissive |
 | Perch 2, ONNX conversion | Sound encoder, frozen | Apache-2.0 |
+| [BirdNET+ V3.0](https://zenodo.org/records/24362980) | Second listener, names calls that are not on the list; its range model chose the 900 local species | Apache-2.0 |
 | BioCLIP 2, 8-bit | Photo encoder, top layers retrained without labels (night school), and text encoder | MIT |
 | eBird taxonomy and iNaturalist | Common names of species | Names only |
 | MegaDetector v6 (YOLOv9-c) | Finding animals in photos | See its Zenodo record 15398270; YOLOv9 code is GPL/AGPL family |
@@ -241,6 +251,6 @@ python tools/build_proof.py && python tools/build_results.py && python tools/bui
 | COCO 2017 validation photos | Fitting and testing the "is it an animal?" check | Annotations CC BY 4.0; photos under their Flickr licences |
 | [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) | Real heights of the Nilgiris on the opening page | Public data; sources listed on its page |
 | three.js, Lenis | Drawing the hills, smooth scrolling | MIT |
-| Imbue, Instrument Sans | Typefaces | SIL Open Font Licence |
+| Imbue, Instrument Sans, Noto Serif Tamil | Typefaces | SIL Open Font Licence |
 
 The collected media is not redistributed here. The few demo files are credited in [web/samples/CREDITS.md](web/samples/CREDITS.md). Because most of the training media is non-commercial, treat the trained heads as non-commercial too.

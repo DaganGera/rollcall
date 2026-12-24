@@ -5,6 +5,7 @@ What each part is, what it learned from, and when not to use it. Scores are in [
 | Part | What it is | Learned from | Trained by us? |
 | --- | --- | --- | --- |
 | Sound encoder | Perch 2, frozen | Public bird and wildlife recordings | No |
+| Second listener (names calls off the list) | BirdNET+ V3.0, frozen; seven weights and a limit fitted by us | Public wildlife recordings up to spring 2026 | No |
 | Photo encoder | BioCLIP 2, 8-bit, top layers retrained | *Night school*: 4,333 unlabelled photos of Indian wildlife, plus our training photos | Yes, without labels |
 | Animal finder | MegaDetector v6 | Public camera-trap collections | No |
 | Everyday-object finder | D-FINE-S | Objects365 | No |

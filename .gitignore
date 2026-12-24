@@ -17,3 +17,4 @@ data/adaption/
 .env
 submission/
 field_log.sqlite*
+arena/results/

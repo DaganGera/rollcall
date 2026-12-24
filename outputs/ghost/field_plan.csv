@@ -1,17 +1,18 @@
-site_id,region,cost,value,look_for
-SITE-114,NORTH,1,7.813,"SP07 (present now 54%, lost 45%); SP04 (present now 47%, lost 1%); SP03 (present now 38%, lost 62%)"
-SITE-113,CENTRAL,3,6.13,"SP07 (present now 37%, lost 63%); SP01 (present now 32%, lost 67%); SP03 (present now 45%, lost 54%)"
-SITE-087,SOUTH,3,5.904,"SP04 (present now 60%, lost 40%); SP01 (present now 47%, lost 50%); SP09 (present now 22%, lost 78%)"
-SITE-100,CENTRAL,4,5.5,"SP04 (present now 47%, lost 53%); SP03 (present now 68%, lost 32%); SP06 (present now 52%, lost 48%)"
-SITE-001,CENTRAL,2,5.422,"SP07 (present now 40%, lost 60%); SP01 (present now 32%, lost 59%); SP03 (present now 37%, lost 62%)"
-SITE-102,CENTRAL,4,5.222,"SP07 (present now 38%, lost 62%); SP04 (present now 40%, lost 3%); SP09 (present now 56%, lost 0%)"
-SITE-041,CENTRAL,1,4.986,"SP09 (present now 34%, lost 63%); SP07 (present now 25%, lost 75%); SP03 (present now 37%, lost 61%)"
-SITE-038,CENTRAL,3,3.903,"SP07 (present now 60%, lost 40%); SP04 (present now 19%, lost 0%); SP09 (present now 17%, lost 0%)"
-SITE-004,NORTH,1,3.625,"SP01 (present now 56%, lost 44%); SP04 (present now 23%, lost 1%); SP02 (present now 58%, lost 10%)"
-SITE-015,NORTH,2,3.409,"SP04 (present now 41%, lost 59%); SP02 (present now 44%, lost 4%); SP03 (present now 10%, lost 90%)"
-SITE-062,NORTH,1,3.237,"SP07 (present now 14%, lost 86%); SP04 (present now 23%, lost 13%); SP06 (present now 60%, lost 40%)"
-SITE-099,SOUTH,1,3.111,"SP01 (present now 38%, lost 18%); SP04 (present now 29%, lost 11%); SP05 (present now 39%, lost 0%)"
-SITE-026,NORTH,1,2.758,"SP09 (present now 42%, lost 38%); SP07 (present now 21%, lost 0%); SP04 (present now 15%, lost 0%)"
-SITE-088,SOUTH,1,2.165,"SP08 (present now 36%, lost 64%); SP09 (present now 31%, lost 26%); SP04 (present now 9%, lost 1%)"
-SITE-083,SOUTH,1,2.0,"SP04 (present now 41%, lost 2%); SP07 (present now 21%, lost 10%); SP03 (present now 3%, lost 8%)"
-SITE-040,CENTRAL,1,1.872,"SP08 (present now 26%, lost 74%); SP09 (present now 13%, lost 72%); SP07 (present now 7%, lost 1%)"
+site_id,region,cost,value,look_for,equipment
+SITE-114,NORTH,1,7.662,"SP07 (present now 60%, lost 39%); SP04 (present now 45%, lost 1%); SP03 (present now 44%, lost 56%)",
+SITE-113,CENTRAL,3,6.421,"SP07 (present now 47%, lost 53%); SP03 (present now 49%, lost 51%); SP01 (present now 21%, lost 78%)",
+SITE-041,CENTRAL,1,5.592,"SP07 (present now 28%, lost 72%); SP09 (present now 36%, lost 60%); SP03 (present now 48%, lost 50%)",
+SITE-102,CENTRAL,4,5.488,"SP07 (present now 40%, lost 60%); SP09 (present now 50%, lost 0%); SP04 (present now 61%, lost 5%)",
+SITE-100,CENTRAL,4,5.453,"SP04 (present now 60%, lost 40%); SP03 (present now 58%, lost 42%); SP06 (present now 55%, lost 45%)",
+SITE-001,CENTRAL,2,5.339,"SP07 (present now 39%, lost 61%); SP01 (present now 35%, lost 61%); SP03 (present now 35%, lost 65%)",
+SITE-004,NORTH,1,4.151,"SP01 (present now 51%, lost 49%); SP04 (present now 20%, lost 1%); SP10 (present now 69%, lost 31%)",
+SITE-087,SOUTH,3,4.138,"SP01 (present now 30%, lost 66%); SP04 (present now 72%, lost 28%); SP09 (present now 23%, lost 77%)",check the camera
+SITE-062,NORTH,1,4.023,"SP04 (present now 33%, lost 9%); SP07 (present now 14%, lost 86%); SP03 (present now 68%, lost 31%)",
+SITE-026,NORTH,1,3.765,"SP09 (present now 45%, lost 44%); SP07 (present now 26%, lost 0%); SP04 (present now 18%, lost 0%)",
+SITE-099,SOUTH,1,3.749,"SP07 (present now 24%, lost 48%); SP04 (present now 32%, lost 11%); SP01 (present now 41%, lost 17%)",check the microphone
+SITE-047,NORTH,2,3.613,"SP07 (present now 18%, lost 82%); SP01 (present now 25%, lost 43%); SP03 (present now 23%, lost 75%)",
+SITE-015,NORTH,2,3.397,"SP04 (present now 42%, lost 58%); SP02 (present now 48%, lost 3%); SP03 (present now 8%, lost 92%)",
+SITE-088,SOUTH,1,2.706,"SP08 (present now 39%, lost 61%); SP09 (present now 45%, lost 15%); SP04 (present now 11%, lost 1%)",
+SITE-083,SOUTH,1,1.905,"SP04 (present now 32%, lost 2%); SP07 (present now 26%, lost 11%); SP09 (present now 3%, lost 2%)",
+SITE-040,CENTRAL,1,1.507,"SP09 (present now 15%, lost 74%); SP08 (present now 14%, lost 86%); SP07 (present now 7%, lost 1%)",
+SITE-077,NORTH,1,0.895,"SP10 (present now 28%, lost 72%); SP04 (present now 9%, lost 2%); SP09 (present now 84%, lost 0%)",

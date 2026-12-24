@@ -1,0 +1,33 @@
+{
+ "limit": 0.0639,
+ "sound, clean": {
+  "n": 344,
+  "holds_the_truth": 0.907,
+  "names_on_it": 2.06
+ },
+ "sound, noisy": {
+  "n": 340,
+  "holds_the_truth": 0.888,
+  "names_on_it": 2.05
+ },
+ "photo, clean": {
+  "n": 951,
+  "holds_the_truth": 0.989,
+  "names_on_it": 1.52
+ },
+ "photo, night": {
+  "n": 908,
+  "holds_the_truth": 0.874,
+  "names_on_it": 1.91
+ },
+ "sound, never taught": {
+  "n": 223,
+  "holds_the_truth": 0.996,
+  "names_on_it": 2.1
+ },
+ "photo, never taught": {
+  "n": 1268,
+  "holds_the_truth": 0.998,
+  "names_on_it": 1.6
+ }
+}

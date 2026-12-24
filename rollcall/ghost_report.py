@@ -82,6 +82,14 @@ def visit_value(D, Q3, lost):
     g = D["grid"].iloc[::4]; wt = g.conservation_weight.fillna(1).to_numpy(); n = len(D["species"]); v = wt * (np.minimum(Q3, 1 - Q3) + np.minimum(lost, 1 - lost)); return v.reshape(-1, n).sum(1), v.reshape(-1, n)
 
 
+def equipment(H, field, sure=.5):
+    """What to repair: every sensor more likely ill than well in the latest wave, in plain words. The field plan says which of them its visits can deal with."""
+    last = H[(H.wave == H.wave.max()) & (H.p_faulty > sure)].sort_values("p_faulty", ascending=False); visit = set(field.site_id)
+    def why(h, f): return " and ".join(([f"catches about {h:.0%} of what it should"] if h < .8 else []) + ([f"gives {f:.1f} times the usual false alarms"] if f > 1.5 else [])) or "behaves unlike a working sensor"
+    E = pd.DataFrame([dict(site_id=r.site_id, sensor={"audio": "microphone"}.get(r.sensor, r.sensor), chance_faulty=round(r.p_faulty, 2), what_is_wrong=why(r.hearing, r.false_alarm_factor), on_the_field_plan=r.site_id in visit) for r in last.itertuples()], columns=["site_id", "sensor", "chance_faulty", "what_is_wrong", "on_the_field_plan"])
+    bring = E.groupby("site_id").sensor.agg(lambda x: "check the " + " and the ".join(x)); return E, field.assign(equipment=field.site_id.map(bring).fillna(""))
+
+
 def _boot(a):
     folder, seed = a; D = load(folder); g = D["grid"]; w = np.random.default_rng(seed).exponential(size=len(D["sites"])); M = RollCall().fit(D, weight=np.repeat(w / w.mean(), 4 * len(D["species"]))); return M.q, M.path
 
@@ -110,10 +118,10 @@ def run(folder, out=None, boots=12, workers=6, budget=30, per_region=2):
     F_ = []
     for i in sorted(pick, key=lambda i: -value[i]):
         top = np.argsort(-each[i])[:3]; F_.append(dict(site_id=si.site_id[i], region=si.region[i], cost=int(si.audit_cost[i]), value=round(value[i], 3), look_for="; ".join(f"{D['species'].species_id[j]} (present now {Q[i * n + j, 3]:.0%}, lost {V.p_lost[i * n + j]:.0%})" for j in top)))
-    F_ = pd.DataFrame(F_); rep = dict(sites=len(si), blind=int(blind.sum()), units_spent=int(F_.cost.sum()), sites_chosen=len(F_), verdicts_blind=V[V.split == "BLIND"].verdict.value_counts().to_dict(), repairs=D["log"], species=list(D["species"].species_id), guild=list(D["species"].guild), curves=curves)
+    F_ = pd.DataFrame(F_); EQ, F_ = equipment(H, F_); rep = dict(sites=len(si), blind=int(blind.sum()), units_spent=int(F_.cost.sum()), sites_chosen=len(F_), verdicts_blind=V[V.split == "BLIND"].verdict.value_counts().to_dict(), repairs=D["log"], species=list(D["species"].species_id), guild=list(D["species"].guild), curves=curves)
     if out:
         o = Path(out); o.mkdir(parents=True, exist_ok=True)
-        for t, f in ((occ, "occupancy_probabilities"), (V, "site_species_verdicts"), (T, "trend_verdicts"), (H, "sensor_roll_call"), (F_, "field_plan"), (P_, "region_priority"), (R, "counterfactual_replay")): t.to_csv(o / f"{f}.csv", index=False)
+        for t, f in ((occ, "occupancy_probabilities"), (V, "site_species_verdicts"), (T, "trend_verdicts"), (H, "sensor_roll_call"), (EQ, "equipment_to_check"), (F_, "field_plan"), (P_, "region_priority"), (R, "counterfactual_replay")): t.to_csv(o / f"{f}.csv", index=False)
         (o / "summary.json").write_text(json.dumps(rep, indent=1)); np.savez_compressed(o / "histories.npz", sites=si.site_id.to_numpy().astype(str), species=D["species"].species_id.to_numpy().astype(str), path=path.astype(np.float32), weight=V.conservation_weight.fillna(1).to_numpy(np.float32), blind=blind)
     return dict(occupancy=occ, verdicts=V, trends=T, sensors=H, field=F_, regions=P_, replay=R, summary=rep, model=M, data=D)
 

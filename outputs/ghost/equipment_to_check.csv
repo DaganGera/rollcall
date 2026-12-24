@@ -1,0 +1,10 @@
+site_id,sensor,chance_faulty,what_is_wrong,on_the_field_plan
+SITE-053,microphone,0.82,catches about 40% of what it should,False
+SITE-006,microphone,0.81,catches about 48% of what it should and gives 3.6 times the usual false alarms,False
+SITE-086,microphone,0.75,catches about 48% of what it should,False
+SITE-058,camera,0.68,catches about 44% of what it should and gives 3.5 times the usual false alarms,False
+SITE-087,camera,0.63,catches about 60% of what it should and gives 2.0 times the usual false alarms,True
+SITE-099,microphone,0.62,catches about 65% of what it should,True
+SITE-094,microphone,0.56,catches about 60% of what it should and gives 2.0 times the usual false alarms,False
+SITE-093,camera,0.56,catches about 53% of what it should,False
+SITE-045,camera,0.52,catches about 67% of what it should and gives 2.6 times the usual false alarms,False

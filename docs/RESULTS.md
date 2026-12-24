@@ -6,9 +6,9 @@ Written by `tools/build_results.py` from the files in `outputs/`. Test recordist
 
 | Input | n | Names a species | Says unfamiliar | Says unsure | Says no animal | Best guess right | Right when it names one |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| sound: known species | 344 | 69.5% | 9.6% | 20.9% | 0.0% | 88.1% | 99.6% |
-| sound: known species in rain, wind, engines | 344 | 66.6% | 10.5% | 21.8% | 1.2% | 86.6% | 100.0% |
-| sound: strangers | 223 | 2.7% | 64.6% | 32.7% | 0.0% |  |  |
+| sound: known species | 344 | 67.7% | 9.6% | 22.7% | 0.0% | 88.1% | 99.6% |
+| sound: known species in rain, wind, engines | 344 | 63.7% | 10.5% | 24.7% | 1.2% | 86.6% | 100.0% |
+| sound: strangers | 223 | 1.8% | 64.6% | 33.6% | 0.0% |  |  |
 | sound: no animal | 176 | 0.0% | 4.0% | 2.8% | 93.2% |  |  |
 | photo: known species, clean | 964 | 88.2% | 0.9% | 9.5% | 1.3% | 96.1% | 99.3% |
 | photo: known species, night | 964 | 62.2% | 8.3% | 23.7% | 5.8% | 78.5% | 96.2% |
@@ -17,16 +17,16 @@ Written by `tools/build_results.py` from the files in `outputs/`. Test recordist
 | photo: strangers | 1281 | 8.7% | 70.0% | 20.3% | 1.0% |  |  |
 | photo: foreign animals on trail cameras | 420 | 17.6% | 38.3% | 13.6% | 30.5% |  |  |
 | photo: empty trail-camera frames | 130 | 4.6% | 1.5% | 3.1% | 90.8% |  |  |
-| both, clean: fused | 1200 | 90.4% | 5.1% | 4.5% | 0.0% | 97.5% | 99.8% |
-| both, clean: sound alone | 1200 | 53.3% | 18.2% | 28.5% | 0.0% | 76.4% | 99.7% |
+| both, clean: fused | 1200 | 90.3% | 5.1% | 4.6% | 0.0% | 97.5% | 99.8% |
+| both, clean: sound alone | 1200 | 49.2% | 18.2% | 32.7% | 0.0% | 76.4% | 99.7% |
 | both, clean: photo alone | 1200 | 86.7% | 1.8% | 10.8% | 0.7% | 97.1% | 99.4% |
-| both, rain and night photo: fused | 1200 | 79.0% | 10.3% | 10.5% | 0.2% | 88.7% | 98.3% |
-| both, rain and night photo: sound alone | 1200 | 49.2% | 24.3% | 24.0% | 2.5% | 71.3% | 100.0% |
+| both, rain and night photo: fused | 1200 | 78.7% | 10.6% | 10.5% | 0.2% | 88.7% | 98.5% |
+| both, rain and night photo: sound alone | 1200 | 47.7% | 24.3% | 25.4% | 2.5% | 71.3% | 100.0% |
 | both, rain and night photo: photo alone | 1200 | 60.6% | 8.7% | 26.7% | 4.1% | 76.7% | 93.9% |
-| both: strangers | 600 | 8.7% | 81.7% | 9.7% | 0.0% |  |  |
-| sound and photo of different species | 600 | 17.8% | 23.3% | 58.8% | 0.0% |  |  |
+| both: strangers | 600 | 7.5% | 81.8% | 10.7% | 0.0% |  |  |
+| sound and photo of different species | 600 | 17.5% | 25.5% | 57.0% | 0.0% |  |  |
 
-Confidence error when half of all animals are strangers: 0.037 (0 is perfect).
+Confidence error when half of all animals are strangers: 0.038 (0 is perfect).
 
 ## Sound recognition, by window and recording
 
@@ -166,59 +166,67 @@ When the photo's species is not on the list: 79.2% are flagged, and so are 2.7% 
 
 | condition | model | auc | logloss | brier | trend_error | finds_fault_auc |
 | --- | --- | --- | --- | --- | --- | --- |
-| clean | full | 0.9786 | 0.1861 | 0.0563 | 0.0378 | nan |
-| clean | no roll call | 0.9788 | 0.1862 | 0.0567 | 0.0403 | nan |
-| clean | no unlabelled | 0.9772 | 0.1918 | 0.0583 | 0.0317 | nan |
-| clean | no scores | 0.9774 | 0.1916 | 0.0579 | 0.0331 | nan |
-| muted | full | 0.9682 | 0.2351 | 0.0721 | 0.0729 | 0.8923 |
-| muted | no roll call | 0.9605 | 0.2842 | 0.0851 | 0.1167 | nan |
-| muted | no unlabelled | 0.9670 | 0.2371 | 0.0728 | 0.0637 | 0.8992 |
-| muted | no scores | 0.9644 | 0.2468 | 0.0761 | 0.0647 | 0.8908 |
-| partly muted | full | 0.9712 | 0.2215 | 0.0673 | 0.0613 | 0.7143 |
-| partly muted | no roll call | 0.9691 | 0.2365 | 0.0715 | 0.0782 | nan |
-| high notes lost | full | 0.9650 | 0.2437 | 0.0735 | 0.0673 | 0.8093 |
-| high notes lost | no roll call | 0.9586 | 0.2806 | 0.0823 | 0.1006 | nan |
-| slow decay | full | 0.9720 | 0.2184 | 0.0664 | 0.0626 | 0.7205 |
-| slow decay | no roll call | 0.9696 | 0.2336 | 0.0700 | 0.0808 | nan |
-| false alarms | full | 0.9601 | 0.2787 | 0.0829 | 0.0692 | 0.8262 |
-| false alarms | no roll call | 0.9533 | 0.3208 | 0.0907 | 0.1018 | nan |
-| firmware unlogged | full | 0.9737 | 0.2079 | 0.0635 | 0.0571 | nan |
-| firmware unlogged | no roll call | 0.9728 | 0.2123 | 0.0648 | 0.0588 | nan |
-| firmware unknown | full | 0.9787 | 0.1860 | 0.0563 | 0.0374 | nan |
-| firmware unknown | no roll call | 0.9788 | 0.1861 | 0.0567 | 0.0398 | nan |
+| clean | full | 0.9807 | 0.1774 | 0.0534 | 0.0329 | nan |
+| clean | no second listener | 0.9786 | 0.1861 | 0.0563 | 0.0378 | nan |
+| clean | no roll call | 0.9807 | 0.1774 | 0.0539 | 0.0360 | nan |
+| clean | no unlabelled | 0.9799 | 0.1807 | 0.0545 | 0.0298 | nan |
+| clean | no scores | 0.9801 | 0.1803 | 0.0541 | 0.0298 | nan |
+| muted | full | 0.9687 | 0.2313 | 0.0709 | 0.0640 | 0.8923 |
+| muted | no second listener | 0.9682 | 0.2351 | 0.0721 | 0.0729 | 0.8923 |
+| muted | no roll call | 0.9634 | 0.2723 | 0.0815 | 0.1081 | nan |
+| muted | no unlabelled | 0.9679 | 0.2327 | 0.0713 | 0.0574 | 0.8992 |
+| muted | no scores | 0.9668 | 0.2369 | 0.0726 | 0.0593 | 0.8908 |
+| partly muted | full | 0.9737 | 0.2121 | 0.0648 | 0.0558 | 0.7143 |
+| partly muted | no second listener | 0.9712 | 0.2215 | 0.0673 | 0.0613 | 0.7143 |
+| partly muted | no roll call | 0.9719 | 0.2250 | 0.0683 | 0.0718 | nan |
+| high notes lost | full | 0.9666 | 0.2368 | 0.0714 | 0.0603 | 0.8093 |
+| high notes lost | no second listener | 0.9650 | 0.2437 | 0.0735 | 0.0673 | 0.8093 |
+| high notes lost | no roll call | 0.9611 | 0.2690 | 0.0787 | 0.0920 | nan |
+| slow decay | full | 0.9743 | 0.2100 | 0.0642 | 0.0555 | 0.7205 |
+| slow decay | no second listener | 0.9720 | 0.2184 | 0.0664 | 0.0626 | 0.7205 |
+| slow decay | no roll call | 0.9725 | 0.2228 | 0.0673 | 0.0742 | nan |
+| false alarms | full | 0.9639 | 0.2582 | 0.0773 | 0.0668 | 0.8262 |
+| false alarms | no second listener | 0.9601 | 0.2787 | 0.0829 | 0.0692 | 0.8262 |
+| false alarms | no roll call | 0.9567 | 0.3077 | 0.0878 | 0.1044 | nan |
+| firmware unlogged | full | 0.9762 | 0.1964 | 0.0598 | 0.0516 | nan |
+| firmware unlogged | no second listener | 0.9737 | 0.2079 | 0.0635 | 0.0571 | nan |
+| firmware unlogged | no roll call | 0.9753 | 0.2004 | 0.0610 | 0.0529 | nan |
+| firmware unknown | full | 0.9807 | 0.1775 | 0.0534 | 0.0324 | nan |
+| firmware unknown | no second listener | 0.9787 | 0.1860 | 0.0563 | 0.0374 | nan |
+| firmware unknown | no roll call | 0.9807 | 0.1776 | 0.0539 | 0.0354 | nan |
 
 ## The Ghost Population: verdicts and trends
 
 ```json
 {
- "auc": 0.9783,
- "logloss": 0.1881,
- "f1": 0.9196,
- "accuracy": 0.9206,
- "calibration_error": 0.0123,
- "loss_auc": 0.9509,
- "verdict_acc_all": 0.8383,
- "verdict_acc_when_sure": 0.8992,
- "undecidable": 0.1483,
- "loss_precision": 0.8619,
- "loss_recall": 0.6485,
+ "auc": 0.9799,
+ "logloss": 0.181,
+ "f1": 0.9217,
+ "accuracy": 0.9229,
+ "calibration_error": 0.0119,
+ "loss_auc": 0.9542,
+ "verdict_acc_all": 0.8442,
+ "verdict_acc_when_sure": 0.9069,
+ "undecidable": 0.1675,
+ "loss_precision": 0.8873,
+ "loss_recall": 0.6238,
  "raw_loss_precision": 0.3884,
  "raw_loss_recall": 0.4653,
- "trend_error_all": 0.0442,
+ "trend_error_all": 0.0367,
  "raw_trend_error_all": 0.1167,
  "interval_cover_all": 0.9,
- "interval_cover_region": 0.9667,
- "trend_bias": -0.0175,
- "fixed_by_plan": 78.625,
- "fixed_by_raw_decline": 65.7417,
- "fixed_by_most_sites": 73.3917,
- "fixed_by_random": 61.55,
- "fixed_by_perfect_foresight": 106.35,
+ "interval_cover_region": 1.0,
+ "trend_bias": -0.0117,
+ "fixed_by_plan": 70.7,
+ "fixed_by_raw_decline": 57.35,
+ "fixed_by_most_sites": 72.9,
+ "fixed_by_random": 59.9167,
+ "fixed_by_perfect_foresight": 102.0667,
  "bias_by_wave": {
-  "W0": 0.008,
-  "W1": -0.009,
-  "W2": -0.004,
-  "W3": -0.009
+  "W0": 0.002,
+  "W1": -0.014,
+  "W2": -0.003,
+  "W3": -0.011
  }
 }
 ```
@@ -272,17 +280,31 @@ Simulated visits to 45 of the 60 confirmed sites at a time, 150 rounds, labels h
 
 | What visits are really like | expected learning (now) | doubt alone (before) | largest raw declines | random |
 | --- | --- | --- | --- | --- |
-| visits really find 60% and misreport 2% | 27.1 | 15.1 | 9.8 | 17.1 |
-| visits really find 85% and misreport 2% | 53.3 | 42.9 | 35.0 | 36.9 |
-| visits really find 95% and misreport 2% | 63.9 | 54.3 | 45.4 | 45.5 |
-| visits really find 85% and misreport 10% | 39.7 | 29.8 | 23.6 | 24.8 |
+| visits really find 60% and misreport 2% | 24.3 | 14.2 | 8.1 | 17.5 |
+| visits really find 85% and misreport 2% | 52.5 | 44.8 | 33.0 | 37.5 |
+| visits really find 95% and misreport 2% | 64.4 | 56.8 | 43.7 | 46.3 |
+| visits really find 85% and misreport 10% | 38.1 | 31.4 | 20.5 | 24.4 |
 
 ## The Ghost Population on sites and regions it had no labels for
 
 |  | Labels | Presence right | 95% range | Brier score | Log loss | Losses called | Of those, real | 95% range | Real losses found |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| tested on whole sites it had no labels for | 2400 | 91.9% | 90.6% to 93.0% | 0.0574 | 0.1909 | 76 | 86.8% | 78.3% to 94.3% | 65.3% |
-| tested on whole regions it had no labels for | 2400 | 92.2% | 91.0% to 93.5% | 0.058 | 0.1927 | 74 | 86.5% | 78.5% to 94.5% | 63.4% |
+| tested on whole sites it had no labels for | 2400 | 92.3% | 91.1% to 93.4% | 0.0552 | 0.1847 | 71 | 88.7% | 80.6% to 95.0% | 62.4% |
+| tested on whole regions it had no labels for | 2400 | 92.5% | 91.5% to 93.8% | 0.0551 | 0.1848 | 68 | 91.2% | 84.1% to 97.0% | 61.4% |
 | raw records |  |  |  |  |  | 121 | 38.8% |  | 46.5% |
 
 The model reads the unlabelled detections of every site, including the held-out ones. Only the labels are hidden.
+
+
+## New sightings from the field
+
+Newest iNaturalist sightings from the southern Western Ghats, whatever the species. Most species are not on the taught list. The sound code changed after set 1 had been seen, and its limit for saying a name after set 2; both changes were chosen on other recordings. The row before that change is the only blind one for set 2.
+
+|  | Files | Right | Too broad | Wrong | Silent | Right when it names | Birds right | Mammals right | Frogs right |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Photos | 229 | 71.6% | 5.2% | 4.4% | 18.8% | 88.2% | 77.3% | 77.2% | 45.0% |
+| Recordings, set 1 | 97 | 60.8% | 0.0% | 9.3% | 29.9% | 86.8% | 82.3% | 30.0% | 0.0% |
+| Recordings, set 2 (added after 12 January 2026) | 77 | 79.2% | 1.3% | 3.9% | 15.6% | 93.8% | 80.3% |  | 0.0% |
+| Recordings, set 2, before the limit for saying a name was lowered | 77 | 74.0% | 1.3% | 3.9% | 20.8% | 93.4% | 75.0% |  | 0.0% |
+
+Of 60 plant photos mixed in, 0 were called an animal. Frog calls are its weakest point.

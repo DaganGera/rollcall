@@ -1,3 +1,5 @@
+@font-face{font-family:"Noto Serif Tamil";src:url(/web/fonts/NotoSerifTamil.ttf) format("truetype");font-weight:400;font-display:swap;unicode-range:U+0B80-0BFF,U+200C-200D,U+25CC}
+[lang=ta]{font-family:"Noto Serif Tamil",serif;font-weight:400;letter-spacing:0}
 @font-face{font-family:Imbue;src:url(/web/fonts/Imbue.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Instrument Sans";src:url(/web/fonts/InstrumentSans.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
 :root{--night:#0E1714;--shola:#16231E;--moss:#2B4238;--mist:#E8EDEA;--paper:#F6F8F6;--fog:#CDD7D2;--ink:#14201B;--slate:#51615A;--kurinji:#5457C2;--pale:#D3D4F3;--ember:#D24A1E;--grass:#E8C766;--haze:#B4C1BB;--edge:clamp(1.15rem,3.5vw,4.4rem)}

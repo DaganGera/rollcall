@@ -1,0 +1,47 @@
+{
+ "note": "Newest iNaturalist sightings from the southern Western Ghats, whatever the species. Most species are not on the taught list.",
+ "Photos": {
+  "files": 229.0,
+  "right": 0.7162,
+  "broad": 0.0524,
+  "wrong": 0.0437,
+  "silent": 0.1878,
+  "right_when_named": 0.8817,
+  "right_Aves": 0.7727,
+  "right_Mammalia": 0.7722,
+  "right_Amphibia": 0.45,
+  "plants": 60.0,
+  "plant_called_animal": 0.0
+ },
+ "Recordings, set 1": {
+  "files": 97.0,
+  "right": 0.6082,
+  "broad": 0.0,
+  "wrong": 0.0928,
+  "silent": 0.299,
+  "right_when_named": 0.8676,
+  "right_Aves": 0.8235,
+  "right_Mammalia": 0.3,
+  "right_Amphibia": 0.0
+ },
+ "Recordings, set 2 (added after 12 January 2026)": {
+  "files": 77.0,
+  "right": 0.7922,
+  "broad": 0.013,
+  "wrong": 0.039,
+  "silent": 0.1558,
+  "right_when_named": 0.9385,
+  "right_Aves": 0.8026,
+  "right_Amphibia": 0.0
+ },
+ "Recordings, set 2, before the limit for saying a name was lowered": {
+  "files": 77.0,
+  "right": 0.7403,
+  "broad": 0.013,
+  "wrong": 0.039,
+  "silent": 0.2078,
+  "right_when_named": 0.9344,
+  "right_Aves": 0.75,
+  "right_Amphibia": 0.0
+ }
+}

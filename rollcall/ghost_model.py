@@ -1,10 +1,11 @@
-"""Roll Call: an occupancy model that lets the resident species report on the sensor.
+"""Varugai (the class keeps its first name, RollCall): an occupancy model that lets the resident species report on the sensor.
 
 For each site and species there are 16 possible presence histories over four waves, so the posterior is
 computed exactly by enumeration. Each site x wave x sensor carries a hidden health state (hearing loss and
 false-alarm inflation) that is inferred from every *other* species there, never from the species in question.
 """
 import numpy as np
+import pandas as pd
 from scipy.special import expit, logsumexp
 from .ghost_data import HABITAT, WEATHER
 
@@ -45,8 +46,40 @@ def site_features(grid, species):
     return np.hstack(cols)
 
 
+def habitat_change(grid):
+    """How the site changed since the wave before. Animals leave when a forest is being lost, not only when it is thin."""
+    H = grid[HABITAT].to_numpy(float).reshape(-1, 4, len(HABITAT)); d = np.zeros_like(H); d[:, 1:] = H[:, 1:] - H[:, :-1]; return 6 * d.reshape(-1, len(HABITAT))
+
+
+class SecondListener:
+    """A plainer model that hears what the main one leaves out: answers that never arrived, and how strong a "no" was.
+
+    Each look has one of five outcomes (no answer, seen, and a weak, middling or strong "not seen"), learned as a chain of yes/no questions,
+    once for looks at a species that is there and once for one that is not. It learns from confirmed sites only."""
+    def __init__(self, lam_look=2., lam_site=2.): self.lam_look, self.lam_site = lam_look, lam_site
+
+    @staticmethod
+    def _chain(m):
+        y, s = m.y.to_numpy(float), m.score.fillna(.15).to_numpy(float); told = np.isfinite(y); no = told & (y == 0)
+        return [(np.ones(len(m), bool), told), (told, y == 1), (no, s < .2), (no & (s >= .2), s < .4)]          # (asked of these looks, the answer)
+
+    def fit(self, D, z, w, healthy=None):
+        """healthy: the main model's belief that each sensor works. A suspect sensor is learned from less and believed less."""
+        g = D["grid"]; m = pd.concat([D["looks"], D["silent"]], ignore_index=True) if len(D.get("silent", ())) else D["looks"]; sp = list(D["species"].species_id); X = look_features(m, sp); c = m.cell.to_numpy(); n = len(g); k = np.arange(n) % 4; trust = np.ones(len(m)) if healthy is None else healthy[((c // (4 * len(sp))) * 4 + c % 4) * 2 + (m.modality == "camera").to_numpy(int)]
+        ll = np.zeros((2, n))
+        for state in (0, 1):
+            for ask, yes in self._chain(m):
+                t = ask & (z[c] == state)
+                if t.sum() < 20 or yes[t].all() or not yes[t].any(): continue
+                p = np.clip(expit(X[ask] @ ridge_logit(X[t], yes[t].astype(float), (w[c] * trust)[t], self.lam_look)), 1e-4, 1 - 1e-4); ll[state] += np.bincount(c[ask], trust[ask] * np.where(yes[ask], np.log(p), np.log1p(-p)), n)
+        O = np.hstack([site_features(g, sp), habitat_change(g)]); prev = np.r_[np.nan, z[:-1]]; f = lambda r: expit(O @ ridge_logit(O[r], z[r], w[r], self.lam_site)).reshape(-1, 4)
+        s0, st, co = f((k == 0) & np.isfinite(z))[:, 0], f((k > 0) & (prev == 1) & np.isfinite(z)), f((k > 0) & (prev == 0) & np.isfinite(z)); path = np.where(PATHS[:, 0], np.log(s0)[:, None], np.log1p(-s0)[:, None])
+        for t in (1, 2, 3): on = np.where(PATHS[:, t - 1], st[:, [t]], co[:, [t]]); path = path + np.where(PATHS[:, t], np.log(on), np.log1p(-on))
+        path = path + (ll[1] - ll[0]).reshape(-1, 4) @ PATHS.T; self.path = np.exp(path - logsumexp(path, axis=1, keepdims=True)); return self
+
+
 class RollCall:
-    def __init__(self, rounds=3, roll_call=True, use_scores=True, unlabelled=True, health_prior=.8, lam_look=2., lam_site=1., u_weight=.5):
+    def __init__(self, rounds=3, roll_call=True, use_scores=True, unlabelled=True, health_prior=.8, lam_look=2., lam_site=1., u_weight=.5, second=.5):
         self.__dict__.update(locals()); del self.__dict__["self"]
 
     # ---- pieces -------------------------------------------------------------------------------------
@@ -120,4 +153,6 @@ class RollCall:
             q = np.where(lab, z, self.q); w = np.where(lab, base, self.u_weight); hw = np.ones(len(self.cell))
             if self.roll_call: hw = self.health[0][self.sensor]                   # do not learn normal behaviour from sick sensors
             self._fit(q, w, w[self.cell] * hw, lagz); self._infer()
+        self.own_path = self.path
+        if self.second: L = (1 - self.second) * np.log(self.path + 1e-12) + self.second * np.log(SecondListener().fit(D, z, base, self.health[0] if self.roll_call else None).path + 1e-12); self.path = np.exp(L - logsumexp(L, axis=1, keepdims=True)); self.q = np.clip((self.path @ PATHS).ravel(), 1e-6, 1 - 1e-6)
         return self

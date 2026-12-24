@@ -1,6 +1,6 @@
 # The brief, line by line
 
-Every sentence of the two mission documents, what Roll Call does about it, how well that works on data it never learned from, and where to look. Numbers come from files in `outputs/`; weak spots are stated where they belong.
+Every sentence of the two mission documents, what Varugai does about it, how well that works on data it never learned from, and where to look. Numbers come from files in `outputs/`; weak spots are stated where they belong.
 
 What each model learned from is in the [model card](MODEL_CARD.md). Check the whole page at once: `pytest tests/test_brief.py` turns the rules below into tests, two of them with the network cut.
 
@@ -102,11 +102,11 @@ The portal words the mission more briefly, with four criteria of its own.
 | Genuine losses and misleading trends | Every site and species gets a verdict: genuine loss, hidden loss, false loss, or undecidable | When it says "lost", it is right 86% of the time, and still 86% when a whole region's labels are hidden. Raw records: 39%. `site_species_verdicts.csv`, `trend_verdicts.csv` |
 | Quantify uncertainty | A range with every probability and trend | The 90% ranges hold the truth 90% of the time |
 | High-priority regions | North 94, then Central 90, South 69 | `region_priority.csv` |
-| Optimise field verification | An exactly optimised plan: 16 blind sites, 30 of 30 units, at least two in every region. Each site is worth what an imperfect visit is expected to teach, and the plan is worked out again after each reviewed result | In simulated visits to confirmed sites with hidden labels it corrects 53 weighted mistakes, against 35 for the largest raw declines and 37 at random. `field_plan.csv`, `rollcall/field.py`, `outputs/validate_visits.json` |
+| Optimise field verification | An exactly optimised plan: 17 blind sites, 30 of 30 units, at least two in every region. Each site is worth what an imperfect visit is expected to teach, and the plan is worked out again after each reviewed result | In simulated visits to confirmed sites with hidden labels it corrects 53 weighted mistakes, against 35 for the largest raw declines and 37 at random. `field_plan.csv`, `rollcall/field.py`, `outputs/validate_visits.json` |
 | CAL for development, BLIND kept independent | Labels exist only for the 60 CAL sites. Tests hold out whole CAL sites | `test_blind_sites_stay_blind` |
 | Integrate into the existing platform, core works offline | One dashboard, one program. The hit rate of the recogniser sets how many silent visits are needed before absence is believable | `rollcall/silence.py`, two tests with the network cut |
 | "Discover what is truly disappearing, not merely what is no longer being detected" | **SP05 and SP07.** SP07's raw records rose by about 3 points while its real range fell by about 15 | `trend_verdicts.csv` |
 
 ## What the brief does not ask for
 
-It never mentions plants. They are the habitat here, not the subject, so Roll Call does not claim to be a plant guide. Someone may still photograph a leaf, so it says "a plant" and stops short of calling it an animal: 94% of 247 plant photos are not called an animal, and two in three are called a plant.
+It never mentions plants. They are the habitat here, not the subject, so Varugai does not claim to be a plant guide. Someone may still photograph a leaf, so it says "a plant" and stops short of calling it an animal: 94% of 247 plant photos are not called an animal, and two in three are called a plant.

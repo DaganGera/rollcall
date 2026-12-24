@@ -85,3 +85,10 @@ def test_headers_in_capitals(box):
 def test_regions_are_ranked():
     t = pd.read_csv(Path(__file__).parents[1] / "outputs/ghost/region_priority.csv"); p = pd.read_csv(Path(__file__).parents[1] / "outputs/ghost/field_plan.csv")
     assert t.priority.is_monotonic_decreasing and t.priority.between(0, 100).all() and dict(zip(t.region, t.sites_in_plan)) == p.region.value_counts().to_dict()
+
+
+def test_repair_list_names_sick_sensors_and_reaches_the_plan():
+    from rollcall.ghost_report import equipment
+    H = pd.DataFrame([("A", "W3", "audio", .9, .4, 1.), ("B", "W3", "camera", .7, 1., 3.), ("C", "W3", "audio", .2, 1., 1.), ("D", "W0", "audio", .99, .1, 1.)], columns=["site_id", "wave", "sensor", "p_faulty", "hearing", "false_alarm_factor"])
+    E, F = equipment(H, pd.DataFrame(dict(site_id=["A", "C"]))); assert list(E.site_id) == ["A", "B"] and "40%" in E.what_is_wrong[0] and "3.0 times" in E.what_is_wrong[1] and list(E.on_the_field_plan) == [True, False]
+    assert list(F.equipment) == ["check the microphone", ""] and len(equipment(H.assign(p_faulty=0.), F[["site_id"]])[0]) == 0

@@ -1,4 +1,5 @@
 """Held-out check of everything the Ghost report claims: verdicts, trends, intervals, calibration, field plan."""
+import os; os.environ.setdefault("OMP_NUM_THREADS", "1"); os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")          # one thread per worker
 import sys, json, warnings; from pathlib import Path; from concurrent.futures import ProcessPoolExecutor
 sys.path.insert(0, str(Path(__file__).parents[1])); warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd

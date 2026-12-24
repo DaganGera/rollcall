@@ -19,8 +19,8 @@
  },
  "sound": {
   "clips": 416,
-  "first_name_right": 0.56,
-  "names_it": 0.495,
-  "right_when_it_names": 0.806
+  "first_name_right": 0.651,
+  "names_it": 0.575,
+  "right_when_it_names": 0.887
  }
 }

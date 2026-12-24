@@ -6,40 +6,40 @@
  "tested on whole sites it had no labels for": {
   "sites": 60,
   "presence_labels": 2400,
-  "accuracy": 0.919,
+  "accuracy": 0.923,
   "accuracy_95": [
-   0.906,
-   0.93
+   0.911,
+   0.934
   ],
-  "brier": 0.0574,
-  "log_loss": 0.1909,
-  "auc": 0.9775,
-  "losses_called": 76,
-  "loss_precision": 0.868,
+  "brier": 0.0552,
+  "log_loss": 0.1847,
+  "auc": 0.9789,
+  "losses_called": 71,
+  "loss_precision": 0.887,
   "loss_precision_95": [
-   0.783,
-   0.943
+   0.806,
+   0.95
   ],
-  "loss_recall": 0.653
+  "loss_recall": 0.624
  },
  "tested on whole regions it had no labels for": {
   "sites": 60,
   "presence_labels": 2400,
-  "accuracy": 0.922,
+  "accuracy": 0.925,
   "accuracy_95": [
-   0.91,
-   0.935
+   0.915,
+   0.938
   ],
-  "brier": 0.058,
-  "log_loss": 0.1927,
-  "auc": 0.9771,
-  "losses_called": 74,
-  "loss_precision": 0.865,
+  "brier": 0.0551,
+  "log_loss": 0.1848,
+  "auc": 0.9788,
+  "losses_called": 68,
+  "loss_precision": 0.912,
   "loss_precision_95": [
-   0.785,
-   0.945
+   0.841,
+   0.97
   ],
-  "loss_recall": 0.634
+  "loss_recall": 0.614
  },
  "raw records": {
   "losses_called": 121,
@@ -49,35 +49,35 @@
  "weighted mistakes corrected by 30 units": {
   "visits really find 60% and misreport 2%": {
    "rounds": 150,
-   "expected learning (now)": 27.1,
-   "doubt alone (before)": 15.1,
-   "largest raw declines": 9.8,
-   "random": 17.1,
-   "share_of_rounds_at_least_as_good_as_before": 0.947
+   "expected learning (now)": 24.3,
+   "doubt alone (before)": 14.2,
+   "largest raw declines": 8.1,
+   "random": 17.5,
+   "share_of_rounds_at_least_as_good_as_before": 0.86
   },
   "visits really find 85% and misreport 2%": {
    "rounds": 150,
-   "expected learning (now)": 53.3,
-   "doubt alone (before)": 42.9,
-   "largest raw declines": 35.0,
-   "random": 36.9,
-   "share_of_rounds_at_least_as_good_as_before": 0.927
+   "expected learning (now)": 52.5,
+   "doubt alone (before)": 44.8,
+   "largest raw declines": 33.0,
+   "random": 37.5,
+   "share_of_rounds_at_least_as_good_as_before": 0.84
   },
   "visits really find 95% and misreport 2%": {
    "rounds": 150,
-   "expected learning (now)": 63.9,
-   "doubt alone (before)": 54.3,
-   "largest raw declines": 45.4,
-   "random": 45.5,
-   "share_of_rounds_at_least_as_good_as_before": 0.933
+   "expected learning (now)": 64.4,
+   "doubt alone (before)": 56.8,
+   "largest raw declines": 43.7,
+   "random": 46.3,
+   "share_of_rounds_at_least_as_good_as_before": 0.833
   },
   "visits really find 85% and misreport 10%": {
    "rounds": 150,
-   "expected learning (now)": 39.7,
-   "doubt alone (before)": 29.8,
-   "largest raw declines": 23.6,
-   "random": 24.8,
-   "share_of_rounds_at_least_as_good_as_before": 0.913
+   "expected learning (now)": 38.1,
+   "doubt alone (before)": 31.4,
+   "largest raw declines": 20.5,
+   "random": 24.4,
+   "share_of_rounds_at_least_as_good_as_before": 0.827
   }
  }
 }

@@ -1,0 +1,17 @@
+{
+ "note": "Recordings added to iNaturalist after 12 January 2026, newer than BirdNET+'s training data and in neither field exam; species that live near these hills. The weights were set on other, older recordings; the limit for saying a name was chosen with these in view, so its result is slightly flattered.",
+ "recordings": 142,
+ "species": 76,
+ "best_name_right": 0.852,
+ "second_listener_names": 0.901,
+ "second_listener_right_when_it_names": 0.914,
+ "whole_program_names": 0.915,
+ "whole_program_right_when_it_names": 0.915,
+ "limit_to_say_a_name": 0.5,
+ "limit_to_doubt_a_taught_species": 0.665,
+ "taught_species_check": {
+  "recordings": 118,
+  "right_names_before": 80,
+  "right_names_after": 79
+ }
+}

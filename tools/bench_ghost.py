@@ -1,4 +1,5 @@
 """Site-held-out test of the Ghost engine, on clean data and under sensor faults nobody logged."""
+import os; os.environ.setdefault("OMP_NUM_THREADS", "1"); os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")          # one thread per worker
 import sys, time, warnings; from pathlib import Path; from concurrent.futures import ProcessPoolExecutor
 sys.path.insert(0, str(Path(__file__).parents[1])); warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd
@@ -33,10 +34,10 @@ def one(a):
     if H and sick.any() and kind not in ("clean",) and "firmware" not in kind: i = [k for k, x in enumerate(u) if x in H and x[8:10] in ("W2", "W3")]; sa = roc_auc_score(sick[i], [H[u[k]] for k in i])
     return roc_auc_score(z, p), log_loss(z, p), brier_score_loss(z, p), e, sa
 if __name__ == "__main__":
-    t = time.time(); base = dict(); V = {"full": {}, "no roll call": dict(roll_call=False), "no unlabelled": dict(unlabelled=False), "no scores": dict(use_scores=False)}
+    t = time.time(); base = dict(); V = {"full": {}, "no second listener": dict(second=0.), "no roll call": dict(roll_call=False), "no unlabelled": dict(unlabelled=False), "no scores": dict(use_scores=False)}
     if len(sys.argv) > 1 and sys.argv[1] == "tune": V = {f"ls{s} hp{h}": dict(lam_site=s, health_prior=h) for s in (1., 2.) for h in (.75, .85)}
     K = ["clean"] if "tune" in sys.argv else ["clean", "muted", "partly muted", "high notes lost", "slow decay", "false alarms", "firmware unlogged", "firmware unknown"]; seeds = (0,) if "quick" in sys.argv else (0, 1)
-    J = [(k, v, kw, s) for k in K for v, kw in V.items() if k in ("clean", "muted") or v in ("full", "no roll call") for s in seeds]
-    with ProcessPoolExecutor(10) as ex: R = list(ex.map(one, [(k, kw, s) for k, v, kw, s in J]))
+    J = [(k, v, kw, s) for k in K for v, kw in V.items() if k in ("clean", "muted") or v in ("full", "no roll call", "no second listener") for s in seeds]
+    with ProcessPoolExecutor(6) as ex: R = list(ex.map(one, [(k, kw, s) for k, v, kw, s in J]))
     T = pd.DataFrame([(k, v, *r) for (k, v, _, _), r in zip(J, R)], columns=["condition", "model", "auc", "logloss", "brier", "trend_error", "finds_fault_auc"]).groupby(["condition", "model"], sort=False).mean().round(4); print(T.to_string()); print(round(time.time() - t), "s")
     if "tune" not in sys.argv: T.to_csv(ROOT / "outputs/bench_ghost.csv")

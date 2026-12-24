@@ -10,13 +10,13 @@ from functools import lru_cache
 from pathlib import Path
 import numpy as np
 from scipy.special import expit, softmax
-from . import sound as snd, image as img, teach, things
+from . import second_ear, sound as snd, image as img, teach, things
 from .heads import unit, knn_novelty, conformal_p
 from .leftover import listen
 from .notes import note as field_note, improved, write as rules
 from .species import KNOWN, INFO, FAMILY, ecology
 
-ROOT = Path(__file__).parents[1]; K = len(KNOWN); SOUND_EXT = {".wav", ".mp3", ".ogg", ".flac", ".m4a", ".aac", ".opus", ".wma", ".aiff", ".aif", ".mp4", ".3gp", ".amr", ".webm"}; IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tif", ".tiff", ".gif", ".jfif"}
+ROOT = Path(__file__).parents[1]; K = len(KNOWN); SOUND_EXT = {".wav", ".mp3", ".mpga", ".mp2", ".mpeg", ".oga", ".caf", ".wv", ".mka", ".ogg", ".flac", ".m4a", ".aac", ".opus", ".wma", ".aiff", ".aif", ".mp4", ".3gp", ".amr", ".webm"}; IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tif", ".tiff", ".gif", ".jfif"}
 FAMS = sorted({INFO[c]["family"] for c in KNOWN}); GROUPS = ["bird", "mammal", "amphibian"]; FM = np.array([[INFO[c]["family"] == f for f in FAMS] for c in KNOWN], float); GM = np.array([[INFO[c]["group"] == g for g in GROUPS] for c in KNOWN], float)
 
 
@@ -37,8 +37,13 @@ RENAMED = {"Hemitragus hylocrius": "Nilgiritragus hylocrius", "Myiomela major": 
 CAPITAL = {"nilgiri", "malabar", "wayanad", "himalayan", "eurasian", "travancore", "bengal", "ceylon", "sri", "lanka", "india", "deccan", "ghats", "coorg", "kerala"}
 
 
+LEAD = 9.          # the score at which a name from Perch is a strong match (tools/eval_leads.py)
+
+
 @lru_cache
-def common_names(): z = np.load(ROOT / "models/all_names.npz"); q = things.other_life(); return dict(zip(q["names"], q["common"])) | dict(zip(z["names"].astype(str), z["common"].astype(str))) | {i["sci"]: i["common"] for i in INFO.values()}
+def common_names():
+    z = np.load(ROOT / "models/all_names.npz"); q = things.other_life(); h = second_ear.local(); C = dict(zip(q["names"], q["common"])) | dict(zip(z["names"].astype(str), z["common"].astype(str))) | {i["sci"]: i["common"] for i in INFO.values()}
+    return C | {n: c for n, c in zip(h["names"].astype(str), h["common"].astype(str)) if c and not C.get(n)}
 
 
 def spoken(sci):
@@ -47,10 +52,10 @@ def spoken(sci):
 
 
 def lead(S, I):
-    """The best name for an animal that is not on the list, from 1,278 species that could occur (photo) or 14,597 (sound). Only strong matches: tools/eval_leads.py sets the cuts."""
+    """The best name for an animal that is not on the list, from the 1,278 species that could occur here, for photo and sound alike. Only strong matches: tools/eval_leads.py sets the cut for photos, tools/tune_second_ear.py for sound."""
     known = {i["sci"] for i in INFO.values() if i["role"] == "known"}; out = []
     if I and I.get("found") and I.get("lead") and I["lead"] not in known: out.append((I["lead_p"] > .5, I["lead"], I["lead_p"], "photo"))
-    if S and S.get("found") and S.get("guess") and " " in S["guess"] and S["guess"] not in known: out.append((S["guess_fit"] > 10, S["guess"], S["guess_fit"], "sound"))
+    if S and S.get("found") and S.get("guess") and " " in S["guess"] and S["guess"] not in known: out.append((S["guess_fit"] > S["guess_cut"], S["guess"], S["guess_fit"], "sound"))
     return next(((n, w) for ok, n, p, w in out if ok), None)
 
 
@@ -105,12 +110,25 @@ def fuse(outs, eco):
     return p, clash
 
 
-def pool_sound(E):
-    """Windows of one recording -> one opinion. Windows without an animal have no vote."""
+@lru_cache
+def neighbours():
+    """Which of Perch's 14,795 labels are species that could occur in these hills but are not on our list: the only names worth suggesting.
+    Without this a call from the Nilgiris could be answered with a North American bird. The place list is the one the photo names use."""
+    ours = {INFO[c]["sci"] for c in KNOWN}; here = set(brain("image")["all_labels"].astype(str)); return np.array([RENAMED.get(n, n) in here and RENAMED.get(n, n) not in ours for n in perch_labels()])
+
+
+@lru_cache
+def ours_in_perch(): ours = {INFO[c]["sci"] for c in KNOWN}; return np.array([RENAMED.get(n, n) in ours for n in perch_labels()])
+
+
+def pool_sound(E, floor=0.):
+    """Windows of one recording -> one opinion. Windows without an animal have no vote. floor: how unfamiliar it is at least, when a second listener (second_ear) names a species never taught."""
     A = E["animal"]; live = A > cuts()["animal"]
     if not live.any(): return dict(found=False, animal=float(A.max()))
-    i = np.where(live)[0]; S = E["species"][i]; best = int(i[np.argmax(A[i] * np.maximum(S.max(1), E["strange"][i]))]); top = S.max(0); nov = float(np.average(E["strange"][i], weights=A[i] ** 4)); amt = float(E["amount"][i].max()); worst = int(i[np.argmax(E["amount"][i])]); hid = amt > cuts()["leftover"] and E["left"][worst].sum() >= 4
-    return dict(found=True, animal=float(A.max()), outcome=outcome(S.mean(0) + top, nov, cuts()["sharp_sound"]), strange=nov, heard=[KNOWN[k] for k in np.argsort(-top) if top[k] > cuts()["also"]][:4], best=worst if hid else best, left_amount=amt, hidden=bool(hid))
+    i = np.where(live)[0]; S = E["species"][i]; best = int(i[np.argmax(A[i] * np.maximum(S.max(1), E["strange"][i]))]); top = S.max(0); nov = float(np.average(E["strange"][i], weights=A[i] ** 4)); amt = float(E["amount"][i].max()); worst = int(i[np.argmax(E["amount"][i])]); nov = max(nov, floor); hid = amt > cuts()["leftover"] and E["left"][worst].sum() >= 4; gap = -np.inf
+    if "rival" in E:          # a call that fits a species never taught clearly better than the one we would name is at best an even bet, as with photos (doubt)
+        f = float(E["fit"][i, int(top.argmax())].max()); fit = float(E["rival"][i].max()); gap = fit - f if np.isfinite(f) and fit > LEAD else gap; nov = max(nov, .5) if gap > cuts().get("rival_sound", np.inf) else nov
+    return dict(found=True, animal=float(A.max()), outcome=outcome(S.mean(0) + top, nov, cuts()["sharp_sound"]), strange=nov, heard=[KNOWN[k] for k in np.argsort(-top) if top[k] > cuts()["also"]][:4], best=worst if hid else best, left_amount=amt, hidden=bool(hid), rival_gap=round(gap, 2) if np.isfinite(gap) else None)
 
 
 def pool_image(species, strange, weight):
@@ -134,13 +152,27 @@ def _wav(x): b = io.BytesIO(); import soundfile as sf; sf.write(b, x / (np.abs(x
 def _jpg(im): im = im.copy(); im.thumbnail((900, 900)); b = io.BytesIO(); im.save(b, "JPEG", quality=85); return "data:image/jpeg;base64," + base64.b64encode(b.getvalue()).decode()
 
 
+def calls(E, st):
+    """Who calls when: every five-second window judged on its own, neighbours joined. A species off the list is given only where it clearly fits better."""
+    c, out = cuts(), []; far = [n for n, k in zip(perch_labels(), neighbours()) if k]
+    for t, a, s, r, f, w in zip(st, E["animal"], E["species"], E["rival"], E["fit"], E["who"]):
+        if a <= c["animal"]: continue
+        k = int(s.argmax()); gap = r - f[k] if np.isfinite(f[k]) else -np.inf; off = r > LEAD and (gap > c.get("rival_sound", np.inf) or s[k] <= c["also"])
+        for n, p in [(RENAMED.get(far[w], far[w]), None)] if off else [(INFO[KNOWN[j]]["sci"], float(s[j])) for j in np.flatnonzero(s > c["also"])]:
+            e = next((e for e in out if e["scientific"] == n and t <= e["end"]), None)
+            if e: e["end"] = float(t) + 5; e["probability"] = p and round(max(p, e["probability"]), 3)
+            else: out.append(dict(start=float(t), end=float(t) + 5, scientific=n, probability=p and round(p, 3), on_list=not off))
+    return out
+
+
 def hear(src, media=False):
     x, notes = snd.read(src)
     if x is None: return None, notes
-    st, w = snd.windows(x); r = snd.perch(w); B = brain("sound"); C = (r["cells"].reshape(len(w), 64, -1) - B["pmean"]) @ B["pcomp"].T; E = sound_evidence(r["emb"], C, r["logits"][:, B["perch_idx"]] * B["perch_ok"], B)
-    pick = jury(x, st, E["animal"]); raw = dict(emb=unit(r["emb"][pick]), logits=r["logits"][pick]); out = pool_sound({k: v[pick] for k, v in E.items()})
-    if out["found"]: out["emb"] = unit(r["emb"][pick]); w8 = E["animal"][pick]; out["taught"] = {n: float(np.average(v, weights=w8 ** 4)) for n, v in teach.recall("sound", out["emb"], unit(B["bank"].astype(np.float32))).items()}; out["best"] = int(pick[out["best"]]); loud = E["species"][E["animal"] > cuts()["animal"]].max(0); out["heard"] = [KNOWN[k] for k in np.argsort(-loud) if loud[k] > cuts()["also"]][:4]; g = r["logits"][out["best"]]; out["guess"] = perch_labels()[int(g.argmax())]; out["guess"] = RENAMED.get(out["guess"], out["guess"]); out["guess_fit"] = float(g.max()); out["windows"] = len(w)
-    out.update(raw); A = E["animal"]
+    st, w = snd.windows(x); r = snd.perch(w); B = brain("sound"); C = (r["cells"].reshape(len(w), 64, -1) - B["pmean"]) @ B["pcomp"].T; own = r["logits"][:, B["perch_idx"]]; E = sound_evidence(r["emb"], C, own * B["perch_ok"], B); G = np.where(neighbours(), r["logits"], -np.inf); N = r["logits"][:, neighbours()]; E.update(who=N.argmax(1), rival=G.max(1), fit=np.where(B["perch_ok"] > 0, own, np.nan))
+    pick = jury(x, st, E["animal"]); raw = dict(emb=unit(r["emb"][pick]), logits=r["logits"][pick]); names = second_ear.name(r["logits"], x) if (E["animal"][pick] > cuts()["animal"]).any() else []; ours = {INFO[c]["sci"] for c in KNOWN}; said, veto = second_ear.cuts(); off = next(((n, q) for n, q in names if n not in ours), (None, 0.))
+    out = pool_sound({k: v[pick] for k, v in E.items()}, .5 if off[1] > veto else 0.)
+    if out["found"]: out["emb"] = unit(r["emb"][pick]); w8 = E["animal"][pick]; out["taught"] = {n: float(np.average(v, weights=w8 ** 4)) for n, v in teach.recall("sound", out["emb"], unit(B["bank"].astype(np.float32))).items()}; out["best"] = int(pick[out["best"]]); loud = E["species"][E["animal"] > cuts()["animal"]].max(0); out["heard"] = [KNOWN[k] for k in np.argsort(-loud) if loud[k] > cuts()["also"]][:4]; out["guess"], out["guess_fit"] = names[0]; out["guess_cut"] = said; out["names"] = names; out["windows"] = len(w); out["best_guess_off"], out["off_fit"] = off
+    out.update(raw); A = E["animal"]; out["calls"] = calls(E, st)
     j = int(out.get("best", np.argmax(A))); out["start"] = float(st[j])
     if media:
         sp = r["spec"][j]; lo, hi = np.percentile(sp, [5, 99.7]); out["spectrogram"] = (np.clip((sp - lo) / (hi - lo + 1e-6), 0, 1) * 255).astype(int)[::2].tolist(); out["audio"] = {"the recording": _wav(w[j])}
@@ -230,7 +262,7 @@ def _predict(sound=None, image=None, elevation=None, hour=None, habitat=None, me
         notes += [f"{w}: {x}" for x in n]
         if w == "Photo": I = r
         else: S = r
-    base = dict(name=name, status="unreadable", answer="There is nothing usable in this observation", species=None, scientific=None, best_guess=None, probability=0., unfamiliar_probability=0., group=None, family=None, candidates=[], conflict=0., because=[], would_overturn=["A new recording or photo from the same place"], notes=notes, sound=S, image=I, priority=0)
+    base = dict(name=name, status="unreadable", answer="There is nothing usable in this observation", species=None, scientific=None, best_guess=None, probability=0., unfamiliar_probability=0., group=None, family=None, candidates=[], shortlist=[], conflict=0., because=[], would_overturn=["A new recording or photo from the same place"], notes=notes, sound=S, image=I, priority=0)
     if S is None and I is None: return base
     outs = [(n, r["outcome"]) for n, r in (("sound", S), ("photo", I)) if r and r["found"]]
     if not outs:
@@ -272,9 +304,12 @@ def _predict(sound=None, image=None, elevation=None, hour=None, habitat=None, me
             nm = I["lead"]
             if nm not in {i["sci"] for i in INFO.values() if i["role"] == "known"} and not any(nm in b for b in because): because.append(f"Outside the known list, the photo looks closest to {nm} (a lead, not an identification)")
     elif len(votes) == 2 and clash > cuts()["clash"] and all(q > .5 for _, q, _ in votes.values()): ans = f"Perhaps two animals: {INFO[votes['sound'][0]]['common']} by sound, {INFO[votes['photo'][0]]['common']} by photo"; flip.append("A second recording or photo; one more look usually settles it")
+    elif S and S.get("best_guess_off") and not (I and I["found"]) and (S["off_fit"] > S["guess_cut"] or (S.get("rival_gap") or 0) > cuts().get("rival_sound", np.inf)):          # a species off the list fits the call better: say which, claim neither
+        o = spoken(S["best_guess_off"]); ans = f"Probably {'an' if o[0].lower() in 'aeiou' else 'a'} {o}, which I was never taught; {info['common']} fits less well"; because.append(f"Outside the known list, the closest name is {S['best_guess_off']} (a lead, not an identification)"); flip.append(f"A clear view or call of {info['common']}, the closest species on the list")
     else: a, b = [INFO[KNOWN[i]]["common"] for i in top[:2]]; ans = f"Possibly {a} or {b}, but not clearly either"; flip.append("A second recording or photo; one more look usually settles it")
     new = taught_name([r for r in (S, I) if r and r["found"]], s[k])
     odd = min(1., -min(eco[k], 0) / 1.6); hid = float(bool(S and S["found"] and S["hidden"])); pr = 100 * min(1, .6 * p[K] + .2 * clash + .2 * odd + .2 * hid)
+    keep = [i for i in np.argsort(-p) if p[i] >= cuts().get("shortlist", 1.)] or [int(p.argmax())]; base["shortlist"] = [INFO[KNOWN[i]]["common"] if i < K else "none of the known species" for i in keep]
     base.update(status=status, answer=ans, species=code if status == "known" else None, scientific=info["sci"] if status == "known" else None, best_guess=info["sci"], probability=round(float(s[k] if status == "known" else p[K] if status == "unfamiliar" else s[k]), 4), unfamiliar_probability=round(float(p[K]), 4), group=I["kin"] if status == "unfamiliar" and not (S and S["found"]) and I and I.get("kin") in ("insect", "spider", "reptile") else g if grp.max() > cuts()["group"] else None, family=f if fam.max() > cuts()["family"] else None,
         candidates=[dict(code=KNOWN[i], name=INFO[KNOWN[i]]["common"], scientific=INFO[KNOWN[i]]["sci"], p=round(float(s[i]), 4)) for i in top] + [dict(code="unfamiliar", name="None of the known species", scientific="", p=round(float(p[K]), 4))], conflict=round(clash, 4), because=because, would_overturn=flip, priority=int(round(pr)))
     if new:
@@ -303,7 +338,7 @@ def plain(o):
     return o
 
 
-FIELDS = ["name", "status", "answer", "species", "scientific", "best_guess", "probability", "unfamiliar_probability", "group", "family", "conflict", "priority", "pattern", "duplicate_of"]
+FIELDS = ["name", "status", "answer", "species", "scientific", "best_guess", "probability", "unfamiliar_probability", "group", "family", "conflict", "priority", "pattern", "duplicate_of", "shortlist"]
 
 
 def arranged(obs):
@@ -318,6 +353,8 @@ def folder(path, meta=None, raw=False):
     for f in sorted(Path(path).rglob("*")):
         k = "sound" if f.suffix.lower() in SOUND_EXT else "image" if f.suffix.lower() in IMAGE_EXT else None
         if f.is_file() and k: key = str(f.relative_to(path).with_suffix("")); key = key if k not in obs.get(key, {}) else str(f.relative_to(path)); obs.setdefault(key, {})[k] = f
+    other = [f.name for f in Path(path).rglob("*") if f.is_file() and not f.name.startswith(".") and f.suffix.lower() not in SOUND_EXT | IMAGE_EXT | {".csv", ".json", ".txt", ".md"}]
+    if other: print(f"{len(other)} files are neither a sound nor a photo I can open and were skipped: " + ", ".join(sorted(other)[:5]), file=sys.stderr)
     if meta:
         for r in csv.DictReader(open(meta, encoding="utf-8-sig")):
             r = {(k or "").strip().lower(): (v or "").strip() for k, v in r.items() if not isinstance(v, list)}; n = next((r[k] for k in ("name", "id", "file", "filename") if r.get(k)), ""); info[str(Path(n).with_suffix("")) if Path(n).suffix.lower() in SOUND_EXT | IMAGE_EXT else n] = {k: num(r.get(k)) for k in ("elevation", "hour")} | {"habitat": r.get("habitat") or None}
@@ -334,8 +371,13 @@ def main():
     if a.folder: rows, pats = arranged(folder(a.folder, a.meta, raw=True))
     else: s = next((f for f in a.files if Path(f).suffix.lower() in SOUND_EXT), None); i = next((f for f in a.files if Path(f).suffix.lower() in IMAGE_EXT), None); rows = [plain(predict(s, i, a.elevation, a.hour, a.habitat, name=Path(s or i or "").stem))]
     if a.out and a.out.endswith(".csv"):
-        with open(a.out, "w", newline="") as fh: w = csv.DictWriter(fh, FIELDS + ["because", "note"], extrasaction="ignore"); w.writeheader(); [w.writerow({**r, "because": "; ".join(r["because"])}) for r in rows]
+        with open(a.out, "w", newline="") as fh: w = csv.DictWriter(fh, FIELDS + ["because", "note"], extrasaction="ignore"); w.writeheader(); [w.writerow({**r, "because": "; ".join(r["because"]), "shortlist": "; ".join(r["shortlist"])}) for r in rows]
         print(f"{len(rows)} observations written to {a.out}")
+        heard = [dict(name=r["name"], **c) for r in rows for c in ((r.get("sound") or {}).get("calls") or [])]
+        if heard:
+            f = Path(a.out).with_name(Path(a.out).stem + "_calls.csv")
+            with open(f, "w", newline="") as fh: w = csv.DictWriter(fh, ["name", "start", "end", "scientific", "common", "probability", "on_list"]); w.writeheader(); w.writerows([dict(name=h["name"], start=h["start"], end=h["end"], scientific=h["scientific"], common=spoken(h["scientific"]), probability=h["probability"], on_list=h["on_list"]) for h in heard])
+            print(f"{len(heard)} timed calls written to {f}")
         if a.folder and pats: f = Path(a.out).with_name(Path(a.out).stem + "_patterns.json"); f.write_text(json.dumps(pats, indent=1, ensure_ascii=False)); print(f"{len(pats)} recurring patterns among the unfamiliar ones written to {f}")
     else:
         t = json.dumps(rows if a.folder else rows[0], indent=1, ensure_ascii=False)

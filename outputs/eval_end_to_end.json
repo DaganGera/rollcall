@@ -1,27 +1,27 @@
 {
  "sound: known species": {
   "n": 344,
-  "known": 0.695,
+  "known": 0.677,
   "unfamiliar": 0.096,
-  "ambiguous": 0.209,
+  "ambiguous": 0.227,
   "noise": 0.0,
   "top species right": 0.881,
   "right when it names one": 0.996
  },
  "sound: known species in rain, wind, engines": {
   "n": 344,
-  "known": 0.666,
+  "known": 0.637,
   "unfamiliar": 0.105,
-  "ambiguous": 0.218,
+  "ambiguous": 0.247,
   "noise": 0.012,
   "top species right": 0.866,
   "right when it names one": 1.0
  },
  "sound: strangers": {
   "n": 223,
-  "known": 0.027,
+  "known": 0.018,
   "unfamiliar": 0.646,
-  "ambiguous": 0.327,
+  "ambiguous": 0.336,
   "noise": 0.0,
   "group right when unfamiliar": 0.84
  },
@@ -92,18 +92,18 @@
  },
  "both, clean: fused": {
   "n": 1200,
-  "known": 0.904,
+  "known": 0.903,
   "unfamiliar": 0.051,
-  "ambiguous": 0.045,
+  "ambiguous": 0.046,
   "noise": 0.0,
   "top species right": 0.975,
   "right when it names one": 0.998
  },
  "both, clean: sound alone": {
   "n": 1200,
-  "known": 0.533,
+  "known": 0.492,
   "unfamiliar": 0.182,
-  "ambiguous": 0.285,
+  "ambiguous": 0.327,
   "noise": 0.0,
   "top species right": 0.764,
   "right when it names one": 0.997
@@ -119,18 +119,18 @@
  },
  "both, rain and night photo: fused": {
   "n": 1200,
-  "known": 0.79,
-  "unfamiliar": 0.103,
+  "known": 0.787,
+  "unfamiliar": 0.106,
   "ambiguous": 0.105,
   "noise": 0.002,
   "top species right": 0.887,
-  "right when it names one": 0.983
+  "right when it names one": 0.985
  },
  "both, rain and night photo: sound alone": {
   "n": 1200,
-  "known": 0.492,
+  "known": 0.477,
   "unfamiliar": 0.243,
-  "ambiguous": 0.24,
+  "ambiguous": 0.254,
   "noise": 0.025,
   "top species right": 0.713,
   "right when it names one": 1.0
@@ -146,18 +146,18 @@
  },
  "both: strangers": {
   "n": 600,
-  "known": 0.087,
-  "unfamiliar": 0.817,
-  "ambiguous": 0.097,
+  "known": 0.075,
+  "unfamiliar": 0.818,
+  "ambiguous": 0.107,
   "noise": 0.0,
   "group right when unfamiliar": 0.992
  },
  "sound and photo of different species": {
   "n": 600,
-  "known": 0.178,
-  "unfamiliar": 0.233,
-  "ambiguous": 0.588,
+  "known": 0.175,
+  "unfamiliar": 0.255,
+  "ambiguous": 0.57,
   "noise": 0.0
  },
- "confidence error when half of all animals are strangers": 0.037
+ "confidence error when half of all animals are strangers": 0.038
 }
