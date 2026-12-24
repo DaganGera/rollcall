@@ -22,10 +22,10 @@
  },
  "rubric": "67e0024d-bf75-4959-a068-e9bc2d495d8c",
  "rubric_result": {
-  "status": "running",
-  "before": null,
-  "after": null,
-  "rows": null
+  "status": "succeeded",
+  "before": 7.34,
+  "after": 8.26,
+  "rows": 100
  },
  "clean_dataset": "de76b2d5-a2e4-40d1-bbc8-78396f887a8e",
  "training": "3d33c4bd-87d8-4b01-b1c2-0b213c44ee99",

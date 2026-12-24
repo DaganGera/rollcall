@@ -104,6 +104,25 @@ Code: `kaggle/image2`. Check: `outputs/eval_night.json`.
 **6. It learns a stranger from one example.** Name an unfamiliar animal on the dashboard and it is recognised from then on, without retraining. *From one example it recognises 94% of later photos and 80% of later recordings of that species, by other photographers and recordists. It wrongly gives the new name to 1.0% of photos and 3.9% of recordings of known species.* Other untaught species are the weak spot: 7% of their photos and 16% of their recordings get the new name after one example, falling to 5% of each after three.
 Code: `rollcall/teach.py`. Check: `python tools/train_teach.py`.
 
+## Field notes, improved with Adaption
+
+Every answer comes with a short note a ranger can act on. The wording was improved with [Adaption](https://adaptionlabs.ai), and it runs offline.
+
+1. **Our data.** The system wrote 1,600 pairs of evidence and a plain draft note from calibration recordings and photos, and 300 more from the test ones.
+2. **Adaptive Data** rewrote the 1,600 notes under a brief we wrote: plain words, copied numbers, doubt kept as doubt.
+3. **Our evidence check** (`rollcall/notes.py`) rejects a note if it holds a number, species or reason that is not in the evidence, states doubt as fact, hides a disagreement, or urges a visit nobody asked for. 1,565 passed and 35 were thrown out.
+4. **Phrase book.** Names and numbers are taken out of the approved notes, so their wording can be filled with new evidence, with no network and no language model. Each filled note is checked again. If none fits, the plain note is shown.
+
+| Judged by | Drafts | After Adaption |
+| --- | --- | --- |
+| Adaption's own quality score, out of 10 | 5.0 (grade D) | 8.4 (grade B) |
+| Our rubric for staying true to the evidence, scored by Adaption's judge on 100 notes, out of 10 | 7.3 | 8.3 |
+
+On the 300 held-out cases, 64% get wording from Adaption and the rest get the plain note. Both scores come from an automatic judge, not from rangers. Our check reads words and numbers, not meaning, so it can miss a subtle mistake. Only species names, percentages and our own sentences were sent to Adaption: no media, no places and none of the organisers' data.
+
+Dataset `4935159a-9b0e-4bc8-a1a5-8b06d12108f6`; all figures are in [outputs/adaption.json](outputs/adaption.json).
+Code: `tools/adaption_run.py`, `tools/build_phrases.py`. Check: `pytest tests/test_notes.py`.
+
 ## The same trap in the real Nilgiris
 
 Public records show the mission's problem at full size. Across 516,160 bird, mammal and amphibian records from GBIF, the cells with the most species are mostly the cells with the most records (rank correlation 0.79). Compare 200 records from each cell and the link disappears (0.01). The dashboard shows both maps, and marks 31 cells with too few records to judge.
@@ -161,6 +180,7 @@ python tools/build_proof.py && python tools/build_results.py && python tools/bui
 
 | Source | Used for | Licence |
 | --- | --- | --- |
+| Adaption Adaptive Data | Rewording 1,600 of our own field notes | Our own generated text |
 | Ooty Hacks Ghost Population tables | Second mission | Organisers' |
 | GBIF media, mostly Xeno-canto and iNaturalist: 1,836 recordings, 6,769 photos | Training and testing | Creative Commons, per file; mostly non-commercial |
 | GBIF occurrence counts for the Nilgiris | Map of species and effort | Counts only, from [GBIF](https://www.gbif.org) |
