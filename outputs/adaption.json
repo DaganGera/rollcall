@@ -34,5 +34,12 @@
   "kinds": 313,
   "held_out": 300,
   "held_out_with_adaption_wording": 0.643
+ },
+ "training_result": {
+  "status": "succeeded",
+  "iterations": 1,
+  "best_win_rate": 0.7032,
+  "used_in_product": false,
+  "tested_by_us": false
  }
 }

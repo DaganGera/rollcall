@@ -124,6 +124,8 @@ Every answer comes with a short note a ranger can act on. The wording was improv
 
 On the 300 held-out cases, 64% get wording from Adaption and the rest get the plain note. Both scores come from an automatic judge, not from rangers. Our check reads words and numbers, not meaning, so it can miss a subtle mistake. Only species names, percentages and our own sentences were sent to Adaption: no media, no places and none of the organisers' data.
 
+We also tried Adaption's AutoScientist: one round of training for a small language model (Qwen3.5-2B) on an earlier 1,575 approved notes, 10 of which fail our later, stricter check. Adaption's own evaluation gives it a win rate of 70%. We have not tested it ourselves, so it is not part of the system.
+
 Dataset `4935159a-9b0e-4bc8-a1a5-8b06d12108f6`; all figures are in [outputs/adaption.json](outputs/adaption.json).
 Code: `tools/adaption_run.py`, `tools/build_phrases.py`. Check: `pytest tests/test_notes.py`.
 
