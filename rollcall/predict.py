@@ -216,7 +216,7 @@ def heading(o):
     if o["status"] == "unfamiliar" and L: return L[0].upper() + L[1:]
     if o["status"] == "unfamiliar": g = o.get("group"); return f"Most like the {FAMILY.get(o['family'], o['family'])}" if o.get("family") else f"{an(g).capitalize()}, species unclear" if g else "An animal, species unclear"
     if o["status"] == "ambiguous" and I and not (o["sound"] and o["sound"].get("found")) and not any(a["status"] == "known" for a in I["animals"]):
-        c = max((a for a in I["animals"] if a.get("match")), key=lambda a: a["match"], default=None)
+        c = max(((a, b[4]) for a, b in zip(I["animals"], I["boxes"]) if a.get("match")), key=lambda x: x[1], default=(None,))[0]       # the animal seen best, as for every other answer
         if c: return f"Perhaps {an(spoken(c['closest']))}"
     return o["answer"].replace(", which I was never taught", "")
 
