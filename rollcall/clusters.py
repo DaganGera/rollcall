@@ -4,19 +4,10 @@ from sklearn.decomposition import PCA
 from .heads import unit
 
 
-def group(X, dims=8, smallest=5):
+def group(X, dims=8):
+    """A group needs at least 5 members, or one in sixty when there are many. Chosen on known species, never on the hidden ones."""
+    smallest = max(5, len(X) // 60)
     X = unit(X - X.mean(0)); Y = PCA(min(dims, len(X) - 1), random_state=0).fit_transform(X); return hdbscan.HDBSCAN(min_cluster_size=smallest, min_samples=3).fit(Y).labels_, Y
-
-
-def split(X, lab, times=2.):
-    """Very large groups are regrouped on their own, because fine differences vanish next to the big ones."""
-    lab = lab.copy(); c = [c for c in set(lab) if c >= 0]; big = np.median([(lab == c).sum() for c in c]) * times if c else 0
-    for g in c:
-        i = np.where(lab == g)[0]
-        if len(i) > max(big, 40):
-            s, _ = group(X[i], smallest=8)
-            if s.max() >= 1 and (s >= 0).mean() > .5: lab[i] = np.where(s < 0, -1, np.where(s == 0, g, lab.max() + s))
-    return lab
 
 
 def flat(Y, seed=0):

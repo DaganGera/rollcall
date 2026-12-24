@@ -85,7 +85,7 @@
   {
    "question": "How does a stranger get a name?",
    "before": "Clustering without a set number of groups, and learning a class from a few examples.",
-   "ours": "Name one example on the dashboard and it recognises 92% of later photos and 80% of later recordings of that species.",
+   "ours": "Name one example on the dashboard and it recognises 94% of later photos and 80% of later recordings of that species.",
    "refs": [
     {
      "name": "Campello et al., 2013",

@@ -1,0 +1,19 @@
+{
+ "photo, clean, 48 labels": {
+  "known": 0.947,
+  "never_taught": 0.744
+ },
+ "photo, night, 48 labels": {
+  "known": 0.703,
+  "never_taught": 0.478
+ },
+ "photo, species not on the list": {
+  "auc": 0.975,
+  "strangers_flagged": 0.792,
+  "listed_species_flagged": 0.027
+ },
+ "sound, 48 labels": {
+  "known": 0.62,
+  "never_taught": 0.371
+ }
+}

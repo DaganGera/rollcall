@@ -1,0 +1,24 @@
+{
+ "clean": {
+  "before": 0.9523,
+  "after": 0.9544,
+  "n": 964
+ },
+ "night": {
+  "before": 0.5851,
+  "after": 0.7448,
+  "n": 964
+ },
+ "blur": {
+  "before": 0.7967,
+  "after": 0.8662,
+  "n": 964
+ },
+ "blocked": {
+  "before": 0.7936,
+  "after": 0.8527,
+  "n": 964
+ },
+ "unlabelled_photos": 4333,
+ "agreement_8bit_with_full": 0.989
+}

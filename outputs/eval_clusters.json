@@ -1,21 +1,21 @@
 {
  "sound": {
-  "observations": 205,
-  "groups": 9,
-  "grouped": 0.693,
-  "purity": 0.942,
-  "adjusted_rand": 0.37,
-  "nmi": 0.577,
-  "groups_marked_artefact": 3,
-  "artefact_groups_that_really_are": 3
+  "observations": 213,
+  "groups": 7,
+  "grouped": 0.826,
+  "purity": 0.845,
+  "adjusted_rand": 0.463,
+  "nmi": 0.586,
+  "groups_marked_artefact": 1,
+  "artefact_groups_that_really_are": 1
  },
  "photo": {
-  "observations": 1248,
-  "groups": 20,
-  "grouped": 0.921,
-  "purity": 0.933,
-  "adjusted_rand": 0.891,
-  "nmi": 0.849,
+  "observations": 1257,
+  "groups": 13,
+  "grouped": 0.827,
+  "purity": 0.94,
+  "adjusted_rand": 0.759,
+  "nmi": 0.811,
   "groups_marked_artefact": 2,
   "artefact_groups_that_really_are": 1
  }

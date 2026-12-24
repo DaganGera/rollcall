@@ -15,18 +15,18 @@
   "other_strangers_wrongly_given_the_name": 0.033
  },
  "image, 1 example": {
-  "recognised_afterwards": 0.918,
-  "known_species_wrongly_given_the_name": 0.0088,
-  "other_strangers_wrongly_given_the_name": 0.0613
+  "recognised_afterwards": 0.941,
+  "known_species_wrongly_given_the_name": 0.01,
+  "other_strangers_wrongly_given_the_name": 0.0673
  },
  "image, 3 examples": {
-  "recognised_afterwards": 0.951,
-  "known_species_wrongly_given_the_name": 0.0051,
-  "other_strangers_wrongly_given_the_name": 0.0427
+  "recognised_afterwards": 0.966,
+  "known_species_wrongly_given_the_name": 0.0066,
+  "other_strangers_wrongly_given_the_name": 0.0512
  },
  "image, 5 examples": {
-  "recognised_afterwards": 0.953,
-  "known_species_wrongly_given_the_name": 0.0051,
-  "other_strangers_wrongly_given_the_name": 0.036
+  "recognised_afterwards": 0.966,
+  "known_species_wrongly_given_the_name": 0.0048,
+  "other_strangers_wrongly_given_the_name": 0.0409
  }
 }

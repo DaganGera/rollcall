@@ -5,7 +5,7 @@ import numpy as np, pandas as pd
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from . import stress, teach
+from . import stress, teach, anylist
 from .predict import predict, plain, num, SOUND_EXT, IMAGE_EXT
 ROOT = Path(__file__).parents[1]; OUT = ROOT / "outputs"
 app = FastAPI(title="Roll Call", docs_url="/docs")
@@ -80,8 +80,8 @@ def forget(name: str = Form("")): teach.forget(name or None); return taught()
 
 
 @app.post("/api/predict")
-def one(sound: UploadFile | None = File(None), image: UploadFile | None = File(None), sample: str = Form(""), elevation: str = Form(""), hour: str = Form(""), habitat: str = Form(""), breaks: str = Form(""), media: bool = Form(True)):
-    """Send a recording, a photo or both. Context fields are optional and may be blank or malformed."""
+def one(sound: UploadFile | None = File(None), image: UploadFile | None = File(None), sample: str = Form(""), elevation: str = Form(""), hour: str = Form(""), habitat: str = Form(""), breaks: str = Form(""), media: bool = Form(True), labels: str = Form("")):
+    """Send a recording, a photo or both. Context fields are optional and may be blank or malformed. Give `labels` (separated by commas or lines) to choose from your own list."""
     s, i = inputs(sound, image, sample)
     b = set(breaks.split(","))
     try:
@@ -90,17 +90,17 @@ def one(sound: UploadFile | None = File(None), image: UploadFile | None = File(N
     except Exception: pass                       # unreadable files go on to the predictor, which explains what is wrong
     if "nosound" in b: s = None
     if "noimage" in b: i = None
-    return JSONResponse(plain(predict(s, i, num(elevation), num(hour), habitat or None, media=media)))
+    o = predict(s, i, num(elevation), num(hour), habitat or None, media=media); return JSONResponse(plain(o) | anylist.answer(o, labels))
 
 
 @app.post("/api/batch")
-def batch(files: list[UploadFile] = File(...)):
+def batch(files: list[UploadFile] = File(...), labels: str = Form("")):
     """Many files at once. Files sharing a name stem are treated as one observation."""
     obs = {}
     for f in files:
         p = PurePath(f.filename or "file"); k = "sound" if p.suffix.lower() in SOUND_EXT else "image" if p.suffix.lower() in IMAGE_EXT else None
         if k: obs.setdefault(p.stem if k not in obs.get(p.stem, {}) else p.name, {})[k] = f.file.read(LIMIT)
-    return JSONResponse([plain({k: v for k, v in predict(**o, name=n).items() if k not in ("sound", "image")}) for n, o in obs.items()])
+    return JSONResponse([plain({k: v for k, v in r.items() if k not in ("sound", "image")}) | anylist.answer(r, labels) for r in (predict(**o, name=n) for n, o in obs.items())])
 
 
 @app.get("/api/strangers")

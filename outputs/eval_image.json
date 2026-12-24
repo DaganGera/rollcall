@@ -5,42 +5,48 @@
   "cal": 1031,
   "test": 964
  },
- "chosen on calibration split": "head, degraded photos too",
+ "chosen on calibration split": "head + denoiser",
  "recognition": {
-  "bioclip zero-shot (baseline)": {
+  "BioCLIP 2 as published, names only": {
    "clean": 0.9523,
    "night": 0.5851,
    "blur": 0.7967,
-   "blocked": 0.7936,
-   "clean_balanced": 0.9378
+   "blocked": 0.7936
+  },
+  "names only, after night school": {
+   "clean": 0.9544,
+   "night": 0.7448,
+   "blur": 0.8662,
+   "blocked": 0.8527,
+   "clean_balanced": 0.9376
   },
   "head, clean photos only": {
-   "clean": 0.9564,
-   "night": 0.6089,
-   "blur": 0.7967,
-   "blocked": 0.8019,
-   "clean_balanced": 0.9581
+   "clean": 0.9595,
+   "night": 0.75,
+   "blur": 0.8724,
+   "blocked": 0.8558,
+   "clean_balanced": 0.9576
   },
   "head, degraded photos too": {
-   "clean": 0.9554,
-   "night": 0.6846,
-   "blur": 0.8444,
-   "blocked": 0.8558,
-   "clean_balanced": 0.9562
+   "clean": 0.9627,
+   "night": 0.7739,
+   "blur": 0.8859,
+   "blocked": 0.8745,
+   "clean_balanced": 0.9626
   },
   "head + denoiser": {
-   "clean": 0.9564,
-   "night": 0.6784,
-   "blur": 0.834,
-   "blocked": 0.861,
-   "clean_balanced": 0.9573
+   "clean": 0.9627,
+   "night": 0.7749,
+   "blur": 0.8859,
+   "blocked": 0.8734,
+   "clean_balanced": 0.9623
   },
   "head + species names": {
-   "clean": 0.9564,
-   "night": 0.6826,
-   "blur": 0.8423,
-   "blocked": 0.8548,
-   "clean_balanced": 0.9569
+   "clean": 0.9627,
+   "night": 0.7739,
+   "blur": 0.8817,
+   "blocked": 0.8755,
+   "clean_balanced": 0.9631
   }
  },
  "detector: animal vs empty AUC, clean": 0.9026,

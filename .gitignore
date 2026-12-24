@@ -10,3 +10,6 @@ models/hf/
 data/samples/
 data/live_*.json
 data/taught.npz
+data/raw2/
+models/all_names.npz
+data/raw_first/

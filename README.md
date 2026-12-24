@@ -28,12 +28,15 @@ Every row is measured on sites, recordists and photographers kept out of trainin
 | Species present or absent, correct | 92% | none measured |
 | Error score with silently muted sensors (log loss, lower is better) | 0.235 | 0.284 (same model, no roll call) |
 | Species right from sound and photo together | 98% | 96% (photo alone), 76% (sound alone) |
-| The same in heavy noise and night vision | 89% | 67% (photo alone), 71% (sound alone) |
+| The same in heavy noise and night vision | 89% | 76% (photo alone), 71% (sound alone) |
 | Species right from a recording | 88% | 84% (Perch 2 as published) |
-| Species right from a night photo, animal already found | 68% | 59% (BioCLIP 2 as published) |
+| Species right from a night photo, animal already found | 77% | 59% (BioCLIP 2 as published) |
 | When it names a species from a recording, it is right | 99.6% | names every clip |
-| Photos of species it was never taught, given a wrong name | 9% | 100% (a plain classifier) |
-| Unfamiliar photos sorted into pure groups | 93% | none given |
+| Photos of species it was never taught, given a wrong name | 11% | 100% (a plain classifier) |
+| Later photos of a new species recognised after one example | 94% | 0% (a plain classifier) |
+| The same for recordings | 80% | 0% (a plain classifier) |
+| Photos of species it was never taught, picked from a list of 48 names | 74% | 2% (chance) |
+| Unfamiliar photos sorted into pure groups | 94% | none given |
 | Background noise given a species name | 0% | 100% (a plain classifier) |
 
 <!-- end -->
@@ -68,13 +71,20 @@ python -m rollcall.predict call.wav photo.jpg --elevation 1900 --hour 6
 
 `context.csv` is optional: `name, elevation, hour, habitat`. Whenever an animal is found the output holds a `best_guess`, even if the status is `unfamiliar` or `ambiguous`, so it can be scored as a plain classifier too. The API takes the same inputs at `POST /api/predict` and `POST /api/batch`.
 
+Answer in your own words. Give any list of names, common or scientific, and it picks from the list, offline. It works even for species it was never trained on, because the photo encoder reads the name and the sound encoder knows 14,597 species. `noise` and `unknown` are understood too. With `--train`, it learns from a folder of labelled examples first:
+
+```bash
+python -m rollcall.anylist --labels "great hornbill, Bos gaurus, spotted deer, noise" --folder test_data --out answers.csv
+python -m rollcall.anylist --train train_data --folder test_data --out answers.csv      # one subfolder per label
+```
+
 Rebuild the Ghost Population outputs from the raw tables:
 
 ```bash
 python -m rollcall.ghost_report data/ghost outputs/ghost
 ```
 
-## The five ideas
+## The six ideas
 
 **1. Roll call.** If one species goes quiet at a site, perhaps it left. If every species goes quiet on the same microphone in the same survey, the microphone is ill. The model gives each sensor a hidden health state, judged for each species only from the *other* species there, so a species can never vouch for itself. All 16 possible histories of presence are weighed, not just the likeliest. *With microphones muted at random, removing this one idea raises the error score from about 0.24 to 0.29.*
 Code: `rollcall/ghost_model.py`. Check: `python tools/bench_ghost.py`.
@@ -88,7 +98,10 @@ Code: `rollcall/leftover.py`. Check: `python tools/train_leftover.py`.
 **4. What silence is worth.** This is where the two missions meet. The recogniser's own hit rate for each species sets how many silent visits are needed before absence is believable: about 10 for a grey hornbill, about 26 for a wild boar, if each calls on 30% of visits.
 Code: `rollcall/silence.py`. Use: `python -m rollcall.silence predictions.csv visits.csv`.
 
-**5. It learns a stranger from one example.** Name an unfamiliar animal on the dashboard and it is recognised from then on, without retraining. *From one example it recognises 92% of later photos and 80% of later recordings of that species, by other photographers and recordists. It wrongly gives the new name to 0.9% of photos and 3.9% of recordings of known species.* Other untaught species are the weak spot: 6% of their photos and 16% of their recordings get the new name after one example, falling to 4% and 5% after three.
+**5. Night school.** Camera traps work in the dark, and the photo encoder did not. We gave it 4,333 unlabelled photos of Indian wildlife along with the training photos, damaged them, and taught it to describe each damaged photo as it would describe the clean one. No labels are involved. *Reading species names straight from text, accuracy on night photos rose from 59% to 74%, with no loss on clean ones; with the trained heads it is 77%.* The damage used in training differs from the damage in the test. The price is that slightly more untaught species get a wrong name (11%, up from 9%).
+Code: `kaggle/image2`. Check: `outputs/eval_night.json`.
+
+**6. It learns a stranger from one example.** Name an unfamiliar animal on the dashboard and it is recognised from then on, without retraining. *From one example it recognises 94% of later photos and 80% of later recordings of that species, by other photographers and recordists. It wrongly gives the new name to 1.0% of photos and 3.9% of recordings of known species.* Other untaught species are the weak spot: 7% of their photos and 16% of their recordings get the new name after one example, falling to 5% of each after three.
 Code: `rollcall/teach.py`. Check: `python tools/train_teach.py`.
 
 ## The same trap in the real Nilgiris
@@ -126,18 +139,21 @@ Tests: `pytest -n 3`.
 - Gaur and the fungoid frog have no usable recordings, and several mammals and frogs have only a few. They depend on photos.
 - Night, blur, blockage and noise in the tests are simulated. Elevation ranges and activity hours were compiled by hand and only nudge the answer.
 - Ghost Population settings were tuned on the same confirmed sites used to test them (five folds), and we designed the injected faults, so expect slightly worse on new data. The brief does not say whether 30 units is a total or per region; we read it as a total.
-- The rule that splits oversized photo groups was added after seeing the first grouping.
-- Ideas that failed and were removed or left at low weight: impostor species (none of 90 pairs held up), a habitat-change term, a rival-name signal for sound, and the self-supervised denoiser, which we kept at a low setting because calibration chose it but which gave no clear gain on test data.
+- The size rule for groups was chosen on known species. An earlier version had been adjusted after seeing the hidden ones; we removed it.
+- From a supplied list, sound is much weaker than photos for species it was never taught: 37% right among 48 names, against 74%.
+- We found no recordings of tiger, leopard or elephant beyond a handful. The public archive that holds them no longer serves the files.
+- Only 17 held-out photos were truly infrared or grey. Both encoders got 16 right, so the night gain is shown on simulated night photos only.
+- Ideas that failed and were removed or left at low weight: doubling the sound training data (slightly worse on the same calibration recordings), impostor species (none of 90 pairs held up), a habitat-change term, a rival-name signal for sound, and the self-supervised denoiser, which we kept at a low setting because calibration chose it but which gave no clear gain on test data.
 
 ## Rebuild from nothing
 
-`kaggle/sound` and `kaggle/image` collect the media and compute the embeddings on a free Kaggle GPU. Put their outputs in `data/raw`, then:
+`kaggle/sound` and `kaggle/image` collect the media and compute the embeddings on a free Kaggle GPU. `kaggle/image2` runs night school on top, and its `image_*` files replace the first ones. `kaggle/names` builds the text encoder and the table of names. Put the embeddings in `data/raw`, then:
 
 ```bash
 python tools/train_brain.py sound && python tools/train_leftover.py && python tools/build_brain.py sound
 python tools/train_brain.py image && python tools/build_brain.py image
 python tools/evaluate.py && python tools/build_strangers.py && python tools/build_links.py
-python tools/train_teach.py && python tools/build_map.py
+python tools/train_teach.py && python tools/eval_anylist.py && python tools/build_map.py
 python tools/build_proof.py && python tools/build_results.py && python tools/build_literature.py
 ```
 
@@ -151,7 +167,8 @@ python tools/build_proof.py && python tools/build_results.py && python tools/bui
 | ESC-50 | Rain, wind, engines | CC BY-NC 3.0 |
 | Caltech Camera Traps (LILA): 1,120 frames | Empty frames and foreign animals | CDLA-Permissive |
 | Perch 2, ONNX conversion | Sound encoder, frozen | Apache-2.0 |
-| BioCLIP 2, 8-bit | Photo encoder, frozen | MIT |
+| BioCLIP 2, 8-bit | Photo encoder, top layers retrained without labels (night school), and text encoder | MIT |
+| eBird taxonomy and iNaturalist | Common names of species | Names only |
 | MegaDetector v6 (YOLOv9-c) | Finding animals in photos | See its Zenodo record 15398270; YOLOv9 code is GPL/AGPL family |
 | Commissioner | Typeface | SIL Open Font Licence |
 

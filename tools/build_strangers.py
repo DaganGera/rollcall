@@ -3,14 +3,14 @@ import sys, json, warnings; from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parents[1])); warnings.filterwarnings("ignore")
 import numpy as np, pandas as pd
 from sklearn.metrics import adjusted_rand_score, normalized_mutual_info_score
-from rollcall.clusters import group, split, flat, audit
+from rollcall.clusters import group, flat, audit
 from rollcall.heads import unit
 from rollcall.predict import plain, presence, brain, cuts, sound_evidence, image_evidence, K, KNOWN, FM, GM, FAMS, GROUPS
 from rollcall.species import INFO, SPECIES, FAMILY
 ROOT = Path(__file__).parents[1]; RAW = ROOT / "data/raw"; rng = np.random.default_rng(0); points, clusters, R = [], [], {}
 def pretty(c): return INFO[c]["common"] if c in INFO else c.replace("cct_", "").replace("_", " ").capitalize()
 def run(kind, X, code, who, animal, S, x0, x1):
-    lab, Y = group(X); lab = split(X, lab); xy = flat(Y); A = audit(lab, who, animal); bio = np.array([c in INFO or c.startswith("cct_") for c in code]) & (code != "empty"); o = (lab >= 0) & bio; pur = sum(pd.Series(code[(lab == c) & bio]).value_counts().iloc[0] for c in A if ((lab == c) & bio).any()) / max(o.sum(), 1)
+    lab, Y = group(X); xy = flat(Y); A = audit(lab, who, animal); bio = np.array([c in INFO or c.startswith("cct_") for c in code]) & (code != "empty"); o = (lab >= 0) & bio; pur = sum(pd.Series(code[(lab == c) & bio]).value_counts().iloc[0] for c in A if ((lab == c) & bio).any()) / max(o.sum(), 1)
     R[kind] = dict(observations=len(X), groups=len(A), grouped=round(float((lab >= 0).mean()), 3), purity=round(float(pur), 3), adjusted_rand=round(float(adjusted_rand_score(code[bio], lab[bio])), 3), nmi=round(float(normalized_mutual_info_score(code[bio], lab[bio])), 3), groups_marked_artefact=sum(a["artefact"] for a in A.values()), artefact_groups_that_really_are=sum(a["artefact"] and (~bio[lab == c]).mean() > .5 for c, a in A.items())); base = len(clusters)
     for i in range(len(X)): points.append(dict(x=round(float(x0 + xy[i, 0] * (x1 - x0)), 4), y=round(float(xy[i, 1]), 4), cluster=int(lab[i]) + base if lab[i] >= 0 else -1, label=pretty(code[i]), kind=kind))
     for c, a in A.items():

@@ -42,4 +42,4 @@ def embed(crops):
     X = []
     for c in crops:
         w, h = c.size; r = 224 / min(w, h); c = c.resize((max(224, round(w * r)), max(224, round(h * r))), Image.BICUBIC); w, h = c.size; l, t = round((w - 224) / 2), round((h - 224) / 2); X.append((np.asarray(c.crop((l, t, l + 224, t + 224)), np.float32) / 255 - MEAN) / STD)
-    return session("bioclip2_int8.onnx").run(None, {"image": np.stack(X).transpose(0, 3, 1, 2).astype(np.float32)})[0]
+    return session("bioclip2_night_int8.onnx").run(None, {"image": np.stack(X).transpose(0, 3, 1, 2).astype(np.float32)})[0]

@@ -2,8 +2,8 @@
  "sound: known species": {
   "n": 344,
   "known": 0.695,
-  "unfamiliar": 0.084,
-  "ambiguous": 0.221,
+  "unfamiliar": 0.096,
+  "ambiguous": 0.209,
   "noise": 0.0,
   "top species right": 0.881,
   "right when it names one": 0.996
@@ -11,8 +11,8 @@
  "sound: known species in rain, wind, engines": {
   "n": 344,
   "known": 0.666,
-  "unfamiliar": 0.084,
-  "ambiguous": 0.238,
+  "unfamiliar": 0.105,
+  "ambiguous": 0.218,
   "noise": 0.012,
   "top species right": 0.866,
   "right when it names one": 1.0
@@ -20,10 +20,10 @@
  "sound: strangers": {
   "n": 223,
   "known": 0.027,
-  "unfamiliar": 0.596,
-  "ambiguous": 0.377,
+  "unfamiliar": 0.646,
+  "ambiguous": 0.327,
   "noise": 0.0,
-  "group right when unfamiliar": 0.842
+  "group right when unfamiliar": 0.84
  },
  "sound: no animal": {
   "n": 176,
@@ -34,130 +34,130 @@
  },
  "photo: known species, clean": {
   "n": 964,
-  "known": 0.909,
-  "unfamiliar": 0.019,
-  "ambiguous": 0.07,
+  "known": 0.914,
+  "unfamiliar": 0.016,
+  "ambiguous": 0.067,
   "noise": 0.003,
-  "top species right": 0.954,
-  "right when it names one": 0.993
+  "top species right": 0.962,
+  "right when it names one": 0.997
  },
  "photo: known species, night": {
   "n": 964,
-  "known": 0.477,
-  "unfamiliar": 0.122,
-  "ambiguous": 0.37,
-  "noise": 0.03,
-  "top species right": 0.675,
-  "right when it names one": 0.97
+  "known": 0.604,
+  "unfamiliar": 0.124,
+  "ambiguous": 0.256,
+  "noise": 0.016,
+  "top species right": 0.769,
+  "right when it names one": 0.964
  },
  "photo: known species, blur": {
   "n": 964,
-  "known": 0.621,
-  "unfamiliar": 0.087,
-  "ambiguous": 0.28,
-  "noise": 0.011,
-  "top species right": 0.838,
-  "right when it names one": 0.98
+  "known": 0.763,
+  "unfamiliar": 0.084,
+  "ambiguous": 0.149,
+  "noise": 0.003,
+  "top species right": 0.884,
+  "right when it names one": 0.981
  },
  "photo: known species, blocked": {
   "n": 964,
-  "known": 0.669,
-  "unfamiliar": 0.081,
-  "ambiguous": 0.229,
-  "noise": 0.021,
-  "top species right": 0.845,
-  "right when it names one": 0.992
+  "known": 0.727,
+  "unfamiliar": 0.106,
+  "ambiguous": 0.151,
+  "noise": 0.016,
+  "top species right": 0.863,
+  "right when it names one": 0.987
  },
  "photo: strangers": {
   "n": 1281,
-  "known": 0.086,
-  "unfamiliar": 0.772,
-  "ambiguous": 0.129,
-  "noise": 0.013,
-  "group right when unfamiliar": 0.987
+  "known": 0.107,
+  "unfamiliar": 0.736,
+  "ambiguous": 0.148,
+  "noise": 0.009,
+  "group right when unfamiliar": 0.988
  },
  "photo: foreign animals on trail cameras": {
   "n": 420,
-  "known": 0.102,
-  "unfamiliar": 0.329,
-  "ambiguous": 0.369,
-  "noise": 0.2
+  "known": 0.121,
+  "unfamiliar": 0.481,
+  "ambiguous": 0.164,
+  "noise": 0.233
  },
  "photo: empty trail-camera frames": {
   "n": 130,
   "known": 0.0,
-  "unfamiliar": 0.046,
-  "ambiguous": 0.077,
-  "noise": 0.877
+  "unfamiliar": 0.054,
+  "ambiguous": 0.062,
+  "noise": 0.885
  },
  "both, clean: fused": {
   "n": 1200,
-  "known": 0.907,
-  "unfamiliar": 0.056,
-  "ambiguous": 0.037,
+  "known": 0.904,
+  "unfamiliar": 0.05,
+  "ambiguous": 0.046,
   "noise": 0.0,
-  "top species right": 0.982,
-  "right when it names one": 0.996
+  "top species right": 0.975,
+  "right when it names one": 0.998
  },
  "both, clean: sound alone": {
   "n": 1200,
   "known": 0.533,
-  "unfamiliar": 0.171,
-  "ambiguous": 0.296,
+  "unfamiliar": 0.182,
+  "ambiguous": 0.285,
   "noise": 0.0,
   "top species right": 0.764,
   "right when it names one": 0.997
  },
  "both, clean: photo alone": {
   "n": 1200,
-  "known": 0.883,
-  "unfamiliar": 0.032,
-  "ambiguous": 0.084,
+  "known": 0.897,
+  "unfamiliar": 0.027,
+  "ambiguous": 0.075,
   "noise": 0.001,
-  "top species right": 0.963,
-  "right when it names one": 0.993
+  "top species right": 0.961,
+  "right when it names one": 0.999
  },
  "both, rain and night photo: fused": {
   "n": 1200,
-  "known": 0.757,
-  "unfamiliar": 0.126,
-  "ambiguous": 0.117,
+  "known": 0.798,
+  "unfamiliar": 0.098,
+  "ambiguous": 0.104,
   "noise": 0.0,
   "top species right": 0.89,
-  "right when it names one": 0.98
+  "right when it names one": 0.976
  },
  "both, rain and night photo: sound alone": {
   "n": 1200,
   "known": 0.492,
-  "unfamiliar": 0.208,
-  "ambiguous": 0.275,
+  "unfamiliar": 0.243,
+  "ambiguous": 0.24,
   "noise": 0.025,
   "top species right": 0.713,
   "right when it names one": 1.0
  },
  "both, rain and night photo: photo alone": {
   "n": 1200,
-  "known": 0.459,
-  "unfamiliar": 0.15,
-  "ambiguous": 0.362,
-  "noise": 0.029,
-  "top species right": 0.667,
-  "right when it names one": 0.969
+  "known": 0.583,
+  "unfamiliar": 0.138,
+  "ambiguous": 0.264,
+  "noise": 0.015,
+  "top species right": 0.765,
+  "right when it names one": 0.956
  },
  "both: strangers": {
   "n": 600,
-  "known": 0.077,
-  "unfamiliar": 0.868,
-  "ambiguous": 0.055,
+  "known": 0.08,
+  "unfamiliar": 0.842,
+  "ambiguous": 0.078,
   "noise": 0.0,
-  "group right when unfamiliar": 0.983
+  "group right when unfamiliar": 0.984
  },
  "sound and photo of different species": {
   "n": 600,
-  "known": 0.208,
-  "unfamiliar": 0.265,
-  "ambiguous": 0.527,
+  "known": 0.172,
+  "unfamiliar": 0.215,
+  "ambiguous": 0.613,
   "noise": 0.0
  },
- "confidence error when half of all animals are strangers": 0.059
+ "confidence error when half of all animals are strangers": 0.039
 }

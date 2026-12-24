@@ -6,27 +6,27 @@ Written by `tools/build_results.py` from the files in `outputs/`. Test recordist
 
 | Input | n | Names a species | Says unfamiliar | Says unsure | Says no animal | Best guess right | Right when it names one |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| sound: known species | 344 | 69.5% | 8.4% | 22.1% | 0.0% | 88.1% | 99.6% |
-| sound: known species in rain, wind, engines | 344 | 66.6% | 8.4% | 23.8% | 1.2% | 86.6% | 100.0% |
-| sound: strangers | 223 | 2.7% | 59.6% | 37.7% | 0.0% |  |  |
+| sound: known species | 344 | 69.5% | 9.6% | 20.9% | 0.0% | 88.1% | 99.6% |
+| sound: known species in rain, wind, engines | 344 | 66.6% | 10.5% | 21.8% | 1.2% | 86.6% | 100.0% |
+| sound: strangers | 223 | 2.7% | 64.6% | 32.7% | 0.0% |  |  |
 | sound: no animal | 176 | 0.0% | 4.0% | 2.8% | 93.2% |  |  |
-| photo: known species, clean | 964 | 90.9% | 1.9% | 7.0% | 0.3% | 95.4% | 99.3% |
-| photo: known species, night | 964 | 47.7% | 12.2% | 37.0% | 3.0% | 67.5% | 97.0% |
-| photo: known species, blur | 964 | 62.1% | 8.7% | 28.0% | 1.1% | 83.8% | 98.0% |
-| photo: known species, blocked | 964 | 66.9% | 8.1% | 22.9% | 2.1% | 84.5% | 99.2% |
-| photo: strangers | 1281 | 8.6% | 77.2% | 12.9% | 1.3% |  |  |
-| photo: foreign animals on trail cameras | 420 | 10.2% | 32.9% | 36.9% | 20.0% |  |  |
-| photo: empty trail-camera frames | 130 | 0.0% | 4.6% | 7.7% | 87.7% |  |  |
-| both, clean: fused | 1200 | 90.7% | 5.6% | 3.7% | 0.0% | 98.2% | 99.6% |
-| both, clean: sound alone | 1200 | 53.3% | 17.1% | 29.6% | 0.0% | 76.4% | 99.7% |
-| both, clean: photo alone | 1200 | 88.3% | 3.2% | 8.4% | 0.1% | 96.3% | 99.3% |
-| both, rain and night photo: fused | 1200 | 75.7% | 12.6% | 11.7% | 0.0% | 89.0% | 98.0% |
-| both, rain and night photo: sound alone | 1200 | 49.2% | 20.8% | 27.5% | 2.5% | 71.3% | 100.0% |
-| both, rain and night photo: photo alone | 1200 | 45.9% | 15.0% | 36.2% | 2.9% | 66.7% | 96.9% |
-| both: strangers | 600 | 7.7% | 86.8% | 5.5% | 0.0% |  |  |
-| sound and photo of different species | 600 | 20.8% | 26.5% | 52.7% | 0.0% |  |  |
+| photo: known species, clean | 964 | 91.4% | 1.6% | 6.7% | 0.3% | 96.2% | 99.7% |
+| photo: known species, night | 964 | 60.4% | 12.4% | 25.6% | 1.6% | 76.9% | 96.4% |
+| photo: known species, blur | 964 | 76.3% | 8.4% | 14.9% | 0.3% | 88.4% | 98.1% |
+| photo: known species, blocked | 964 | 72.7% | 10.6% | 15.1% | 1.6% | 86.3% | 98.7% |
+| photo: strangers | 1281 | 10.7% | 73.6% | 14.8% | 0.9% |  |  |
+| photo: foreign animals on trail cameras | 420 | 12.1% | 48.1% | 16.4% | 23.3% |  |  |
+| photo: empty trail-camera frames | 130 | 0.0% | 5.4% | 6.2% | 88.5% |  |  |
+| both, clean: fused | 1200 | 90.4% | 5.0% | 4.6% | 0.0% | 97.5% | 99.8% |
+| both, clean: sound alone | 1200 | 53.3% | 18.2% | 28.5% | 0.0% | 76.4% | 99.7% |
+| both, clean: photo alone | 1200 | 89.7% | 2.7% | 7.5% | 0.1% | 96.1% | 99.9% |
+| both, rain and night photo: fused | 1200 | 79.8% | 9.8% | 10.4% | 0.0% | 89.0% | 97.6% |
+| both, rain and night photo: sound alone | 1200 | 49.2% | 24.3% | 24.0% | 2.5% | 71.3% | 100.0% |
+| both, rain and night photo: photo alone | 1200 | 58.3% | 13.8% | 26.4% | 1.5% | 76.5% | 95.6% |
+| both: strangers | 600 | 8.0% | 84.2% | 7.8% | 0.0% |  |  |
+| sound and photo of different species | 600 | 17.2% | 21.5% | 61.3% | 0.0% |  |  |
 
-Confidence error when half of all animals are strangers: 0.059 (0 is perfect).
+Confidence error when half of all animals are strangers: 0.039 (0 is perfect).
 
 ## Sound recognition, by window and recording
 
@@ -46,51 +46,52 @@ Chosen on the calibration split: head + Perch blend, denoise 0.3.
 
 ## Photo recognition, animal already found
 
-Chosen on the calibration split: head, degraded photos too.
+Chosen on the calibration split: head + denoiser.
 
 | Variant | clean | night | blur | blocked | clean_balanced |
 | --- | --- | --- | --- | --- | --- |
-| bioclip zero-shot (baseline) | 95.2% | 58.5% | 79.7% | 79.4% | 93.8% |
-| head, clean photos only | 95.6% | 60.9% | 79.7% | 80.2% | 95.8% |
-| head, degraded photos too | 95.5% | 68.5% | 84.4% | 85.6% | 95.6% |
-| head + denoiser | 95.6% | 67.8% | 83.4% | 86.1% | 95.7% |
-| head + species names | 95.6% | 68.3% | 84.2% | 85.5% | 95.7% |
+| BioCLIP 2 as published, names only | 95.2% | 58.5% | 79.7% | 79.4% |  |
+| names only, after night school | 95.4% | 74.5% | 86.6% | 85.3% | 93.8% |
+| head, clean photos only | 96.0% | 75.0% | 87.2% | 85.6% | 95.8% |
+| head, degraded photos too | 96.3% | 77.4% | 88.6% | 87.5% | 96.3% |
+| head + denoiser | 96.3% | 77.5% | 88.6% | 87.3% | 96.2% |
+| head + species names | 96.3% | 77.4% | 88.2% | 87.5% | 96.3% |
 
 ## Telling strangers from known species (area under the curve)
 
 | Signal | Sound | Photo |
 | --- | --- | --- |
-| low top probability | 0.844 | 0.8808 |
-| small margin | 0.8088 | 0.8781 |
-| entropy | 0.8515 | 0.8834 |
-| nearest neighbour | 0.8967 | 0.9384 |
-| 8 neighbours | 0.8947 | 0.9353 |
+| low top probability | 0.844 | 0.8892 |
+| small margin | 0.8088 | 0.8855 |
+| entropy | 0.8515 | 0.8942 |
+| nearest neighbour | 0.8967 | 0.9358 |
+| 8 neighbours | 0.8947 | 0.9264 |
 | leftover | 0.7102 |  |
-| rival species name |  | 0.981 |
-| **All combined** | 0.8992 | 0.9808 |
-| Combined, if the name list lacked the hidden species |  | 0.9341 |
+| rival species name |  | 0.9775 |
+| **All combined** | 0.8992 | 0.9774 |
+| Combined, if the name list lacked the hidden species |  | 0.9348 |
 
 ## Grouping what it does not know
 
 ```json
 {
  "sound": {
-  "observations": 205,
-  "groups": 9,
-  "grouped": 0.693,
-  "purity": 0.942,
-  "adjusted_rand": 0.37,
-  "nmi": 0.577,
-  "groups_marked_artefact": 3,
-  "artefact_groups_that_really_are": 3
+  "observations": 213,
+  "groups": 7,
+  "grouped": 0.826,
+  "purity": 0.845,
+  "adjusted_rand": 0.463,
+  "nmi": 0.586,
+  "groups_marked_artefact": 1,
+  "artefact_groups_that_really_are": 1
  },
  "photo": {
-  "observations": 1248,
-  "groups": 20,
-  "grouped": 0.921,
-  "purity": 0.933,
-  "adjusted_rand": 0.891,
-  "nmi": 0.849,
+  "observations": 1257,
+  "groups": 13,
+  "grouped": 0.827,
+  "purity": 0.94,
+  "adjusted_rand": 0.759,
+  "nmi": 0.811,
   "groups_marked_artefact": 2,
   "artefact_groups_that_really_are": 1
  }
@@ -135,6 +136,31 @@ Chosen on the calibration split: head, degraded photos too.
  "similarity of the whole clip to the hidden animal alone": 0.5432
 }
 ```
+
+## Taught from a few examples
+
+Tested on other photographers and recordists than the examples came from.
+
+| Examples | Recognised afterwards | Known species given the new name | Other untaught species given the new name |
+| --- | --- | --- | --- |
+| sound, 1 example | 79.6% | 3.9% | 16.1% |
+| sound, 3 examples | 85.6% | 1.8% | 5.4% |
+| sound, 5 examples | 87.7% | 1.1% | 3.3% |
+| image, 1 example | 94.1% | 1.0% | 6.7% |
+| image, 3 examples | 96.6% | 0.7% | 5.1% |
+| image, 5 examples | 96.6% | 0.5% | 4.1% |
+
+## Answering from a list it was never trained on
+
+Text and the sound model's own classes only, with no trained heads. All 48 species are on the list; every species counts equally.
+
+| Input | Species with trained heads | Species never taught |
+| --- | --- | --- |
+| photo, clean, 48 labels | 94.7% | 74.4% |
+| photo, night, 48 labels | 70.3% | 47.8% |
+| sound, 48 labels | 62.0% | 37.1% |
+
+When the photo's species is not on the list: 79.2% are flagged, and so are 2.7% of species that are on it.
 
 ## The Ghost Population: each part removed in turn, under faults we injected
 
