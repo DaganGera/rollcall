@@ -11,6 +11,7 @@ It listens to recordings and looks at camera-trap photos from the Nilgiris, name
 - **SP05 and SP07 are disappearing and the sensors hid it.** SP07's raw detections rose by about 3 points while its real range fell by about 15.
 - **SP02 and SP08 only look as if they are declining, and SP09 only looks as if it is growing.** Shorter recordings and new firmware explain most of it.
 - **Raw records suggest five links between species and habitat. Confirmed sites support one.**
+- **North is the most urgent region, closely followed by Central.** North holds the most unresolved doubt, Central the most expected losses. SP07, SP01 and SP03 are being lost most in all three.
 - The field plan spends all 30 units on 18 blind sites, with at least two in every region.
 
 ## How often it is right
@@ -37,6 +38,17 @@ Every row is measured on sites, recordists and photographers kept out of trainin
 
 <!-- end -->
 
+## Literature survey
+
+[docs/LITERATURE.md](docs/LITERATURE.md) reviews 46 papers across bioacoustics, camera traps, open-set recognition and occupancy statistics. It says what each solved, where it stops, what we took from it and what we added, and it tests the main earlier ideas on our own held-out data. BibTeX is in [docs/references.bib](docs/references.bib). In short:
+
+| Question | Closest earlier work | What we added |
+| --- | --- | --- |
+| Is a silent species gone, or is the sensor deaf? | Occupancy models (MacKenzie et al., 2002; Miller et al., 2011); recorder effort from common species (Hill, 2011) | A hidden health state for each sensor in each survey, judged from the other species |
+| Has it met this animal before? | Nearest neighbours (Sun et al., 2022); names not on the list (Jiang et al., 2024) | Rival names limited to species that could occur in India; tuning on known species hidden in turn |
+| What is under the loud call? | Sound separation (Wisdom et al., 2020; Denton et al., 2022) | Subtracting the explained patches, with no second network |
+| Did the forest change, or the effort? | Citizen-science trends (Isaac et al., 2014); rarefaction (Hurlbert, 1971) | Replaying history with effort and firmware held still |
+
 ## Run it
 
 Python 3.12 and ffmpeg. The models download once; after that nothing touches the network.
@@ -62,7 +74,7 @@ Rebuild the Ghost Population outputs from the raw tables:
 python -m rollcall.ghost_report data/ghost outputs/ghost
 ```
 
-## The four ideas
+## The five ideas
 
 **1. Roll call.** If one species goes quiet at a site, perhaps it left. If every species goes quiet on the same microphone in the same survey, the microphone is ill. The model gives each sensor a hidden health state, judged for each species only from the *other* species there, so a species can never vouch for itself. All 16 possible histories of presence are weighed, not just the likeliest. *With microphones muted at random, removing this one idea raises the error score from about 0.24 to 0.29.*
 Code: `rollcall/ghost_model.py`. Check: `python tools/bench_ghost.py`.
@@ -75,6 +87,14 @@ Code: `rollcall/leftover.py`. Check: `python tools/train_leftover.py`.
 
 **4. What silence is worth.** This is where the two missions meet. The recogniser's own hit rate for each species sets how many silent visits are needed before absence is believable: about 10 for a grey hornbill, about 26 for a wild boar, if each calls on 30% of visits.
 Code: `rollcall/silence.py`. Use: `python -m rollcall.silence predictions.csv visits.csv`.
+
+**5. It learns a stranger from one example.** Name an unfamiliar animal on the dashboard and it is recognised from then on, without retraining. *From one example it recognises 92% of later photos and 80% of later recordings of that species, by other photographers and recordists. It wrongly gives the new name to 0.9% of photos and 3.9% of recordings of known species.* Other untaught species are the weak spot: 6% of their photos and 16% of their recordings get the new name after one example, falling to 4% and 5% after three.
+Code: `rollcall/teach.py`. Check: `python tools/train_teach.py`.
+
+## The same trap in the real Nilgiris
+
+Public records show the mission's problem at full size. Across 516,160 bird, mammal and amphibian records from GBIF, the cells with the most species are mostly the cells with the most records (rank correlation 0.79). Compare 200 records from each cell and the link disappears (0.01). The dashboard shows both maps, and marks 31 cells with too few records to judge.
+Check: `python tools/build_map.py`.
 
 ## How it knows what it does not know
 
@@ -117,7 +137,8 @@ Tests: `pytest -n 3`.
 python tools/train_brain.py sound && python tools/train_leftover.py && python tools/build_brain.py sound
 python tools/train_brain.py image && python tools/build_brain.py image
 python tools/evaluate.py && python tools/build_strangers.py && python tools/build_links.py
-python tools/build_proof.py && python tools/build_results.py
+python tools/train_teach.py && python tools/build_map.py
+python tools/build_proof.py && python tools/build_results.py && python tools/build_literature.py
 ```
 
 ## Data and licences
@@ -126,6 +147,7 @@ python tools/build_proof.py && python tools/build_results.py
 | --- | --- | --- |
 | Ooty Hacks Ghost Population tables | Second mission | Organisers' |
 | GBIF media, mostly Xeno-canto and iNaturalist: 1,836 recordings, 6,769 photos | Training and testing | Creative Commons, per file; mostly non-commercial |
+| GBIF occurrence counts for the Nilgiris | Map of species and effort | Counts only, from [GBIF](https://www.gbif.org) |
 | ESC-50 | Rain, wind, engines | CC BY-NC 3.0 |
 | Caltech Camera Traps (LILA): 1,120 frames | Empty frames and foreign animals | CDLA-Permissive |
 | Perch 2, ONNX conversion | Sound encoder, frozen | Apache-2.0 |

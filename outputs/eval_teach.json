@@ -1,0 +1,32 @@
+{
+ "sound, 1 example": {
+  "recognised_afterwards": 0.796,
+  "known_species_wrongly_given_the_name": 0.0385,
+  "other_strangers_wrongly_given_the_name": 0.1607
+ },
+ "sound, 3 examples": {
+  "recognised_afterwards": 0.856,
+  "known_species_wrongly_given_the_name": 0.0183,
+  "other_strangers_wrongly_given_the_name": 0.0543
+ },
+ "sound, 5 examples": {
+  "recognised_afterwards": 0.877,
+  "known_species_wrongly_given_the_name": 0.0109,
+  "other_strangers_wrongly_given_the_name": 0.033
+ },
+ "image, 1 example": {
+  "recognised_afterwards": 0.918,
+  "known_species_wrongly_given_the_name": 0.0088,
+  "other_strangers_wrongly_given_the_name": 0.0613
+ },
+ "image, 3 examples": {
+  "recognised_afterwards": 0.951,
+  "known_species_wrongly_given_the_name": 0.0051,
+  "other_strangers_wrongly_given_the_name": 0.0427
+ },
+ "image, 5 examples": {
+  "recognised_afterwards": 0.953,
+  "known_species_wrongly_given_the_name": 0.0051,
+  "other_strangers_wrongly_given_the_name": 0.036
+ }
+}

@@ -35,7 +35,7 @@ def load(folder):
                 raw[f] = None; log[f"{f}: file missing"] = 1; continue
             raise FileNotFoundError(f"{p} is required")
         t = pd.read_csv(p, dtype=str, keep_default_na=False)
-        before = t.copy()
+        t.columns = [str(c).strip().lower().replace(" ", "_") for c in t.columns]; before = t.copy()
         t = t.apply(lambda c: c.str.strip())
         for c in ("site_id", "survey_id", "species_id", "region", "wave", "firmware"):
             if c in t: t[c] = t[c].str.upper()

@@ -8,7 +8,7 @@
 <body>
 <header class="mast">
   <a class="mark" href="#register">Roll Call</a>
-  <nav><a href="#register">Register</a><a href="#bench">Test bench</a><a href="#strangers">Strangers</a><a href="#trends">Trends</a><a href="#silence">Silence</a><a href="#field">Field plan</a></nav>
+  <nav><a href="#register">Register</a><a href="#bench">Test bench</a><a href="#strangers">Strangers</a><a href="#trends">Trends</a><a href="#silence">Silence</a><a href="#field">Field plan</a><a href="#nilgiris">Nilgiris</a><a href="#before">Earlier work</a></nav>
 </header>
 <main>
 <section id="register">
@@ -30,6 +30,7 @@
     <div class="feed">
       <div class="drop" id="drop"><p>Drop files here, or <label class="link">choose files<input id="file" type="file" multiple accept="audio/*,image/*"></label></p><div id="loaded"></div></div>
       <h3>Samples it has never heard or seen</h3><div class="samples" id="samples"></div>
+      <p id="taught" class="credit"></p>
       <h3>Where and when</h3>
       <div class="ctx"><label>Elevation, metres<input id="elev" type="number" min="0" max="2700" placeholder="unknown"></label><label>Hour<input id="hour" type="number" min="0" max="23" placeholder="unknown"></label><label>Habitat<select id="hab"><option value="">unknown</option><option>shola</option><option>forest</option><option>grassland</option><option>scrub</option><option>stream</option><option>garden</option><option>farmland</option></select></label></div>
       <h3>Break it</h3><div class="break" id="breaks"></div>
@@ -68,7 +69,20 @@
 <section id="field">
   <h2 id="fieldHead"></h2>
   <p class="intro" id="fieldNote"></p>
-  <div class="fieldGrid"><div id="fieldTable" class="tbl"></div><div><h3>Sensors most likely to be faulty</h3><div id="sick" class="tbl"></div></div></div>
+  <div class="fieldGrid"><div id="fieldTable" class="tbl"></div><div><h3>Regions, most urgent first</h3><div id="regions" class="tbl"></div><p id="regionNote" class="credit"></p><h3>Sensors most likely to be faulty</h3><div id="sick" class="tbl"></div></div></div>
+</section>
+
+<section id="nilgiris">
+  <h2>The same trap in the real Nilgiris</h2>
+  <p class="intro" id="nilNote"></p>
+  <div class="controls"><div class="seg" role="radiogroup" aria-label="What the map shows" id="nilMode"><button role="radio" aria-checked="true" data-k="seen">Species reported</button><button role="radio" aria-checked="false" data-k="expected">Species at equal effort</button></div><ul class="key" id="nilKey"></ul></div>
+  <div class="nilWrap"><svg id="nil" role="img" aria-label="Map of species recorded across the Nilgiris"></svg></div>
+</section>
+
+<section id="before">
+  <h2>What this builds on</h2>
+  <p class="intro" id="beforeNote"></p>
+  <div id="beforeList"></div>
 </section>
 
 <section id="proof">

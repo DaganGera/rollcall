@@ -9,3 +9,4 @@ models/hf/
 .pytest_cache/
 data/samples/
 data/live_*.json
+data/taught.npz

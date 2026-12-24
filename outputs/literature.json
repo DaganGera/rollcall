@@ -1,0 +1,167 @@
+{
+ "count": 46,
+ "rows": [
+  {
+   "question": "Is a silent species gone, or is the sensor deaf?",
+   "before": "Occupancy models allow for missed and false detections. Hill's method judges recording effort by how many common species were reported.",
+   "ours": "Each sensor in each survey is judged by the other species it still reports. With sensors muted on purpose, the error falls from 0.284 to 0.235 (log loss).",
+   "refs": [
+    {
+     "name": "MacKenzie et al., 2002",
+     "title": "Estimating site occupancy rates when detection probabilities are less than one",
+     "url": "https://doi.org/10.1890/0012-9658(2002)083[2248:esorwd]2.0.co;2"
+    },
+    {
+     "name": "MacKenzie et al., 2003",
+     "title": "Estimating site occupancy, colonization, and local extinction when a species is detected imperfectly",
+     "url": "https://doi.org/10.1890/02-3090"
+    },
+    {
+     "name": "Miller et al., 2011",
+     "title": "Improving occupancy estimation when two types of observational error occur: non-detection and species misidentification",
+     "url": "https://doi.org/10.1890/10-1396.1"
+    },
+    {
+     "name": "Rhinehart et al., 2022",
+     "title": "A continuous‐score occupancy model that incorporates uncertain machine learning output from autonomous biodiversity surveys",
+     "url": "https://doi.org/10.1111/2041-210x.13905"
+    },
+    {
+     "name": "Hill, 2011",
+     "title": "Local frequency as a key to interpreting species occurrence data when recording effort is not known",
+     "url": "https://doi.org/10.1111/j.2041-210x.2011.00146.x"
+    }
+   ]
+  },
+  {
+   "question": "Has it ever met this animal?",
+   "before": "Distance to known examples, and comparison with names that are not on the list.",
+   "ours": "We compare with species that could really occur in India, and tune on known species hidden in turn. Strangers are told from known species with AUC 0.98 for photos and 0.90 for sound.",
+   "refs": [
+    {
+     "name": "Scheirer et al., 2012",
+     "title": "Toward Open Set Recognition",
+     "url": "https://doi.org/10.1109/tpami.2012.256"
+    },
+    {
+     "name": "Vaze et al., 2022",
+     "title": "Open-Set Recognition: a Good Closed-Set Classifier is All You Need?",
+     "url": "https://doi.org/10.48550/arxiv.2110.06207"
+    },
+    {
+     "name": "Sun et al., 2022",
+     "title": "Out-of-Distribution Detection with Deep Nearest Neighbors",
+     "url": "https://doi.org/10.48550/arxiv.2204.06507"
+    },
+    {
+     "name": "Jiang et al., 2024",
+     "title": "Negative Label Guided OOD Detection with Pretrained Vision-Language Models",
+     "url": "https://doi.org/10.48550/arxiv.2403.20078"
+    }
+   ]
+  },
+  {
+   "question": "What is under the loud call?",
+   "before": "Separation networks split a recording into sources before naming them.",
+   "ours": "We subtract the explained part from the encoder's own additive grid, with no second network. Hidden strangers are found with AUC 0.81, against 0.56 for the whole clip.",
+   "refs": [
+    {
+     "name": "Wisdom et al., 2020",
+     "title": "Unsupervised Sound Separation Using Mixture Invariant Training",
+     "url": "https://doi.org/10.48550/arxiv.2006.12701"
+    },
+    {
+     "name": "Denton et al., 2022",
+     "title": "Improving Bird Classification with Unsupervised Sound Separation",
+     "url": "https://doi.org/10.1109/icassp43922.2022.9747202"
+    },
+    {
+     "name": "van Merriënboer et al., 2025",
+     "title": "Perch 2.0: The Bittern Lesson for Bioacoustics",
+     "url": "https://doi.org/10.48550/arxiv.2508.04665"
+    }
+   ]
+  },
+  {
+   "question": "How does a stranger get a name?",
+   "before": "Clustering without a set number of groups, and learning a class from a few examples.",
+   "ours": "Name one example on the dashboard and it recognises 92% of later photos and 80% of later recordings of that species.",
+   "refs": [
+    {
+     "name": "Campello et al., 2013",
+     "title": "Density-Based Clustering Based on Hierarchical Density Estimates",
+     "url": "https://doi.org/10.1007/978-3-642-37456-2_14"
+    },
+    {
+     "name": "Vaze et al., 2022",
+     "title": "Generalized Category Discovery",
+     "url": "https://doi.org/10.1109/cvpr52688.2022.00734"
+    },
+    {
+     "name": "Snell et al., 2017",
+     "title": "Prototypical Networks for Few-shot Learning",
+     "url": "https://doi.org/10.48550/arxiv.1703.05175"
+    },
+    {
+     "name": "Zhang et al., 2022",
+     "title": "Tip-Adapter: Training-Free Adaption of CLIP for Few-Shot Classification",
+     "url": "https://doi.org/10.1007/978-3-031-19833-5_29"
+    }
+   ]
+  },
+  {
+   "question": "Did the forest change, or did the effort?",
+   "before": "Simple trends from uneven records mislead. Rarefaction compares places at equal effort.",
+   "ours": "We replay the surveys with effort and firmware held still, and share out the difference between the causes.",
+   "refs": [
+    {
+     "name": "Isaac et al., 2014",
+     "title": "Statistics for citizen science: extracting signals of change from noisy ecological data",
+     "url": "https://doi.org/10.1111/2041-210x.12254"
+    },
+    {
+     "name": "Phillips et al., 2009",
+     "title": "Sample selection bias and presence‐only distribution models: implications for background and pseudo‐absence data",
+     "url": "https://doi.org/10.1890/07-2153.1"
+    },
+    {
+     "name": "Gotelli and Colwell, 2001",
+     "title": "Quantifying biodiversity: procedures and pitfalls in the measurement and comparison of species richness",
+     "url": "https://doi.org/10.1046/j.1461-0248.2001.00230.x"
+    },
+    {
+     "name": "Lundberg and Lee, 2017",
+     "title": "A Unified Approach to Interpreting Model Predictions",
+     "url": "https://doi.org/10.48550/arxiv.1705.07874"
+    }
+   ]
+  },
+  {
+   "question": "Can it cope with a place it has never seen?",
+   "before": "Camera-trap accuracy collapses at new locations. Broad biological encoders transfer better.",
+   "ours": "Every score here is measured on photographers and recordists kept out of training, with frogs and small birds that the usual detector misses.",
+   "refs": [
+    {
+     "name": "Beery et al., 2018",
+     "title": "Recognition in Terra Incognita",
+     "url": "https://doi.org/10.1007/978-3-030-01270-0_28"
+    },
+    {
+     "name": "Gu et al., 2025",
+     "title": "BioCLIP 2: Emergent Properties from Scaling Hierarchical Contrastive Learning",
+     "url": "https://doi.org/10.52202/085713-3436"
+    },
+    {
+     "name": "Ghani et al., 2023",
+     "title": "Global birdsong embeddings enable superior transfer learning for bioacoustic classification",
+     "url": "https://doi.org/10.1038/s41598-023-49989-z"
+    },
+    {
+     "name": "Beery et al., 2019",
+     "title": "Efficient Pipeline for Camera Trap Image Review",
+     "url": "https://doi.org/10.48550/arxiv.1907.06772"
+    }
+   ]
+  }
+ ]
+}

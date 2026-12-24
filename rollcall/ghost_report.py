@@ -46,7 +46,7 @@ def replay(D, M):
     def seen(ws, wc, wf):      # state from wave ws, conditions from wc, firmware from wf
         idx = W["W0"].index.intersection(W[wc].index).intersection(W[wf].index); b = W[wc].loc[idx, cond].copy(); b["firmware"] = W[wf].loc[idx, "firmware"].to_numpy(); b = b.reset_index()
         m = b.loc[np.repeat(np.arange(len(b)), nP)].reset_index(drop=True); m["species_id"] = np.tile(ids, len(b)); m = m.merge(sp, on="species_id", how="left"); X = look_features(m, ids); live = (m.effort > 0).to_numpy(float)
-        cell = m.site_id.map(sites).to_numpy() * nP + np.tile(np.arange(nP), len(b)); f = lambda bb: 1 - np.exp(np.bincount(cell, np.log1p(-np.minimum(expit(X @ bb), .97) * live), nS * nP)).reshape(nS, nP); return f(M.b1), f(M.b0)
+        cell = m.site_id.map(sites).to_numpy(int) * nP + np.tile(np.arange(nP), len(b)); f = lambda bb: 1 - np.exp(np.bincount(cell, np.log1p(-np.minimum(expit(X @ bb), .97) * live), nS * nP)).reshape(nS, nP); return f(M.b1), f(M.b0)
     memo = {}
     def val(st, c, f):
         if (c, f) not in memo: memo[c, f] = seen(None, c, f)
@@ -102,15 +102,19 @@ def run(folder, out=None, boots=12, workers=6, budget=30, per_region=2):
     hs = M.health.reshape(len(M.health_grid), -1, 8); E = np.einsum("h,hij->ij", M.health_grid[:, 0], hs); F = np.einsum("h,hij->ij", M.health_grid[:, 1], hs)
     H = pd.DataFrame([dict(site_id=s, wave=WAVES[k // 2], sensor=("audio", "camera")[k % 2], p_faulty=round(1 - hs[0, i, k], 4), hearing=round(E[i, k], 3), false_alarm_factor=round(F[i, k], 3)) for i, s in enumerate(D["sites"].site_id) for k in range(8)]).sort_values("p_faulty", ascending=False)
     value, each = visit_value(D, Q[:, 3], V.p_lost.to_numpy()); si = D["sites"]; blind = ~lab.reshape(len(si), -1).any(1); pool = np.where(blind)[0] if blind.any() else np.arange(len(si)); pick = pool[choose_sites(value[pool], si.audit_cost.fillna(si.audit_cost.max()).to_numpy()[pool], si.region.to_numpy()[pool], budget, per_region)]
+    w8 = V.conservation_weight.to_numpy(float).reshape(len(si), n); PL = V.p_lost.to_numpy().reshape(len(si), n); un = 4 * Q[:, 3].reshape(len(si), n) * (1 - Q[:, 3].reshape(len(si), n)); P_ = []
+    for r in sorted(set(si.region)):
+        k = (si.region == r).to_numpy(); kb = k & blind if (k & blind).any() else k; loss = (w8 * PL)[k].sum(0) / k.sum(); worst = np.argsort(-loss)[:3]; P_.append(dict(region=r, sites=int(k.sum()), blind_sites=int((k & blind).sum()), expected_losses_per_site=round(float(PL[k].sum(1).mean()), 3), weighted_loss_per_site=round(float(loss.sum()), 3), doubt_per_site=round(float((w8 * un)[kb].sum(1).mean() / w8[kb].sum(1).mean()), 3), value_of_a_visit=round(float(value[kb].mean()), 3), sites_in_plan=int(k[pick].sum()), losing_most="; ".join(D["species"].species_id[j] for j in worst)))
+    P_ = pd.DataFrame(P_); z = lambda c: P_[c] / P_[c].max(); P_["priority"] = (100 * (z("weighted_loss_per_site") + z("doubt_per_site") + z("value_of_a_visit")) / 3).round().astype(int); P_ = P_.sort_values("priority", ascending=False)
     F_ = []
     for i in sorted(pick, key=lambda i: -value[i]):
         top = np.argsort(-each[i])[:3]; F_.append(dict(site_id=si.site_id[i], region=si.region[i], cost=int(si.audit_cost[i]), value=round(value[i], 3), look_for="; ".join(f"{D['species'].species_id[j]} (present now {Q[i * n + j, 3]:.0%}, lost {V.p_lost[i * n + j]:.0%})" for j in top)))
     F_ = pd.DataFrame(F_); rep = dict(sites=len(si), blind=int(blind.sum()), units_spent=int(F_.cost.sum()), sites_chosen=len(F_), verdicts_blind=V[V.split == "BLIND"].verdict.value_counts().to_dict(), repairs=D["log"], species=list(D["species"].species_id), guild=list(D["species"].guild), curves=curves)
     if out:
         o = Path(out); o.mkdir(parents=True, exist_ok=True)
-        for t, f in ((occ, "occupancy_probabilities"), (V, "site_species_verdicts"), (T, "trend_verdicts"), (H, "sensor_roll_call"), (F_, "field_plan"), (R, "counterfactual_replay")): t.to_csv(o / f"{f}.csv", index=False)
+        for t, f in ((occ, "occupancy_probabilities"), (V, "site_species_verdicts"), (T, "trend_verdicts"), (H, "sensor_roll_call"), (F_, "field_plan"), (P_, "region_priority"), (R, "counterfactual_replay")): t.to_csv(o / f"{f}.csv", index=False)
         (o / "summary.json").write_text(json.dumps(rep, indent=1))
-    return dict(occupancy=occ, verdicts=V, trends=T, sensors=H, field=F_, replay=R, summary=rep, model=M, data=D)
+    return dict(occupancy=occ, verdicts=V, trends=T, sensors=H, field=F_, regions=P_, replay=R, summary=rep, model=M, data=D)
 
 
 if __name__ == "__main__":

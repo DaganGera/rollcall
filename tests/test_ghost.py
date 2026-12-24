@@ -75,3 +75,13 @@ def test_field_plan_obeys_the_rules():
 def test_verdict_words():
     assert verdict(1, 0, [.9, .02, .05, .03]) == "genuine loss"; assert verdict(1, 0, [.05, .02, .9, .03]) == "false loss (still there)"; assert verdict(1, 1, [.9, .02, .05, .03]) == "hidden loss"; assert verdict(1, 0, [.4, .1, .4, .1]) == "undecidable"
     assert np.allclose(pair_probs(np.full((3, 16), 1 / 16)), .25)
+
+
+def test_headers_in_capitals(box):
+    for f in box.glob("*.csv"): t = f.read_text().split("\n", 1); f.write_text(t[0].upper() + "\n" + t[1])
+    D, M = quick(box); healthy(D, M)
+
+
+def test_regions_are_ranked():
+    t = pd.read_csv(Path(__file__).parents[1] / "outputs/ghost/region_priority.csv"); p = pd.read_csv(Path(__file__).parents[1] / "outputs/ghost/field_plan.csv")
+    assert t.priority.is_monotonic_decreasing and t.priority.between(0, 100).all() and dict(zip(t.region, t.sites_in_plan)) == p.region.value_counts().to_dict()

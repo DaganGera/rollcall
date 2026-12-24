@@ -5,7 +5,7 @@ import numpy as np, pandas as pd
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from . import stress
+from . import stress, teach
 from .predict import predict, plain, num, SOUND_EXT, IMAGE_EXT
 ROOT = Path(__file__).parents[1]; OUT = ROOT / "outputs"
 app = FastAPI(title="Roll Call", docs_url="/docs")
@@ -33,7 +33,7 @@ def ghost():
     o = OUT / "ghost"; q = pd.read_csv(o / "occupancy_probabilities.csv"); v = pd.read_csv(o / "site_species_verdicts.csv"); s = pd.read_csv(o / "sensor_roll_call.csv"); summ = json.loads((o / "summary.json").read_text())
     n = len(summ["species"]); sites = q.iloc[::4 * n][["site_id", "region"]].reset_index(drop=True); order = sites.sort_values(["region", "site_id"], key=lambda c: c.map({"NORTH": 0, "CENTRAL": 1, "SOUTH": 2}).fillna(c) if c.name == "region" else c).index.to_numpy()
     cells = np.concatenate([np.arange(n) + i * n for i in order]); Q, R = q.probability.to_numpy().reshape(-1, 4), q.detected_raw.to_numpy().reshape(-1, 4)
-    return JSONResponse(dict(species=[dict(id=a, guild=b) for a, b in zip(summ["species"], summ["guild"])], sites=[dict(id=sites.site_id[i], region=sites.region[i]) for i in order], q=Q[cells].round(3).tolist(), raw=R[cells].tolist(), verdict=v.verdict.to_numpy()[cells].tolist(), trends=pd.read_csv(o / "trend_verdicts.csv").to_dict("records"), field=pd.read_csv(o / "field_plan.csv").to_dict("records"), sensors=s.head(8).to_dict("records"), proof=proof()))
+    return JSONResponse(dict(species=[dict(id=a, guild=b) for a, b in zip(summ["species"], summ["guild"])], sites=[dict(id=sites.site_id[i], region=sites.region[i]) for i in order], q=Q[cells].round(3).tolist(), raw=R[cells].tolist(), verdict=v.verdict.to_numpy()[cells].tolist(), trends=pd.read_csv(o / "trend_verdicts.csv").to_dict("records"), field=pd.read_csv(o / "field_plan.csv").to_dict("records"), regions=pd.read_csv(o / "region_priority.csv").to_dict("records"), sensors=s.head(8).to_dict("records"), proof=proof()))
 
 
 SOUND_BREAKS, IMAGE_BREAKS, LIMIT = {"rain", "mute", "short", "clip"}, {"night", "blur", "block"}, 60_000_000
@@ -46,9 +46,7 @@ def sample_list(): p = ROOT / "web/samples/samples.json"; return json.loads(p.re
 def samples(): return [{k: v for k, v in s.items() if k not in ("sound", "image")} for s in sample_list()]
 
 
-@app.post("/api/predict")
-def one(sound: UploadFile | None = File(None), image: UploadFile | None = File(None), sample: str = Form(""), elevation: str = Form(""), hour: str = Form(""), habitat: str = Form(""), breaks: str = Form(""), media: bool = Form(True)):
-    """Send a recording, a photo or both. Context fields are optional and may be blank or malformed."""
+def inputs(sound, image, sample):
     s, i = (f.file.read(LIMIT + 1) if f else None for f in (sound, image))
     if any(b and len(b) > LIMIT for b in (s, i)): raise HTTPException(413, "Files must be smaller than 60 MB")
     if sample:
@@ -56,6 +54,35 @@ def one(sound: UploadFile | None = File(None), image: UploadFile | None = File(N
         if not x: raise HTTPException(404, "No such sample")
         s, i = ((ROOT / "web/samples" / x[k]).read_bytes() if x.get(k) else None for k in ("sound", "image"))
     if s is None and i is None: raise HTTPException(422, "Send a recording, a photo or both")
+    return s, i
+
+
+def taught(): return [dict(name=n, sounds=len(v.get("sound", [])), photos=len(v.get("photo", []))) for n, v in teach.load().items()]
+
+
+@app.get("/api/taught")
+def taught_list(): return taught()
+
+
+@app.post("/api/teach")
+def teach_one(name: str = Form(...), sound: UploadFile | None = File(None), image: UploadFile | None = File(None), sample: str = Form("")):
+    """Name an animal the system does not know. The example is remembered and used from the next observation on."""
+    r = predict(*inputs(sound, image, sample)); got = [(k, r[f]) for k, f in (("sound", "sound"), ("photo", "image")) if r.get(f) and r[f].get("found")]
+    if not got: raise HTTPException(422, "No animal was found in that example, so there is nothing to learn from")
+    try:
+        for k, v in got: name = teach.teach(name, k, v["emb"])
+    except ValueError as e: raise HTTPException(422, str(e))
+    return dict(name=name, taught=taught())
+
+
+@app.post("/api/forget")
+def forget(name: str = Form("")): teach.forget(name or None); return taught()
+
+
+@app.post("/api/predict")
+def one(sound: UploadFile | None = File(None), image: UploadFile | None = File(None), sample: str = Form(""), elevation: str = Form(""), hour: str = Form(""), habitat: str = Form(""), breaks: str = Form(""), media: bool = Form(True)):
+    """Send a recording, a photo or both. Context fields are optional and may be blank or malformed."""
+    s, i = inputs(sound, image, sample)
     b = set(breaks.split(","))
     try:
         if s and b & SOUND_BREAKS: s = stress.sound(s, [k for k in ("short", "rain", "clip", "mute") if k in b])
@@ -84,7 +111,7 @@ def strangers():
 
 
 @app.get("/api/extras")
-def extras(): return JSONResponse({k: json.loads((OUT / f"{k}.json").read_text()) if (OUT / f"{k}.json").exists() else None for k in ("links", "silence")})
+def extras(): return JSONResponse({k: json.loads((OUT / f"{k}.json").read_text()) if (OUT / f"{k}.json").exists() else None for k in ("links", "silence", "nilgiris", "literature")})
 
 
 @app.get("/favicon.ico")

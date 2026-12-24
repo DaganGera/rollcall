@@ -9,6 +9,8 @@ Recordings are trimmed to 20 seconds and converted; `hidden.wav` is a mix of two
 - Gaur, photo: photo by Nicole, CC BY-NC 4.0, <https://www.gbif.org/occurrence/5154664295>
 - Stranger: great hornbill: sound by Michael Hurben, CC BY-NC-SA 4.0, <https://www.gbif.org/occurrence/2243792584>
 - Stranger: great hornbill: photo by Murugesh Nateshan, CC BY-NC 4.0, <https://www.gbif.org/occurrence/3355036190>
+- Another great hornbill: sound by KALYAN SINGH SAJWAN, CC BY-NC-SA 4.0, <https://www.gbif.org/occurrence/2848606564>
+- Another great hornbill: photo by Shree Dave, CC BY-NC 4.0, <https://www.gbif.org/occurrence/5037102085>
 - Stranger: Indian pitta: sound by KALYAN SINGH SAJWAN, CC BY-NC-SA 4.0, <https://www.gbif.org/occurrence/2243723280>
 - Stranger: Indian pitta: photo by Uday Agashe, CC BY-NC 4.0, <https://www.gbif.org/occurrence/4127036725>
 - Stranger: dhole, photo: photo by Yves Bas, CC BY 4.0, <https://www.gbif.org/occurrence/2550115672>

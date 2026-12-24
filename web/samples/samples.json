@@ -85,6 +85,29 @@
   ]
  },
  {
+  "id": "hornbill2",
+  "label": "Another great hornbill",
+  "elevation": 1100,
+  "hour": 16,
+  "habitat": "forest",
+  "sound": "hornbill2.ogg",
+  "image": "hornbill2.jpg",
+  "credits": [
+   [
+    "Sound",
+    "KALYAN SINGH SAJWAN",
+    "CC BY-NC-SA 4.0",
+    "https://www.gbif.org/occurrence/2848606564"
+   ],
+   [
+    "Photo",
+    "Shree Dave",
+    "CC BY-NC 4.0",
+    "https://www.gbif.org/occurrence/5037102085"
+   ]
+  ]
+ },
+ {
   "id": "pitta",
   "label": "Stranger: Indian pitta",
   "elevation": 700,
